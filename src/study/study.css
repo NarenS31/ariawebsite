@@ -1,0 +1,16 @@
+.study { max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; color: #20211d; font: 16px/1.55 system-ui, sans-serif; }
+.study h1 { font-size: 1.5rem; line-height: 1.25; }
+.study__prompt { font-size: 1.6rem; }
+.study__progress { color: #62635a; font-size: .9rem; margin: 0; }
+.study label { display: block; margin: .6rem 0; }
+.study input[type=text], .study input:not([type]) { width: 100%; font: inherit; padding: .6rem .7rem; border: 1px solid #20211d; border-radius: 6px; }
+.study button { font: inherit; padding: .55rem 1.1rem; border: 1px solid #20211d; border-radius: 6px; background: #20211d; color: #fff; cursor: pointer; margin: .4rem .4rem .4rem 0; }
+.study button[type=button] { background: #fff; color: #20211d; }
+.study button:disabled { opacity: .45; cursor: default; }
+.study button:focus-visible, .study input:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
+.study__row { display: flex; flex-wrap: wrap; }
+.study__msg { min-height: 1.5rem; }
+.study__hints { background: #fdf3cc; padding: .8rem 1rem .8rem 2rem; border-radius: 8px; }
+.study__scale { border: 0; padding: 0; margin: 1rem 0; } .study__scale label { display: inline-block; margin-right: 1rem; }
+.study__err { color: #a32a1f; } .study__ethics { font-weight: 600; background: #fff7e0; padding: .5rem .8rem; border-radius: 6px; }
+.study__fine { color: #62635a; font-size: .85rem; } .study__debug { background: #f3f3ee; padding: .5rem; font-size: .8rem; }

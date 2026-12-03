@@ -1,6 +1,8 @@
 import { Hero, SitePage } from "../AriaExperience";
 import { ConferenceInvitation, ConferenceResearch } from "../HomeSections";
 import { Reveal } from "./motion";
+import Sandbox from "../sandbox/Sandbox";
+import IntegrateSection from "../sandbox/IntegrateSection";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [
@@ -27,6 +29,7 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 export default function HomePage() {
   return (
     <SitePage progress>
+      <Sandbox />
       <div className="legacy-hero">
         <Hero />
       </div>
@@ -62,6 +65,8 @@ export default function HomePage() {
             </Reveal>
           </div>
         </section>
+
+        <IntegrateSection />
 
         <div className="v2-legacy">
           <ConferenceInvitation />
