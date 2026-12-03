@@ -19,8 +19,21 @@ if result.hint:
 
 export default function IntegrateSection() {
   const origin = typeof window === "undefined" ? "https://arialearning.org" : window.location.origin;
+  const [apiKey, setApiKey] = useState<string | null>(null);
+  const [keyErr, setKeyErr] = useState("");
+  const [keyBusy, setKeyBusy] = useState(false);
+  const [keyCopied, setKeyCopied] = useState(false);
+  async function makeKey() {
+    setKeyBusy(true); setKeyErr(""); setKeyCopied(false);
+    try {
+      const res = await fetch("/api/keys", { method: "POST" });
+      const j = await res.json();
+      if (!res.ok) throw new Error(j.error || "Could not issue a key.");
+      setApiKey(j.key);
+    } catch (e) { setKeyErr(e instanceof Error ? e.message : "Could not issue a key."); } finally { setKeyBusy(false); }
+  }
   const curl = `curl -s ${origin}/api/pace \\
-  -H 'Content-Type: application/json' \\
+${apiKey ? `  -H 'Authorization: Bearer ${apiKey}' \\\n` : ""}  -H 'Content-Type: application/json' \\
   -d '{"profile":"quiet","observations":[0,1,0,0]}'
 # observations: 1 = verified right, 0 = verified wrong (first try on each problem)
 # -> {"speak":false,"reason":"wrong_risk_lt_tau","risk":0.55,"tau":0.57,"framing":"productive_struggle",...}`;
@@ -38,6 +51,19 @@ export default function IntegrateSection() {
         </div>
         <pre className="sbx__code"><code>{tabs[tab]}</code></pre>
         <button onClick={async () => { await navigator.clipboard.writeText(tabs[tab]); setCopied(true); }}>{copied ? "Copied" : "Copy"}</button>
+        <div className="sbx__key">
+          {apiKey === null ? (
+            <button onClick={makeKey} disabled={keyBusy}>{keyBusy ? "Generating..." : "Generate free API key"}</button>
+          ) : (
+            <>
+              <code className="sbx__keyval" aria-label="Your API key">{apiKey}</code>
+              <button onClick={async () => { await navigator.clipboard.writeText(apiKey); setKeyCopied(true); }}>{keyCopied ? "Key copied" : "Copy key"}</button>
+              <p className="sbx__fine">Copy it now: it is shown once, and only a hash is stored. Send it as <code>Authorization: Bearer ...</code>. It just counts your requests; the anonymous endpoint works without it.</p>
+            </>
+          )}
+          {keyErr && <p role="alert" className="sbx__fine">{keyErr}</p>}
+          <p className="sbx__fine">No signup, no email, no login.</p>
+        </div>
         <p className="sbx__fine">Research software evaluated by log replay. No claim about learning or classroom effectiveness.</p>
       </div>
     </section>

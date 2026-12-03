@@ -43,3 +43,6 @@
 .sbx__fine { font-size: .82rem; color: var(--v2-muted, #62635a); max-width: 80ch; }
 .sbx__code { background: #20211d; color: #f7f5ef; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: .85rem; line-height: 1.5; }
 @media (prefers-reduced-motion: reduce) { .sbx__fill { transition: none; } }
+.sbx__key { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.sbx__keyval { background: #f3f3ee; padding: .45rem .7rem; border-radius: 6px; word-break: break-all; font-size: .85rem; }
+.sbx__key .sbx__fine { flex-basis: 100%; margin: 0; }
