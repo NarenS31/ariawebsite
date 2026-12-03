@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit --pretty false",
     "check:parity": "node scripts/check-parity.mjs",
     "check:answers": "node scripts/check-answers.mjs",
-    "test": "npm run check:parity && npm run check:answers && npm run check:keys",
-    "check:keys": "node scripts/check-keys.mjs"
+    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:audit",
+    "check:keys": "node scripts/check-keys.mjs",
+    "check:audit": "node scripts/check-audit.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

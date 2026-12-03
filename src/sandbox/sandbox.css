@@ -46,3 +46,6 @@
 .sbx__key { margin-top: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 .sbx__keyval { background: #f3f3ee; padding: .45rem .7rem; border-radius: 6px; word-break: break-all; font-size: .85rem; }
 .sbx__key .sbx__fine { flex-basis: 100%; margin: 0; }
+.sbx__audit { margin: 1.5rem 0 0; background: #fff; border: 1px solid var(--v2-rule, #d9d5c6); border-radius: 10px; padding: 1rem; }
+.sbx__audit img { display: block; width: 100%; max-width: 900px; height: auto; margin-inline: auto; }
+.sbx__audit figcaption { font-size: .88rem; color: var(--v2-ink-2, #4a4b44); max-width: 80ch; margin: .75rem auto 0; }

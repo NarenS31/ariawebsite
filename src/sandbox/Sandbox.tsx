@@ -8,6 +8,7 @@ import { FROZEN } from "../pace/frozen";
 import { TRADEOFF } from "../pace/tradeoff";
 import type { Problem, Verdict } from "../study/check";
 import { answerFor, TRANSCRIPTS } from "./transcripts";
+import AuditFigure from "./AuditFigure";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
@@ -110,6 +111,8 @@ export default function Sandbox() {
             threshold speaks earlier and misses less help, at the cost of more interruptions.
           </p>
         </details>
+
+        <AuditFigure />
 
         <p className="sbx__fine">
           The sessions are scripted illustrations, not recorded students. The pause times are shown but not used by the policy. ARIA-Pace is evaluated by replaying historical logs. It makes no claim about
