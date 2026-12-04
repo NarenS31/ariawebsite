@@ -13,11 +13,11 @@ export function provider(): Provider | null {
 
 async function anthropic(user: string): Promise<ModelReply | null> {
   const client = new Anthropic({ timeout: 20_000, maxRetries: 1 });
+  const model = process.env.PRACTICE_ANTHROPIC_MODEL || "claude-opus-5-5";
   const r = await client.beta.messages.create({
-    model: process.env.PRACTICE_ANTHROPIC_MODEL || "claude-opus-5-5",
+    model,
     max_tokens: 4000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...(model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }), // Haiku has no server-side fallback
     output_config: { effort: "low", format: { type: "json_schema", schema: OUTPUT_SCHEMA } },
     system: SYSTEM_PROMPT,
     messages: [{ role: "user", content: user }],
