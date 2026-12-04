@@ -2,6 +2,7 @@ import { Hero, SitePage } from "../AriaExperience";
 import { ConferenceInvitation, ConferenceResearch } from "../HomeSections";
 import { Reveal } from "./motion";
 import Sandbox from "../sandbox/Sandbox";
+import StartHero from "../practice/StartHero";
 import IntegrateSection from "../sandbox/IntegrateSection";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
@@ -29,6 +30,7 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 export default function HomePage() {
   return (
     <SitePage progress>
+      <StartHero />
       <Sandbox />
       <div className="legacy-hero">
         <Hero />

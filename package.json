@@ -10,11 +10,13 @@
     "typecheck": "tsc --noEmit --pretty false",
     "check:parity": "node scripts/check-parity.mjs",
     "check:answers": "node scripts/check-answers.mjs",
-    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:audit",
+    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:audit && npm run check:practice",
     "check:keys": "node scripts/check-keys.mjs",
-    "check:audit": "node scripts/check-audit.mjs"
+    "check:audit": "node scripts/check-audit.mjs",
+    "check:practice": "node scripts/check-practice.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@neondatabase/serverless": "^1.2.0",
     "framer-motion": "12.38.0",
     "next": "16.2.3",
