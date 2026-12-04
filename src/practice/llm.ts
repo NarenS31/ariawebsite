@@ -13,7 +13,7 @@ export function provider(): Provider | null {
 
 async function anthropic(user: string): Promise<ModelReply | null> {
   const client = new Anthropic({ timeout: 20_000, maxRetries: 1 });
-  const model = process.env.PRACTICE_ANTHROPIC_MODEL || "claude-opus-5-5";
+  const model = process.env.PRACTICE_ANTHROPIC_MODEL || "claude-haiku-5-5";
   const r = await client.beta.messages.create({
     model,
     max_tokens: 4000,

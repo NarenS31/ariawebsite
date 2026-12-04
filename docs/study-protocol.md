@@ -15,7 +15,7 @@
 - Policy parity with the Python SDK: `npm run check:parity` (750 sequences x 3 profiles).
 
 ## Data
-`db/002_study_events.sql` (apply in the Neon SQL editor): `study_participants` and `study_events`. No names, emails, IP addresses or user agents; independent of `interest_signups`. One row per problem, written when the two 1 to 5 ratings are submitted. Participants can download their own log (JSONL) at the end.
+`db/003_study_events.sql` (apply in the Neon SQL editor): `study_participants` and `study_events`. No names, emails, IP addresses or user agents; independent of `interest_signups`. One row per problem, written when the two 1 to 5 ratings are submitted. Participants can download their own log (JSONL) at the end.
 
 ## Not claimed
 Nothing here measures learning. The study compares perceived helpfulness and annoyance, and solve behaviour, between two timing rules.
