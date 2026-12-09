@@ -1,5 +1,6 @@
 import { WindowLimiter } from "@/src/api/keys-core";
-import { bankResult, CUES, fallbackQuestion, pace, parseRequest, safeQuestion, type Correctness, type ModelReply } from "@/src/practice/core";
+import { bankResult, CUES, fallbackQuestion, pace, parseRequest, safeExample, safeQuestion, type Correctness, type ModelReply } from "@/src/practice/core";
+import { stageFor, stageForAsk, STAGE_NAME } from "@/src/practice/ladder";
 import { askModel, provider } from "@/src/practice/llm";
 import { bump, reserveModelCall } from "@/src/practice/stats";
 import bankJson from "@/src/study/problems.json";
@@ -43,15 +44,24 @@ export async function POST(request: Request) {
   if (hasImage && !IMAGE_TURNS.allow(req.sessionId)) return reply({ error: "That is a lot of images for one session. Try again in a little while." }, 429);
   if (!PER_CLIENT.allow(client) || !PER_SESSION.allow(req.sessionId)) return reply({ error: "You are going faster than this free service allows. Try again in a little while." }, 429);
 
+  // The ladder stage is fixed before the model is called (it shapes the prompt) by assuming this try is wrong; a right verdict simply ignores it.
+  const assumed = pace(req, "wrong").decision;
+  const stage = req.action === "ask" ? stageForAsk(req.stalls, req.nudges)
+    : stageFor({ fails: req.stalls + 1, speak: assumed.speak, risk: assumed.risk ?? 0, tau: assumed.tau ?? 0, nudges: req.nudges });
+
   let ai: ModelReply | null | undefined;           // undefined = not asked yet; at most one call per request
   const model = async () => {
-    if (ai === undefined) ai = provider() && (await reserveModelCall()) ? await askModel(req.problem, req.attempt, images) : null;
+    if (ai === undefined) ai = provider() && (await reserveModelCall()) ? await askModel(req.problem, req.attempt, images, { stage, steps: req.steps }) : null;
     return ai;
   };
   const question = async () => {
+    const s = stage === 1 ? 2 : stage;               // an explicit hint request is never Stage 1
     const m = await model();
-    if (m && safeQuestion(m.question, req.problem, req.attempt, hasImage)) return { question: m.question, source: "ai" as const };
-    return { question: fallbackQuestion(req.observations.length + req.attempt.length), source: "scripted" as const };
+    if (m && safeQuestion(m.question, req.problem, req.attempt, hasImage, { noDigits: s !== 3, steps: req.steps })
+      && (s !== 4 || safeExample(m.example, req.problem, m.seen))) {
+      return { question: m.question, ...(s === 4 ? { example: m.example } : {}), source: "ai" as const, stage: s, stageName: STAGE_NAME[s] };
+    }
+    return { question: fallbackQuestion(req.stalls + req.nudges + req.attempt.length, s), source: "scripted" as const, stage: s, stageName: STAGE_NAME[s] };
   };
 
   if (req.action === "ask") return reply({ kind: "asked", ...(await question()), observations: req.observations, counted: req.counted });
@@ -72,12 +82,13 @@ export async function POST(request: Request) {
   }
 
   const { observations, decision } = pace(req, result);
-  const held = result === "wrong" && !decision.speak;
-  const q = decision.speak ? await question() : null;
+  const held = result === "wrong" && stage === 1;
+  const q = result === "wrong" && !held ? await question() : null;
   await bump({ turns_paced: 1, hints_held: held ? 1 : 0 }).catch(() => {});
   return reply({
     kind: result === "right" ? "right" : held ? "held" : "question",
+    ...(held ? { stage: 1, stageName: STAGE_NAME[1] } : {}),
     message: result === "right" ? (checkedBy === "ai" ? CUES.rightAi : CUES.right) : held ? CUES.held : "A question for you:",
-    ...(q ?? {}), should_intervene: decision.speak, risk: decision.risk, tau: decision.tau, reason: decision.reason, checkedBy, observations, counted: true,
+    ...(q ?? {}), should_intervene: q ? true : decision.speak, ...(q && !decision.speak ? { escalated: true } : {}), risk: decision.risk, tau: decision.tau, reason: decision.reason, checkedBy, observations, counted: true,
   });
 }

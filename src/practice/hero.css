@@ -9,3 +9,5 @@
 @media (max-width: 560px) { .start__btn { flex: 1 1 100%; } }
 .start .start__pill { display: inline-block; font-size: .85rem; background: #fdf3cc; border-radius: 999px; padding: .3rem .8rem; font-variant-numeric: tabular-nums; margin-right: 1rem; }
 .start__more { display: inline-block; font-size: .9rem; color: inherit; }
+.start .start__pillrow { min-height: 2.4rem; }
+@media (max-width: 40rem) { .start .start__pillrow { min-height: 3.7rem; } }

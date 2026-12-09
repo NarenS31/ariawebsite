@@ -20,7 +20,7 @@
 .prac__entry--held, .prac__entry--question, .prac__entry--asked { background: #fdf3cc; border-radius: 8px; padding-inline: .75rem; margin-bottom: .4rem; }
 .prac__you { font-family: ui-monospace, monospace; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .prac__q { font-weight: 600; }
-.prac__q span, .prac__small { font-weight: 400; font-size: .75rem; color: #62635a; }
+.prac__q .prac__src, .prac__small { font-weight: 400; font-size: .75rem; color: #62635a; }
 .prac .prac__link { border: 0; background: none; padding-inline: 0; margin-top: .8rem; }
 .prac__check input { margin-right: .4rem; }
 .prac__receipt { border: 1px solid #d9d5c6; border-radius: 10px; padding: .9rem 1rem; margin-top: 1.5rem; }
@@ -48,3 +48,51 @@
 .prac__badge { display: inline-block; margin: 0 0 .7rem; padding: .3rem .8rem; border: 1px solid #20211d; border-radius: 999px; background: #fdf3cc; color: #20211d; font-size: .82rem; font-weight: 600; text-decoration: none; }
 .prac__badge:hover { background: #f8e69a; }
 .prac__badge:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
+
+/* derivation ledger, HUD, replay */
+.prac { --ink: #20211d; --paper: #f7f5ef; --line: #d9d5c6; --gold: #fdf3cc; --blue: #e6efff; --green: #e5f4e6; --red: #fde8e4; }
+.prac__ledgerh { margin-top: 0; }
+.prac__ledger { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
+.prac__line { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; padding: .65rem .85rem; background: #fff; min-width: 0; }
+.prac__line--valid { border-left-color: #2f7d32; } .prac__line--check { border-left-color: #b3261e; } .prac__line--next, .prac__line--hint { border-left-color: #8a6700; }
+.prac__linehead { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+.prac__badge2 { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .1rem .6rem; border: 1px solid currentColor; }
+.prac__badge2--valid { color: #1f5e22; background: var(--green); } .prac__badge2--check { color: #8c1c15; background: var(--red); } .prac__badge2--next { color: #6b5000; background: var(--gold); }
+.prac__stepmath { display: block; font-size: 1.15rem; margin: .35rem 0; overflow-x: auto; overflow-wrap: anywhere; }
+.prac__preview { margin: .3rem 0; padding: .4rem .6rem; background: var(--paper); border-radius: 8px; font-size: 1.05rem; overflow-x: auto; }
+.prac__problem { display: block; }
+.prac__tex .katex { font-size: 1.08em; } .prac__tex { white-space: nowrap; }
+.prac__reply p { margin: .3rem 0; }
+.prac__pill { display: inline-block; font-weight: 600; background: var(--gold); border: 1px solid #8a6700; border-radius: 999px; padding: .15rem .75rem; }
+.prac__card { border-radius: 10px; padding: .6rem .8rem; background: var(--blue); }
+.prac__card--s4 { background: #efe8ff; }
+.prac__stage { margin: 0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: #20326b; }
+.prac__twin { border: 1px dashed var(--ink); border-radius: 8px; padding: .5rem .7rem; margin: .5rem 0; background: #fff; }
+.prac__twinbody { display: block; white-space: pre-line; }
+.prac__hud { border: 1px solid var(--ink); border-radius: 12px; padding: .7rem .85rem; margin: .8rem 0 0; background: #fff; }
+.prac__hud--s1 { background: var(--gold); } .prac__hud--s2, .prac__hud--s3 { background: var(--blue); } .prac__hud--s4 { background: #efe8ff; }
+.prac__hudlabel { margin: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #4b4c44; }
+.prac__hudname { font-weight: 700; min-height: 1.6em; }
+.prac__ladder { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; padding: 0; margin: .5rem 0; text-align: center; }
+.prac__ladder li { display: grid; gap: .1rem; justify-items: center; font-size: .7rem; color: #4b4c44; }
+.prac__ladder li span { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; font-weight: 700; font-size: .85rem; }
+.prac__ladder li.is-on span { background: var(--ink); color: #fff; } .prac__ladder li.is-past span { background: #cfcbbb; }
+.prac__ladder small { font-size: .68rem; }
+.prac__meter { margin-top: .3rem; } .prac__track { position: relative; height: .55rem; background: #e8e5da; border-radius: 99px; overflow: visible; }
+.prac__fill { height: 100%; background: #2f7d32; border-radius: 99px; } .prac__fill.is-over { background: #b3261e; }
+.prac__tau { position: absolute; top: -.25rem; width: 2px; height: 1.05rem; background: var(--ink); }
+.prac__replay { border: 2px solid var(--ink); border-radius: 14px; padding: 1rem 1.1rem; margin: 1rem 0; background: #fff; }
+.prac__replay h2 { margin-top: 0; }
+.prac__tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0 0 1rem; }
+.prac__tiles div { background: var(--paper); border-radius: 10px; padding: .55rem .7rem; }
+.prac__tiles dt { font-size: .75rem; color: #4b4c44; } .prac__tiles dd { margin: 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.prac__timeline { list-style: none; margin: 0 0 .8rem; padding: 0 0 0 .3rem; border-left: 3px solid var(--line); display: grid; gap: .5rem; }
+.prac__node { position: relative; padding-left: .9rem; display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; }
+.prac__node::before { content: ""; position: absolute; left: -.6rem; top: .45rem; width: .8rem; height: .8rem; border-radius: 50%; background: #8a6700; border: 2px solid #fff; }
+.prac__node--valid::before { background: #2f7d32; } .prac__node--check::before { background: #b3261e; }
+.prac__node em { flex-basis: 100%; font-size: .8rem; color: #20326b; font-style: normal; font-weight: 700; }
+.prac__chip { font-size: .72rem; border: 1px solid var(--ink); border-radius: 99px; padding: 0 .5rem; background: var(--gold); }
+@media (min-width: 40rem) { .prac__tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .prac * { transition: none !important; animation: none !important; } }
+.prac__q { font-size: 1.05rem; margin: .4rem 0 .2rem; }
+.prac__receipt pre { overflow-wrap: anywhere; }

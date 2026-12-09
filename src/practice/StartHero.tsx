@@ -23,7 +23,7 @@ export default function StartHero() {
           <a className="start__btn start__btn--ink" href="/practice">Practice Any Problem (Free)</a>
           <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
         </div>
-        {st && <p className="start__pill">Practice sessions {n(st.sessions_started)} · Turns paced {n(st.turns_paced)} · Hints held {n(st.hints_held)}</p>}
+        <div className="start__pillrow">{st && <p className="start__pill">Practice sessions {n(st.sessions_started)} · Turns paced {n(st.turns_paced)} · Hints held {n(st.hints_held)}</p>}</div>
         <a className="start__more" href="#sandbox">Or see how it decides ↓</a>
       </div>
     </section>

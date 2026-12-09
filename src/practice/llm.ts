@@ -1,6 +1,7 @@
 // Server only. One short call per request. Anthropic through the official SDK; OpenAI over HTTPS. Any failure returns null and the caller falls back.
 import Anthropic from "@anthropic-ai/sdk";
 import { OUTPUT_SCHEMA, parseModelReply, SYSTEM_PROMPT, userPrompt, type ImageUrl, type ModelReply } from "./core";
+import type { Stage } from "./ladder";
 
 /** Images exist only in this request's memory: they are passed to the provider and dropped. Nothing here writes or logs them. */
 export type Images = { problem: ImageUrl | null; work: ImageUrl | null };
@@ -50,11 +51,11 @@ async function openai(user: string, im: Images): Promise<ModelReply | null> {
   return parseModelReply((await r.json()).choices?.[0]?.message?.content ?? "");
 }
 
-export async function askModel(problem: string, attempt: string, im: Images = { problem: null, work: null }): Promise<ModelReply | null> {
+export async function askModel(problem: string, attempt: string, im: Images = { problem: null, work: null }, ctx: { stage?: Stage; steps?: string[] } = {}): Promise<ModelReply | null> {
   const p = provider();
   if (!p) return null;
   try {
-    return await (p === "anthropic" ? anthropic : openai)(userPrompt(problem, attempt, { problem: !!im.problem, work: !!im.work }), im);
+    return await (p === "anthropic" ? anthropic : openai)(userPrompt(problem, attempt, { problem: !!im.problem, work: !!im.work }, ctx), im);
   } catch {
     return null; // never log request contents
   }

@@ -38,10 +38,12 @@ export function roomUrl(origin: string, code: string, set: RoomSet | null): stri
   return `${origin}/practice?room=${code}` + (set && set.problems.length ? `#set=${encodeSet(set)}` : "");
 }
 
+import { replayLines, type Replay } from "./replay.ts";
+
 export type Tally = { room: string | null; attempted: number; held: number; shown: number; requested: number; activeMs: number };
 
 /** Counts and a duration only: no problem text, no answers, no names. */
-export function receipt(t: Tally, date: string): string {
+export function receipt(t: Tally, date: string, replays: Replay[] = []): string {
   const mins = Math.floor(t.activeMs / 60000), secs = Math.round((t.activeMs % 60000) / 1000);
   return [
     "ARIA practice receipt",
@@ -52,6 +54,7 @@ export function receipt(t: Tally, date: string): string {
     `Guiding questions shown by the pacing rule: ${t.shown}`,
     `Guiding questions the student asked for: ${t.requested}`,
     `Active work time: ${mins} min ${secs} s`,
+    ...(replays.length ? ["", "How the student worked (statuses and timing only, no problem text):", ...replays.flatMap((r, i) => replayLines(r, `Problem ${i + 1}`)), ""] : []),
     "Self-reported by the student's browser. Contains no names, problems or answers, and is not a grade.",
   ].join("\n");
 }

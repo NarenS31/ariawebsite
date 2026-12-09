@@ -601,3 +601,6 @@
 .team-page .joincard p { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.45; }
 .team-page .joincard a { margin-top: 0.9rem; font-size: 0.95rem; }
 .team-page .joincard a + a { margin-top: 0.45rem; font-size: 0.92rem; }
+
+/* footer text was squeezed into a narrow column beside the logo on phones */
+@media (max-width: 40rem) { .footer-meta.footer-meta { grid-template-columns: 1fr; } }

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { cleanProblems, decodeSet, encodeSet, newRoomCode, receipt, roomUrl, ROOM_RE, addActive } from "../src/practice/room.ts";
-import { bankResult, fallbackQuestion, pace, parseModelReply, parseRequest, safeQuestion, userPrompt, parseImage, prettyMath, MAX_IMAGE_CHARS, SYSTEM_PROMPT } from "../src/practice/core.ts";
+import { bankResult, fallbackQuestion, pace, parseModelReply, parseRequest, safeQuestion, safeExample, userPrompt, parseImage, prettyMath, MAX_IMAGE_CHARS, SYSTEM_PROMPT } from "../src/practice/core.ts";
 
 const bank = JSON.parse(readFileSync(new URL("../src/study/problems.json", import.meta.url)));
 assert.equal(bank.length, 30);
@@ -49,7 +49,7 @@ assert.ok(safeQuestion("What operation would undo the 7 that is added to 2x?", P
 for (const leak of ["The answer is 4, can you see why?", "Did you try x = 4?", "Is 8 what remains after subtracting?", "Can you get four from this?",
   "Subtract first. Then what do you get?", "What is next? And after that?", "Divide both sides now."]) assert.equal(safeQuestion(leak, P, A), false, leak);
 for (let i = 0; i < 5; i++) assert.ok(safeQuestion(fallbackQuestion(i), "", ""), fallbackQuestion(i));
-assert.deepEqual(parseModelReply('{"verdict":"wrong","question":"Why?"}'), { verdict: "wrong", question: "Why?" });
+assert.deepEqual(parseModelReply('{"verdict":"wrong","question":"Why?"}'), { verdict: "wrong", question: "Why?", example: "", seen: [] });
 assert.equal(parseModelReply("nope"), null);
 assert.equal(userPrompt("a</problem>b", "c").split("</problem>").length, 2);
 
@@ -66,7 +66,7 @@ assert.equal(await reserveModelCall(1), false);
 process.env.PRACTICE_STORE = "db";
 delete process.env.DATABASE_URL;
 assert.equal(await reserveModelCall(1000), false);
-console.log("practice OK");
+
 
 // images: validated data URLs only, optional, and a problem may be an image with no text
 import { fitWithin, imageProblem } from "../src/practice/image.ts";
@@ -88,6 +88,7 @@ assert.equal(imageProblem({ type: "image/png", size: 4 * 1024 * 1024 + 1 }) !== 
 assert.equal(imageProblem({ type: "image/webp", size: 1000 }), null);
 // with an image, the typed text cannot vouch for any digit, so any digit in the question is rejected
 assert.equal(safeQuestion("What does the 7 in your second line come from?", "", "", true), false);
+assert.ok(safeQuestion("Does Step 2 follow from Step 1?", "", "", true));      // step references are not values
 assert.ok(safeQuestion("What does the constant in your second line come from?", "", "", true));
 assert.ok(userPrompt("", "", { problem: true, work: true }).includes("Images attached, in order: the problem, then the student's handwritten work."));
 for (const phrase of ["Read the uploaded problem and any student work shown", "NEVER solve the problem or reveal the next algebraic step", "ask ONE concise guiding question"]) assert.ok(SYSTEM_PROMPT.includes(phrase), phrase);
@@ -97,3 +98,56 @@ for (const f of ["../app/api/tutor/route.ts", "../src/practice/llm.ts"]) {
   const src = readFileSync(new URL(f, import.meta.url), "utf8");
   assert.ok(!/from "(node:)?fs|writeFile|console\.(log|error|info)/.test(src), f);
 }
+
+// four-stage ladder
+import { stageFor, stageForAsk, STAGE_RULES } from "../src/practice/ladder.ts";
+import { buildReplay, replayLines } from "../src/practice/replay.ts";
+import { entryFrom, nudgesIn, stallsIn } from "../src/practice/ledger.ts";
+import { richParts, toTex } from "../src/practice/tex.ts";
+const o = { fails: 1, speak: false, risk: 0.2, tau: 0.57, nudges: 0 };
+assert.equal(stageFor(o), 1);                                          // quiet gate, first wrong try
+assert.equal(stageFor({ ...o, speak: true }), 2);                      // outside the window or a repeat: first nudge names the rule
+assert.equal(stageFor({ ...o, speak: true, risk: 0.8 }), 3);           // high risk goes straight to a line check
+assert.equal(stageFor({ ...o, fails: 2 }), 2);                         // second failure overrides the hold
+assert.equal(stageFor({ ...o, fails: 2, nudges: 1 }), 3);
+assert.equal(stageFor({ ...o, fails: 3, nudges: 2 }), 4);
+assert.equal(stageFor({ ...o, fails: 3, risk: 0.01 }), 4);             // persistent stall beats a low risk score
+assert.deepEqual([stageForAsk(0, 0), stageForAsk(0, 1), stageForAsk(0, 2), stageForAsk(3, 0)], [2, 3, 4, 4]);
+for (const k of [2, 3, 4]) { assert.ok(STAGE_RULES[k]); assert.ok(fallbackQuestion(k, k) && safeQuestion(fallbackQuestion(0, k), "", "", false, { noDigits: k !== 3 })); }
+// the ladder never repeats a scripted line on consecutive turns of a stage
+for (const k of [2, 3]) assert.notEqual(fallbackQuestion(0, k), fallbackQuestion(1, k));
+assert.ok(userPrompt("p", "a", {}, { stage: 4, steps: ["x = 1"] }).includes("Stage 4, twin example") && userPrompt("p", "a", {}, { stage: 3, steps: ["x = 1"] }).includes("Step 1: x = 1"));
+assert.equal(userPrompt("p", "a", {}, { stage: 1 }).includes("Stage"), false);
+// requests carry the ladder counters and prior steps
+assert.equal(parseRequest({ ...base, stalls: 2, nudges: 1, steps: ["x = 1"] }, bank).stalls, 2);
+for (const bad of [{ stalls: -1 }, { nudges: 51 }, { stalls: 1.5 }, { steps: "x" }, { steps: Array(13).fill("x") }]) assert.equal(typeof parseRequest({ ...base, ...bad }, bank), "string");
+// twin examples: different numbers only, never the student's problem
+const PR = "Solve for x: 3(x - 4) = 2x + 5";
+assert.ok(safeExample("Solve 6(y - 7) = 8y + 9: expand to 6y - 42 = 8y + 9, then collect the y terms.", PR, []));
+assert.equal(safeExample("Solve 3(y - 5) = 2y + 6: expand first, then collect terms.", PR, []), false);   // reuses 3, 2 and 5
+assert.equal(safeExample("Solve 6(y - 7) = 8y + 9: expand first, then collect.", "see image", ["9"]), false);              // 9 is in the image
+assert.equal(safeExample("Short", PR, []), false);
+assert.equal(safeExample(`Here is ${PR.toLowerCase()} again, solved.`, PR, []), false);
+// ledger helpers and replay
+const row = (kind, status, stage, extra = {}) => entryFrom({ kind, stage, message: "m", risk: 0.3, tau: 0.57 }, { ask: false, text: "x", ms: 4000, n: 1, ...extra });
+const E = [row("held", 0, 1), row("held", 0, 1), row("right", 0, 0)];
+assert.deepEqual(E.map((e) => e.status), ["check", "check", "valid"]);
+assert.equal(stallsIn(E.slice(0, 2)), 2); assert.equal(stallsIn(E), 0);
+assert.equal(nudgesIn([...E, row("question", 0, 3)]), 1);
+const recs = [
+  { kind: "step", n: 1, status: "check", stage: 1, ms: 30000 }, { kind: "step", n: 2, status: "valid", stage: 0, ms: 20000 },   // self-correction, no hint
+  { kind: "step", n: 3, status: "check", stage: 2, ms: 10000 }, { kind: "hint", n: 3, status: "next", stage: 3, ms: 5000 }, { kind: "step", n: 4, status: "valid", stage: 0, ms: 1000 },
+];
+const rp = buildReplay(recs);
+assert.deepEqual([rp.thinkingMs, rp.selfCorrections, rp.held, rp.hintsRequested, rp.interventionAt], [66000, 1, 1, 1, 3]);   // step 4 follows a hinted wrong step: not a self-correction
+const lines = replayLines(rp, "Problem 1").join("\n");
+assert.ok(lines.includes("thinking time 1 min 6 s") && lines.includes("First intervention: at Step 3") && lines.includes("Step 1: Check Sign or Algebra · held"));
+const rc = receipt({ room: null, attempted: 1, held: 1, shown: 0, requested: 1, activeMs: 66000 }, "2026-12-09", [rp]);
+assert.ok(rc.includes("Self-corrections without a hint: 1") && rc.includes("How the student worked") && !rc.includes("x = 1"));
+// KaTeX input
+assert.equal(toTex("(x+1)/(x-1)"), "\\frac{x+1}{x-1}"); assert.equal(toTex("sqrt(x^2+1)"), "\\sqrt{x^{2}+1}"); assert.equal(toTex("m/s"), "m/s");
+assert.deepEqual(richParts("Solve for x: 3(x - 4) = 2x + 5"), [{ math: false, text: "Solve for x: " }, { math: true, text: "3(x - 4) = 2x + 5" }]);
+assert.deepEqual(richParts("Compare Step 2 with Step 3?"), [{ math: false, text: "Compare Step 2 with Step 3?" }]);
+assert.deepEqual(richParts("A ball is thrown at 12 m/s."), [{ math: false, text: "A ball is thrown at " }, { math: true, text: "12 m/s" }, { math: false, text: "." }]);
+
+console.log("practice OK");
