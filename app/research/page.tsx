@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import {
   IdeasBuildOn,
   Inspiration,
@@ -15,7 +17,11 @@ export const metadata: Metadata = {
     "ARIA's evidence to date: software checks on synthetic text, an offline replay of real student logs, the limitations of each, and the open questions.",
 };
 
+// Drop the PDF at public/papers/aria-cale-aaai.pdf and the download link appears on the next build.
+const PAPER_PDF = "/papers/aria-cale-aaai.pdf";
+
 export default function ResearchPage() {
+  const hasPdf = existsSync(join(process.cwd(), "public", PAPER_PDF));
   return (
     <SitePage>
       <PageIntro kicker="Research" title="What the evidence shows, and what it does not.">
@@ -23,6 +29,15 @@ export default function ResearchPage() {
         replay of real student logs. Neither is a learning result. Each number below says which
         kind it is, and the limitations section says why each claim is phrased the way it is.
       </PageIntro>
+      <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
+        <h2 id="paper-h">Paper</h2>
+        <p>
+          Our paper on ARIA-Pace was accepted at the AAAI CALE-AI Workshop. Acceptance means reviewers judged the work
+          suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
+          synthetic checks described below, and nothing on this site has been shown to improve learning.
+        </p>
+        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "The PDF will be posted here."}</p>
+      </section>
       <Research />
       <Limitations />
       <TestingNext />

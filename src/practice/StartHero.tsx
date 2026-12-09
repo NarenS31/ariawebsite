@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import "./practice.css";
 import "./hero.css";
+import ResearchBadge from "./ResearchBadge";
 
 type Stats = { sessions_started: number; turns_paced: number; hints_held: number };
 
@@ -15,8 +16,9 @@ export default function StartHero() {
   return (
     <section className="start" aria-labelledby="start-h">
       <div className="start__wrap">
+        <ResearchBadge />
         <h1 id="start-h">Practice math with a tutor built to ask, not tell.</h1>
-        <p>Bring any problem. No account, no extension.</p>
+        <p>Paste a screenshot of any homework problem, or type it. No account, no extension.</p>
         <div className="start__cta">
           <a className="start__btn start__btn--ink" href="/practice">Practice Any Problem (Free)</a>
           <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>

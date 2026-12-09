@@ -14,15 +14,16 @@ const reply = (body: object, status = 200) => Response.json(body, { status, head
 // In memory, per server instance: speed bumps. The daily model-call cap in the database is the spending limit.
 const PER_SESSION = new WindowLimiter(60, 3600_000);
 const PER_CLIENT = new WindowLimiter(400, 3600_000);   // generous: a whole classroom can share one address
+const IMAGE_TURNS = new WindowLimiter(30, 3600_000);   // image turns cost more, so they get a tighter session limit
 const NEW_SESSIONS = new WindowLimiter(120, 3600_000);
 
 /** { action: "start" } counts a session. { action: "attempt" | "ask", sessionId, problemId | problem, attempt, observations, counted, selfCheck? }.
- *  Problem and attempt text is never stored or logged here. */
+ *  Problem and attempt text, and any problemImage / workImage (data URLs, in memory for this request only), are never stored or logged here. */
 export async function POST(request: Request) {
   // Address used only as an in-memory rate-limit key; never stored.
   const client = (request.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
   const raw = await request.text();
-  if (raw.length > 4000) return reply({ error: "That is too long. Shorten the problem or your attempt." }, 413);
+  if (raw.length > 3_400_000) return reply({ error: "That is too large. Use a smaller image." }, 413);
   let body: Record<string, unknown>;
   try { body = JSON.parse(raw); } catch { return reply({ error: "Send JSON." }, 400); }
   if (!body || typeof body !== "object") return reply({ error: "Send JSON." }, 400);
@@ -35,16 +36,21 @@ export async function POST(request: Request) {
 
   const req = parseRequest(body, BANK);
   if (typeof req === "string") return reply({ error: `Invalid ${req}.` }, 400);
+  const images = { problem: req.problemImage, work: req.workImage };
+  const hasImage = !!(images.problem || images.work);
+  if (!hasImage && raw.length > 4000) return reply({ error: "That is too long. Shorten the problem or your attempt." }, 413);
+  if (hasImage && provider() === null) return reply({ error: "Reading an image needs the AI tutor, which is not connected here. Type the problem instead." }, 503);
+  if (hasImage && !IMAGE_TURNS.allow(req.sessionId)) return reply({ error: "That is a lot of images for one session. Try again in a little while." }, 429);
   if (!PER_CLIENT.allow(client) || !PER_SESSION.allow(req.sessionId)) return reply({ error: "You are going faster than this free service allows. Try again in a little while." }, 429);
 
   let ai: ModelReply | null | undefined;           // undefined = not asked yet; at most one call per request
   const model = async () => {
-    if (ai === undefined) ai = provider() && (await reserveModelCall()) ? await askModel(req.problem, req.attempt) : null;
+    if (ai === undefined) ai = provider() && (await reserveModelCall()) ? await askModel(req.problem, req.attempt, images) : null;
     return ai;
   };
   const question = async () => {
     const m = await model();
-    if (m && safeQuestion(m.question, req.problem, req.attempt)) return { question: m.question, source: "ai" as const };
+    if (m && safeQuestion(m.question, req.problem, req.attempt, hasImage)) return { question: m.question, source: "ai" as const };
     return { question: fallbackQuestion(req.observations.length + req.attempt.length), source: "scripted" as const };
   };
 

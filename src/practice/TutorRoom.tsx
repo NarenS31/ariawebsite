@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import "./practice.css";
+import ResearchBadge from "./ResearchBadge";
 import { cleanProblems, MAX_PROBLEMS, newRoomCode, roomUrl } from "./room";
 
 export default function TutorRoom() {
@@ -22,6 +23,7 @@ export default function TutorRoom() {
 
   return (
     <div className="prac">
+      <ResearchBadge />
       <p className="prac__eyebrow">For tutors · free · no accounts</p>
       <h1>Send your student a practice room.</h1>
       <p>They open the link and start working. The tutor in the room is built to ask a question, or stay quiet, rather than hand over the step. At the end they can paste you a short receipt.</p>
