@@ -20,11 +20,11 @@ export default function StartHero() {
         <h1 id="start-h">Practice math with a tutor built to ask, not tell.</h1>
         <p>Paste a screenshot of any homework problem, or type it. No account, no extension.</p>
         <div className="start__cta">
-          <a className="start__btn start__btn--ink" href="/practice">Practice Any Problem (Free)</a>
+          <a className="start__btn start__btn--ink" href="/practice">Paste a Problem &amp; Practice</a>
           <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
         </div>
         <div className="start__pillrow">{st && <p className="start__pill">Practice sessions {n(st.sessions_started)} · Turns paced {n(st.turns_paced)} · Hints held {n(st.hints_held)}</p>}</div>
-        <a className="start__more" href="#sandbox">Or see how it decides ↓</a>
+        <a className="start__more" href="#how-it-works">Or see how it decides ↓</a>
       </div>
     </section>
   );

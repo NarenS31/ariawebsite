@@ -31,7 +31,6 @@ export default function HomePage() {
   return (
     <SitePage progress>
       <StartHero />
-      <Sandbox />
       <div className="legacy-hero">
         <Hero />
       </div>
@@ -66,6 +65,17 @@ export default function HomePage() {
               </figure>
             </Reveal>
           </div>
+        </section>
+
+        <section className="band band--white howitworks" id="how-it-works" aria-labelledby="hiw-h">
+          <div className="wrap">
+            <Reveal className="sechead">
+              <p className="eyebrow">Research &amp; benchmarks</p>
+              <h2 id="hiw-h">How ARIA-Pace Works (Research &amp; Benchmarks)</h2>
+              <p>Replay three sessions, compare two timing policies, and see the audit on simulated students. Every number is from offline replay or simulation, not a classroom study.</p>
+            </Reveal>
+          </div>
+          <Sandbox />
         </section>
 
         <IntegrateSection />

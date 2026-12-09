@@ -5,7 +5,7 @@ import { fmtDuration, STATUS_LABEL, type Replay } from "./replay";
 import { STAGE_NAME } from "./ladder";
 
 /** Post-problem timeline: how the student worked, not what they wrote. */
-export default function ReplayCard({ replay, onCopy, onNext, copied }: { replay: Replay; onCopy: () => void; onNext: () => void; copied: string }) {
+export default function ReplayCard({ replay, onCopy, onNext, onShare, copied, shared, shareLine }: { replay: Replay; onCopy: () => void; onNext: () => void; onShare: () => void; copied: string; shared: string; shareLine: string }) {
   const calm = useReducedMotion();
   const firstIdx = replay.steps.findIndex((r) => (r.kind === "step" && r.stage >= 2) || r.kind === "hint");
   const tiles: [string, string][] = [
@@ -30,7 +30,9 @@ export default function ReplayCard({ replay, onCopy, onNext, copied }: { replay:
         ))}
       </ol>
       <p className="prac__small">Statuses and timing only; your steps are not in the replay or the receipt. Thinking time counts each pause up to 3 minutes. Self-reported by your browser, not a grade.</p>
-      <div className="prac__row"><button className="prac__primary" onClick={onCopy}>Copy Session Receipt</button><button onClick={onNext}>Another problem</button></div>
+      <div className="prac__row"><button className="prac__primary" onClick={onCopy}>Copy Session Receipt</button><button onClick={onShare}>Challenge a Friend / Share Replay</button><button onClick={onNext}>Another problem</button></div>
+      <p className="prac__small">The share link carries only: {shareLine}. No steps, names or photos.</p>
+      {shared && <p role="status" data-testid="shared">{shared}</p>}
       {copied && <p role="status">{copied}</p>}
     </motion.section>
   );

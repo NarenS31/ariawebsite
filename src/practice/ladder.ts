@@ -22,8 +22,11 @@ export function stageForAsk(stalls: number, nudges: number): Stage {
   return nudges === 0 ? 2 : 3;
 }
 
+export const CLOSING = "Now try applying that same pattern to your step.";
+
+// Wording for the live models. Short, warm and plain; the output guard in core.ts still checks every reply.
 export const STAGE_RULES: Record<2 | 3 | 4, string> = {
-  2: "Stage 2, rule cue: in \"question\", ask one question that names the mathematical property, rule or theorem the student needs, without using any digits. Leave \"example\" empty.",
-  3: "Stage 3, line check: in \"question\", point at the exact step or term in the student's work where the derivation went off (cite typed steps as \"Step N\" from the numbered list, or describe the term in the image) and ask one question about it. Do not say what the correct step is. Leave \"example\" empty.",
-  4: "Stage 4, twin example: in \"example\", write a brand-new, simpler worked example of the same technique using completely different numbers (2 to 4 short plain-text lines, never the student's numbers). In \"question\", ask one question that asks the student to apply the same pattern to their own problem, using no digits. Never solve or restate the student's problem. In \"seen\", list every number you can read in the problem or work images.",
+  2: "Stage 2, rule cue. Write one or two short, friendly sentences in \"question\", the last ending in a question mark. Name the exact property or theorem in plain words (for example \"the distributive property\"), then ask one short check-in question about whether it applies. No digits. No praise filler. Leave \"example\" empty.",
+  3: "Stage 3, line check. Write one or two short, friendly sentences in \"question\", the last ending in a question mark. Point at the exact place the work went off: cite \"Step N\" from the numbered list, or name the specific sign or term in the image. Say what looks different, never what the corrected expression is. Leave \"example\" empty.",
+  4: "Stage 4, twin example. Put exactly two short lines in \"example\": line 1 states a brand-new, simpler problem of the same type with completely fresh numbers (none from the student's problem or work); line 2 shows the key move on it and its result. Plain text, no preamble. Leave \"question\" empty. In \"seen\", list every number you can read in the problem or work images.",
 };

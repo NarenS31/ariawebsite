@@ -1,6 +1,6 @@
 import { WindowLimiter } from "@/src/api/keys-core";
 import { bankResult, CUES, fallbackQuestion, pace, parseRequest, safeExample, safeQuestion, type Correctness, type ModelReply } from "@/src/practice/core";
-import { stageFor, stageForAsk, STAGE_NAME } from "@/src/practice/ladder";
+import { CLOSING, stageFor, stageForAsk, STAGE_NAME } from "@/src/practice/ladder";
 import { askModel, provider } from "@/src/practice/llm";
 import { bump, reserveModelCall } from "@/src/practice/stats";
 import bankJson from "@/src/study/problems.json";
@@ -57,9 +57,11 @@ export async function POST(request: Request) {
   const question = async () => {
     const s = stage === 1 ? 2 : stage;               // an explicit hint request is never Stage 1
     const m = await model();
-    if (m && safeQuestion(m.question, req.problem, req.attempt, hasImage, { noDigits: s !== 3, steps: req.steps })
-      && (s !== 4 || safeExample(m.example, req.problem, m.seen))) {
-      return { question: m.question, ...(s === 4 ? { example: m.example } : {}), source: "ai" as const, stage: s, stageName: STAGE_NAME[s] };
+    if (m && s === 4 && safeExample(m.example, req.problem, m.seen)) {              // the twin is the model's; the closing line is ours
+      return { question: CLOSING, example: m.example, source: "ai" as const, stage: s, stageName: STAGE_NAME[s] };
+    }
+    if (m && s !== 4 && safeQuestion(m.question, req.problem, req.attempt, hasImage, { noDigits: s === 2, steps: req.steps })) {
+      return { question: m.question, source: "ai" as const, stage: s, stageName: STAGE_NAME[s] };
     }
     return { question: fallbackQuestion(req.stalls + req.nudges + req.attempt.length, s), source: "scripted" as const, stage: s, stageName: STAGE_NAME[s] };
   };

@@ -10,6 +10,7 @@ import Hud from "./Hud";
 import Tex from "./Math";
 import ReplayCard from "./ReplayCard";
 import ResearchBadge from "./ResearchBadge";
+import { challengeText, challengeUrl, decodeChallenge, fromReplay, type Challenge } from "./challenge";
 import { entryFrom, nudgesIn, stallsIn, stepCount, toRecs, type Entry } from "./ledger";
 import { buildReplay, STATUS_LABEL, type Replay } from "./replay";
 import { addActive, decodeSet, receipt, ROOM_RE, MAX_PROBLEM_CHARS, type RoomSet } from "./room";
@@ -33,6 +34,7 @@ export default function PracticeApp() {
   const [finished, setFinished] = useState(false);
   const [selfFor, setSelfFor] = useState<string | null>(null);
   const [pImg, setPImg] = useState<string | null>(null), [wImg, setWImg] = useState<string | null>(null), [imgErr, setImgErr] = useState(""), [over, setOver] = useState(false);
+  const [challenge, setChallenge] = useState<Challenge | null>(null), [shared, setShared] = useState("");
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [copied, setCopied] = useState(""), [done, setDone] = useState("");
   const fileRef = useRef<HTMLInputElement>(null), camRef = useRef<HTMLInputElement>(null);
   const target = useRef<"problem" | "work">("problem");
@@ -44,6 +46,7 @@ export default function PracticeApp() {
     const r = ROOM_RE.test(code) ? code : null;
     setRoom(r);
     setSet(decodeSet(window.location.hash));
+    setChallenge(decodeChallenge(new URLSearchParams(window.location.search).get("challenge"), BANK.map((p) => p.id)));
     let saved: Session | null = null;
     try { saved = JSON.parse(sessionStorage.getItem(`${KEY}:${r ?? ""}`) ?? "null"); } catch { /* ignore */ }
     setS(saved ? { ...saved, replays: saved.replays ?? [] } : { sid: crypto.randomUUID(), obs: [], attempted: 0, held: 0, shown: 0, requested: 0, activeMs: 0, replays: [] });
@@ -72,7 +75,7 @@ export default function PracticeApp() {
     setS((x) => (x ? { ...x, activeMs: addActive(x.activeMs, prev, now) } : x));
   }
   function open(next: Current) {
-    setCur(next); setEntries([]); setFinished(false); setAttempt(""); setWImg(null); setImgErr(""); setCounted(false); setSelfFor(null); setErr(""); setDone(""); setCopied("");
+    setCur(next); setEntries([]); setFinished(false); setAttempt(""); setWImg(null); setImgErr(""); setCounted(false); setSelfFor(null); setErr(""); setDone(""); setCopied(""); setShared("");
     last.current = Date.now(); stepStart.current = Date.now();
     if (!started.current) {
       started.current = true;
@@ -131,6 +134,14 @@ export default function PracticeApp() {
     try { await navigator.clipboard.writeText(text); setCopied("Copied. Paste it to your tutor."); } catch { setCopied("Select the text below and copy it."); }
   }
 
+  const solved = !!entries.length && entries[entries.length - 1].status === "valid";
+  async function share() {
+    if (!replay || !cur) return;
+    const c = fromReplay(replay, cur.problemId, solved);
+    const url = challengeUrl(window.location.origin, c);
+    const msg = `${challengeText(c)}. ${cur.problemId ? "Can you beat it?" : "Try a problem of your own."} ${url}`;
+    try { await navigator.clipboard.writeText(msg); setShared("Challenge copied. Send it to a friend or study group."); } catch { setShared(msg); }
+  }
   const replay = useMemo(() => (finished && stepCount(entries) ? buildReplay(toRecs(entries)) : null), [finished, entries]);
   const topics = [...new Set(BANK.map((p) => p.topic))];
   const canPaste = !set || set.allowPaste;
@@ -171,6 +182,16 @@ export default function PracticeApp() {
       <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
       {!cur && (
         <>
+          {challenge && (() => {
+            const bp = challenge.p ? BANK.find((x) => x.id === challenge.p) : null;
+            return (
+              <section className="prac__challenge" aria-label="Challenge from a friend">
+                <p className="prac__stage">A friend&apos;s challenge</p>
+                <p><b>{challengeText(challenge)}</b></p>
+                {bp ? <><p><Tex text={bp.prompt} className="prac__problem" /></p><button className="prac__primary" onClick={() => open({ problemId: bp.id, text: bp.prompt })}>Try the same problem</button></> : <p className="prac__small">Pick or paste a problem below and see how your own replay compares.</p>}
+              </section>
+            );
+          })()}
           {canPaste && (
             <section aria-labelledby="drop-h">
               <h2 id="drop-h">Paste Screenshot (<kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>Cmd</kbd>+<kbd>V</kbd>), Upload Image, or Type Problem</h2>
@@ -234,7 +255,7 @@ export default function PracticeApp() {
                 ))}
               </AnimatePresence>
             </ol>
-            {replay && <ReplayCard replay={replay} copied={copied} onCopy={copyReceipt} onNext={leave} />}
+            {replay && <ReplayCard replay={replay} copied={copied} onCopy={copyReceipt} onNext={leave} onShare={share} shared={shared} shareLine={challengeText(fromReplay(replay, cur.problemId, solved))} />}
             {!finished && (selfFor !== null ? (
               <div className="prac__self">
                 <p>We could not check this automatically. Do you think your step is right?</p>

@@ -96,3 +96,4 @@
 @media (prefers-reduced-motion: reduce) { .prac * { transition: none !important; animation: none !important; } }
 .prac__q { font-size: 1.05rem; margin: .4rem 0 .2rem; }
 .prac__receipt pre { overflow-wrap: anywhere; }
+.prac__challenge { border: 2px solid var(--ink); border-radius: 12px; padding: .8rem 1rem; background: var(--gold); margin: 1rem 0; } .prac__challenge p { margin: .3rem 0; }

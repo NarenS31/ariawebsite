@@ -44,7 +44,8 @@ assert.equal(held.decision.reason, "wrong_risk_lt_tau");
 
 // output guard
 const P = "Solve for x: 2x + 7 = 15", A = "x = 11";
-assert.ok(safeQuestion("What happens to the 7 when you move it across the equals sign?", P, A) === false); // "equals" is rejected
+assert.ok(safeQuestion("What happens to the 7 when you move it across the equals sign?", P, A));   // natural phrasing is fine; "equals" only matters as a claim
+assert.equal(safeQuestion("What does 2x equals here?", P, A), false);
 assert.ok(safeQuestion("What operation would undo the 7 that is added to 2x?", P, A));
 for (const leak of ["The answer is 4, can you see why?", "Did you try x = 4?", "Is 8 what remains after subtracting?", "Can you get four from this?",
   "Subtract first. Then what do you get?", "What is next? And after that?", "Divide both sides now."]) assert.equal(safeQuestion(leak, P, A), false, leak);
@@ -149,5 +150,38 @@ assert.equal(toTex("(x+1)/(x-1)"), "\\frac{x+1}{x-1}"); assert.equal(toTex("sqrt
 assert.deepEqual(richParts("Solve for x: 3(x - 4) = 2x + 5"), [{ math: false, text: "Solve for x: " }, { math: true, text: "3(x - 4) = 2x + 5" }]);
 assert.deepEqual(richParts("Compare Step 2 with Step 3?"), [{ math: false, text: "Compare Step 2 with Step 3?" }]);
 assert.deepEqual(richParts("A ball is thrown at 12 m/s."), [{ math: false, text: "A ball is thrown at " }, { math: true, text: "12 m/s" }, { math: false, text: "." }]);
+
+
+// tuned guard: natural, encouraging phrasing passes; reveals and instructions still fail
+const Q = (q, p = P, a = A, img = false, o = {}) => safeQuestion(q, p, a, img, o);
+assert.ok(Q("Nice start. Which property lets you rewrite the part in brackets?", P, A, false, { noDigits: true }));
+assert.ok(Q("Good thinking. Does the sign in Step 2 match the sign in Step 1?", "", "", true));
+assert.ok(Q("You wrote 2x = 8. Does that follow from the line above it?", P, "2x = 8"));          // quotes the student's own line
+assert.equal(Q("You wrote x = 4. Does that follow from the line above it?", P, "x = 11"), false);   // states a new equation
+assert.equal(Q("Nice try. Subtract the 7 first. What do you get?", P, A), false);
+assert.equal(Q("Almost there. Is the final answer what you expected?", P, A), false);
+assert.equal(Q("Good effort. What is the answer to your equation after you collect terms?", P, A), false);
+assert.equal(Q("Great job. Great job. Great job?", P, A), false);                                    // more than one lead-in
+assert.ok(Q("What do both sides of the equation have in common after your last move?", P, A, false, { noDigits: true }));   // "both" is not a quantity
+assert.equal(Q("Can you add three to both sides?", P, A), false);
+assert.equal(safeExample("Solve 6y + 8 = 62.\nSubtract 8: 6y = 54, so y = 9.", PR, []), true);
+assert.equal(safeExample("a\nb\nc\nd\ne\nf plus more text to be long enough", PR, []), false);
+import { CLOSING } from "../src/practice/ladder.ts";
+assert.equal(CLOSING, "Now try applying that same pattern to your step.");
+for (const k of [2, 3, 4]) assert.ok(STAGE_RULES[k].length > 100);
+assert.ok(STAGE_RULES[4].includes("exactly two short lines") && STAGE_RULES[2].includes("property or theorem") && STAGE_RULES[3].includes("Step N"));
+// challenge links: built-in problem id and three counts only
+import { challengeText, challengeUrl, decodeChallenge, encodeChallenge, fromReplay } from "../src/practice/challenge.ts";
+const ids = bank.map((b) => b.id);
+const ch = fromReplay(rp, "alg-02", true);
+assert.deepEqual(ch, { p: "alg-02", steps: 4, hints: 2, fixes: 1, solved: true });
+assert.deepEqual(decodeChallenge(encodeChallenge(ch), ids), ch);
+assert.equal(challengeText({ p: null, steps: 3, hints: 0, fixes: 1, solved: true }), "Solved in 3 steps • 0 hints needed • 1 self-correction");
+assert.equal(challengeText({ p: null, steps: 1, hints: 1, fixes: 0, solved: false }), "Worked 1 step • 1 hint needed • 0 self-corrections");
+assert.ok(challengeUrl("https://arialearning.org", ch).startsWith("https://arialearning.org/practice?challenge="));
+assert.equal(decodeChallenge(encodeChallenge({ ...ch, p: "nope" }), ids), null);
+assert.equal(decodeChallenge("!!!", ids), null); assert.equal(decodeChallenge(null, ids), null);
+assert.equal(decodeChallenge(btoa(JSON.stringify({ p: null, s: 9999, h: -1, f: "x", d: 1 })).replace(/=+$/, ""), ids).steps, 99);
+assert.ok(!atob(encodeChallenge(ch).replace(/-/g, "+").replace(/_/g, "/")).includes("x ="));         // no student text can ride along
 
 console.log("practice OK");
