@@ -31,7 +31,11 @@ export default function ResearchPage() {
       </PageIntro>
       <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
         <h2 id="paper-h">Paper</h2>
-        {/* TODO before deploy: replace [TITLE] and [AUTHORS] with the camera-ready values. */}
+        {/* TODO before deploy, fill in exactly these:
+              1. [TITLE]   -> the paper's camera-ready title, below.
+              2. [AUTHORS] -> the camera-ready author list, in paper order, below.
+              3. The PDF   -> add public/papers/aria-cale-aaai.pdf. This page is static, so the file is
+                 checked at build time: the download link replaces "PDF coming soon" on the next build. */}
         <dl>
           <dt>Title</dt>
           <dd>[TITLE]</dd>
@@ -45,7 +49,7 @@ export default function ResearchPage() {
           suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
           synthetic checks described below, and nothing on this site has been shown to improve learning.
         </p>
-        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "[PDF: public/papers/aria-cale-aaai.pdf]"}</p>
+        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "PDF coming soon."}</p>
       </section>
       <Research />
       <Limitations />
