@@ -20,7 +20,7 @@
 <text x="602" y="136.9" font-size="14" font-weight="700" text-anchor="middle" fill="#20211d">538,787</text>
 <text x="602" y="350" font-size="13" text-anchor="middle" fill="#20211d">ARIA-Pace</text>
 <text x="555" y="378" font-size="14" font-weight="700" text-anchor="middle" fill="#20211d">Estimated tutor tokens: 15.9% fewer</text>
-<text x="70" y="418" font-size="11" fill="#62635a">Simulated multi-step replay: 300 students x 10 problems from the 30-problem bank (seed 20261203). Not real students. No classroom efficacy claims.</text>
+<text x="70" y="418" font-size="11" fill="#62635a">Simulated multi-step replay: 300 students x 10 problems from 20 of the 30-problem bank (seed 20261203). Not real students. No classroom efficacy claims.</text>
 <text x="70" y="434" font-size="11" fill="#62635a">Counted per sequence as in the validation replay: 18.5% fewer. Missed help: 0.8% of wheel-spinning sequences.</text>
 <text x="70" y="450" font-size="11" fill="#62635a">Validation reference (ASSISTments 2009-10 logs, pooled quiet profile): 43.9% fewer hints, 3.4% missed help. Different counting and students.</text>
 <text x="70" y="466" font-size="11" fill="#62635a">Tokens are an estimate (characters / 4 plus fixed prompt and reply sizes). Hints are assumed not to change outcomes.</text>
