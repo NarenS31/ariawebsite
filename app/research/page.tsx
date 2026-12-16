@@ -49,13 +49,19 @@ export default function ResearchPage() {
               2. [AUTHORS] -> the camera-ready author list, in paper order, below.
               3. The PDF   -> add public/papers/aria-cale-aaai.pdf. This page is static, so the file is
                  checked at build time: the download link replaces "PDF coming soon" on the next build. */}
-        <dl>
-          <dt>Title</dt>
-          <dd>[TITLE]</dd>
-          <dt>Authors</dt>
-          <dd>[AUTHORS]</dd>
-          <dt>Venue</dt>
-          <dd>AAAI CALE-AI Workshop</dd>
+        <dl className="paper-meta">
+          <div>
+            <dt>Title</dt>
+            <dd>[TITLE]</dd>
+          </div>
+          <div>
+            <dt>Authors</dt>
+            <dd>[AUTHORS]</dd>
+          </div>
+          <div>
+            <dt>Venue</dt>
+            <dd>AAAI CALE-AI Workshop</dd>
+          </div>
         </dl>
         <p>
           Our paper on ARIA-Pace was accepted at the AAAI CALE-AI Workshop. Acceptance means reviewers judged the work
