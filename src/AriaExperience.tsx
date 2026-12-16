@@ -300,7 +300,7 @@ const openQuestions = [
 const limitations = [
   {
     heading: "The language classifier is built on synthetic think-aloud examples.",
-    body: "That text was generated to imitate student reasoning. It was not collected from students in classrooms, and it has not been validated against human labels; it was evaluated only on synthetic messages, and accuracy fell when a different generator wrote them. The ARIA-Pace gate and its published results do not depend on it. In the demo its flags (they need an explicit feeling word) can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.",
+    body: "That text was generated to imitate student reasoning. It was not collected from students in classrooms, and it has not been validated against human labels; it was evaluated only on synthetic messages, and accuracy fell when a different generator wrote them. The ARIA-Pace gate and its published results do not depend on it. In the demo its flags, which need an explicit feeling word, can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.",
   },
   {
     heading: "The timing results come from replaying logs, not from students using ARIA.",
@@ -311,7 +311,7 @@ const limitations = [
     body: "Quiet, balanced, and supportive are explicit trade-offs between interruption and delayed help. The cost of an interruption is an assumed weight in an offline simulation, not a measured harm: whether the quiet setting reduces frustration or preserves working memory has not been measured, and that needs a live comparison with students. Nothing shows that any group of learners corresponds to the settings.",
   },
   {
-    heading: "The timing model was fitted on math logs, not calculus.",
+    heading: "The timing model was fitted on general math logs, not on calculus.",
     body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the pre-registered bar.",
   },
   {
@@ -1248,7 +1248,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
         <div className="section-intro section-intro--split">
           <div>
             <p className="kicker">Results to date</p>
-            <h2>Two kinds of evidence. Neither is a learning result.</h2>
+            <h2>What we have measured so far.</h2>
           </div>
           <p>
             Software checks on synthetic text test whether the system behaves as designed. An
@@ -1336,8 +1336,8 @@ export function Research({ compact = false }: { compact?: boolean }) {
               They test the language classifier on text written by language models in the same
               style as its training data. They cannot show that ARIA understands real students. In
               the summit demo (October 2026), whether to step in after a wrong step was decided by
-              verified correctness and the timing model, not by this classifier; its flags (they
-              needed an explicit feeling word) could add an affect-based reply or prompt a reply to
+              verified correctness and the timing model, not by this classifier. Its flags, which
+              needed an explicit feeling word, could add an affect-based reply or prompt a reply to
               a words-only message, but never override correctness. The{" "}
               <a href="/practice">/practice</a> tutor does not use this classifier at all.
             </p>
@@ -1376,14 +1376,14 @@ export function Research({ compact = false }: { compact?: boolean }) {
             <li>
               <span>03</span>
               <p>
-                Validate the language flags on real student messages, split by complete student or
+                <strong>Next:</strong> Validate the language flags on real student messages, split by complete student or
                 session, against independent human labels.
               </p>
             </li>
             <li>
               <span>04</span>
               <p>
-                Run a reviewed feasibility pilot before testing learning and transfer against an
+                <strong>Later:</strong> Run a reviewed feasibility pilot before testing learning and transfer against an
                 active control.
               </p>
             </li>

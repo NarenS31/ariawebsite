@@ -122,7 +122,7 @@ export default function PacePage() {
                       ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
                     </p>
                     <p className="prose">
-                      We make the trade-off explicit. Each unnecessary interruption has a cost, each opportunity of delayed help has a cost, and the three settings are three ratios of those costs. They are cost settings, not types of student.
+                      We make the trade-off explicit. An unnecessary interruption has a cost, so does a hint that comes too late, and the three settings are three ratios between those two costs. They are cost settings, not types of student.
                     </p>
                   </Reveal>
                   <Reveal delay={80}>
@@ -204,7 +204,7 @@ export default function PacePage() {
                   <li>
                     <span className="pipeline__n">2</span>
                     <b>The step is checked</b>
-                    <small>Right or wrong. A right step gets no reply. Summit demo (October 2026): SymPy. /practice: answer key, AI verdict, or the student&rsquo;s own check.</small>
+                    <small>Right or wrong; a right step gets no reply. The October 2026 summit demo checked with SymPy; /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.</small>
                   </li>
                   <li>
                     <span className="pipeline__n">3</span>
@@ -220,8 +220,9 @@ export default function PacePage() {
                 <div className="split">
                   <Reveal>
                     <p className="prose">
-                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions (single-skill: aria_pace/results/dkt_val.json:28 and aria_pace/results/sakt_val.json:17; multi-skill: aria_pace/RESULTS_v3.md:8), so BKT stayed.
+                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions, so BKT stayed.
                     </p>
+                    <p className="figure__src">Source: aria_pace/results/dkt_val.json:28, aria_pace/results/sakt_val.json:17, aria_pace/RESULTS_v3.md:8</p>
                   </Reveal>
                   <Reveal delay={80}>
                     <p className="prose">
@@ -339,7 +340,7 @@ export default function PacePage() {
                         ))}
                       </tbody>
                     </table>
-                    <p className="small">ARIA-Pace is not distinguishable in cost from PFA. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
+                    <p className="small">ARIA-Pace is not distinguishable in cost from Performance Factors Analysis (PFA), another knowledge-tracing model. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
                   </Reveal>
                 </div>
 

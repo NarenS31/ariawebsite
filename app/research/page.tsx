@@ -35,11 +35,11 @@ export default function ResearchPage() {
         <h2 id="research-product-h">The product this research is for</h2>
         <p>
           ARIA&rsquo;s free practice tutor lives at <a href="/practice">/practice</a>. A student pastes or types a math problem, works it one step at a
-          time, and gets hints in stages instead of the answer; tutors can share a room link from <a href="/tutor">/tutor</a>. The research below is
+          time, and gets hints in stages instead of the answer. Tutors can share a room link from <a href="/tutor">/tutor</a>. The research below is
           about the timing rule inside that tutor: when to hold a hint back and when to offer one.
         </p>
         <p>
-          <a href="/practice">Paste a Problem &amp; Practice →</a>
+          <a href="/practice">Paste a problem and practice →</a>
         </p>
       </aside>
       <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
