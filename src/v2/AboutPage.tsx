@@ -15,7 +15,7 @@ const toc = [
 const mathReasons = [
   {
     title: "A step can be checked.",
-    body: "Algebra and calculus steps can be verified symbolically with SymPy. A wrong step is a checkable fact, not a guess about how the student feels, so ARIA only considers speaking after a verified error.",
+    body: "A math step can be checked, so a wrong step is a fact about the work, not a guess about how the student feels. In the /practice tutor, a step on one of ARIA’s own 30 problems is checked against an answer key (its reference answers were derived with SymPy when the problem set was built); a step on a pasted problem is judged by the AI tutor, which can be wrong, or by the student when the AI cannot tell. ARIA only considers speaking after a step is checked as wrong. Summit demo (October 2026): that build checked each typed step with SymPy directly.",
   },
   {
     title: "Productive struggle is well studied in math.",
@@ -68,7 +68,7 @@ export default function AboutPage() {
                 <ul className="pillars">
                   {[
                     { k: "research", t: "Research", b: "Offline evaluation on public data. A written-down protocol, a locked test set, and the negative results published next to the positive ones." },
-                    { k: "tool", t: "Tool", b: "The ARIA tutor and its teacher-facing settings. Each step is checked symbolically; Quiet, Balanced and Supportive are cost settings for the timing rule." },
+                    { k: "tool", t: "Tool", b: "The free /practice tutor and the room links tutors can share. Each step is checked by an answer key, an AI verdict, or the student’s own check, and the timing rule runs on its Quiet setting (Quiet, Balanced and Supportive are its three cost settings). Summit demo (October 2026): that build checked steps with SymPy." },
                     { k: "engagement", t: "Engagement", b: "Teachers, the Khan Lab School summit, and a planned reviewed pilot. Criticism of the study design is the most useful thing anyone can give us right now." },
                   ].map((p, i) => (
                     <Reveal as="li" className="pillar" key={p.k} delay={i * 70}>
