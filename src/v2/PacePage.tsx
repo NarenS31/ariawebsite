@@ -30,16 +30,16 @@ const toc = [
   { id: "cite", label: "Cite this work" },
 ];
 
-/* TODO (owner decision, do not resolve in code review): these two strings disagree.
-     /pace BibTeX note (src/v2/PacePage.tsx): "Not peer reviewed."
-     Site badge (src/practice/ResearchBadge.tsx): "Peer-Reviewed Research: Accepted at AAAI CALE-AI Workshop"
-     Pick one wording and update both places. */
-const bibtex = `@misc{saravanan2026ariapace,
+// Workshop presentation, not a proceedings paper: CALE-AI 2027 is non-archival, so no publisher, booktitle or pages.
+// TODO: confirm the full author list before publishing. Until then this keeps the two authors the site already credits
+// (footer: "Research by Naren Saravanan and Karthik Malireddy"); match it to /research#paper once [AUTHORS] is filled.
+const bibtex = `@misc{saravanan2027hinttiming,
   author       = {Saravanan, Naren and Malireddy, Karthik},
-  title        = {{ARIA-Pace}: When Should a Math Tutor Stay Quiet? An Offline Replay on ASSISTments 2009--10 Logs},
-  year         = {2026},
-  howpublished = {\\url{${REPO}}},
-  note         = {Student-led research project, Marvin Ridge High School. Not peer reviewed. Offline replay of logged data, not a classroom study.}
+  title        = {Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay},
+  howpublished = {Presented at CALE-AI 2027, a workshop at AAAI-27, Montr{\\'e}al, Canada},
+  year         = {2027},
+  month        = feb,
+  note         = {Non-archival workshop; peer-reviewed. Offline replay of logged data, not a classroom study.}
 }`;
 
 function Fig({ n, title, children, caption, source }: { n: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
