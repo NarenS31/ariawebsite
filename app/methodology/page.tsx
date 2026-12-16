@@ -44,9 +44,9 @@ const summitEvidenceRows = [
 const evidenceRows = [
   {
     layer: "Task models",
-    status: "30 problems with SymPy-checked reference answers",
+    status: "30 problems whose reference answers SymPy checked at export time, in the ~/aria build pipeline",
     meaning: "Educator correctness review is pending.",
-    claim: "When the problem set is exported from the ARIA research repository (scripts/export_pace_assets.py), SymPy checks every reference answer across algebra, trigonometry and calculus: it re-derives 20 of the 30 from the problem itself (including all 8 featured problems) and checks the other 10 by substitution and against authored test answers, and any failure stops the export. No symbolic engine runs on /practice: a step is compared with those answers by a small expression parser and numeric checks, and a pasted problem is judged by an AI verdict or the student’s own check. Summit demo (October 2026): that build ran SymPy on each step live.",
+    claim: "SymPy checks every reference answer at export time, in the ~/aria build pipeline (run by this site’s scripts/export_pace_assets.py, which loads ~/aria’s agent/demo_bank.py), across algebra, trigonometry and calculus: it re-derives 20 of the 30 from the problem itself (including all 8 featured problems) and checks the other 10 by substitution and against authored test answers, and any failure stops the export. No symbolic engine runs on /practice: a step is compared with those answers by a small expression parser and numeric checks, and a pasted problem is judged by an AI verdict or the student’s own check. Summit demo (October 2026): that build ran SymPy on each step live.",
   },
   {
     layer: "Response quality",
@@ -168,7 +168,7 @@ export default function MethodologyPage() {
             <article>
               <strong>30</strong>
               <h3>Demo problems</h3>
-              <p>SymPy checked the reference answers when the problem set was built (re-deriving 20 of 30); /practice checks steps against them without a symbolic engine. Independent educator review is pending.</p>
+              <p>SymPy checked the reference answers at export time, in the ~/aria build pipeline (re-deriving 20 of 30), not live; /practice checks steps against them without a symbolic engine. Independent educator review is pending.</p>
             </article>
             <article>
               <strong>0</strong>
