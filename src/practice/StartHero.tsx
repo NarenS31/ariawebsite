@@ -16,7 +16,7 @@ export default function StartHero() {
     <section className="start" aria-labelledby="start-h">
       <div className="start__wrap">
         <h1 id="start-h">Work through math problems yourself, with hints instead of the answer.</h1>
-        <p>Paste a screenshot of any homework problem, or type it. No account, no extension.</p>
+        <p>Paste a screenshot of the problem you are stuck on, or type it. Then solve it one step at a time. No account, no extension.</p>
         <div className="start__cta">
           <a className="start__btn start__btn--ink" href="/practice">Paste a Problem &amp; Practice</a>
           <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
