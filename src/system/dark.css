@@ -230,27 +230,27 @@
    Each runs over the element's own entry into view, so it plays forward on the way down and never blocks reading. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .person__photo, .v2 .figure__plot) {
+    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .v2 .figure__plot) {
       animation: sys-pic-open linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 35%;
+      animation-range: entry 0% entry 280px;
     }
-    [data-theme="dark"] :is(.home-steps__shot img, .home-shot img, .person__photo img) {
+    [data-theme="dark"] :is(.home-steps__shot img, .home-shot img) {
       animation: sys-pic-zoom linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 40%;
+      animation-range: entry 0% entry 320px;
     }
-    [data-theme="dark"] :is(.home-steps > li, .home-cards > li, .tl__card, .v2 .person, .joincard, .pscene, .question-card,
+    [data-theme="dark"] :is(.home-steps > li, .home-cards > li, .tl__card, .joincard, .pscene, .question-card,
       .watched-card, .v2 .pipeline li, .research-product, .results-sheet, .sbx__audit, .trust__row > li) {
       animation: sys-rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 90%;
+      animation-range: entry 0% entry 160px;
     }
   }
 }
 @keyframes sys-pic-open { from { clip-path: inset(14% 10% 14% 10% round var(--radius-lg)); opacity: 0.3; } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; } }
 @keyframes sys-pic-zoom { from { transform: scale(1.12); filter: brightness(0.7); } to { transform: none; filter: none; } }
-@keyframes sys-rise { from { opacity: 0; transform: translateY(40px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes sys-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
 /* Hero screenshot: opens from the centre once the preloader hands over (paused while it runs). */
 @media (prefers-reduced-motion: no-preference) {
@@ -258,3 +258,25 @@
   .pre-run .start--dark .start__shot img { animation-play-state: paused; }
 }
 @keyframes sys-hero-open { from { clip-path: inset(30% 22% 30% 22% round var(--radius-lg)); opacity: 0; transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; transform: none; } }
+
+/* ---------- Team page: calmer, more formal cards (photo inset in the card, even 8-point spacing) ---------- */
+[data-theme="dark"] .team-page .team-head { padding-bottom: var(--s-4); }
+[data-theme="dark"] .team-page .team-head h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); font-weight: 650; letter-spacing: -0.02em; margin: var(--s-1) 0 var(--s-2); }
+[data-theme="dark"] .team-page .team-head .lede { max-width: 40rem; font-size: var(--t-lead); color: var(--fg-2); }
+[data-theme="dark"] .team-page .people { max-width: 52rem; gap: var(--s-4); }
+[data-theme="dark"] .team-page .person {
+  padding: var(--s-2);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--brand-paper) 8%, transparent), 0 32px 64px -40px rgb(0 0 0 / 0.8);
+}
+[data-theme="dark"] .team-page .person__photo { aspect-ratio: 4 / 5; border: 0; border-radius: calc(var(--radius-lg) - var(--s-2) + 4px); overflow: hidden; background: var(--bg-2); }
+[data-theme="dark"] .team-page .person__body { padding: var(--s-3) var(--s-1) var(--s-1); gap: 0; }
+[data-theme="dark"] .team-page .person h2 { font-size: var(--t-h3); font-weight: 650; letter-spacing: -0.01em; margin: 0 0 var(--s-1); }
+[data-theme="dark"] .team-page .person__role { margin: 0; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-gold); }
+[data-theme="dark"] .team-page .person__school { margin: var(--s-1) 0 0; color: var(--fg-2); }
+[data-theme="dark"] .team-page .person__paper { margin: var(--s-3) 0 0; padding-top: var(--s-2); border-top: 1px solid var(--line); width: 100%; font-size: var(--t-small); color: var(--fg-2); }
+[data-theme="dark"] .team-page .person .textlink { margin-top: var(--s-2); font-size: var(--t-small); }
+[data-theme="dark"] .team-page .team-join { margin-block: var(--s-4) var(--s-8); }
+@media (max-width: 40rem) { [data-theme="dark"] .team-page .person__photo { aspect-ratio: 1 / 1; } }

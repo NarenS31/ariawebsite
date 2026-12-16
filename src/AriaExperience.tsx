@@ -1576,18 +1576,26 @@ export function Join() {
 
 export function Footer() {
   return (
-    <footer>
-      <div className="shell footer-meta">
-        <a className="footer-wordmark" href="/" aria-label="ARIA">
-          <AriaLogo />
-        </a>
-        <div className="footer-about">
-          <p>Free math practice with guided hints. Research by Naren Saravanan and Karthik Malireddy.</p>
-          <p>
-            Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
-          </p>
-        </div>
-        <div className="footer-groups">
+    <footer className="sitefoot">
+      <div className="shell sitefoot__in">
+        {/* Footnotes, in the manner of large product sites: the site-wide qualifiers, in small type, above the directory.
+            Each sentence is existing copy from the home page and /research, word for word. */}
+        <ol className="sitefoot__notes">
+          <li>Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).</li>
+          <li>
+            The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with
+            students has been run.
+          </li>
+          <li>
+            AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to
+            improve learning.
+          </li>
+        </ol>
+
+        <div className="sitefoot__dir">
+          <a className="footer-wordmark sitefoot__mark" href="/" aria-label="ARIA">
+            <AriaLogo />
+          </a>
           {footerGroups.map((g) => (
             <nav key={g.label} className="footer-group" aria-label={g.label}>
               <p className="footer-group__h">{g.label}</p>
@@ -1598,6 +1606,18 @@ export function Footer() {
               ))}
             </nav>
           ))}
+        </div>
+
+        <div className="sitefoot__legal">
+          <p className="sitefoot__copy">Copyright © {SITE_UPDATED.slice(0, 4)} ARIA Research Initiative. All rights reserved.</p>
+          <nav className="sitefoot__links" aria-label="Legal">
+            <a href="/privacy">Privacy and data</a>
+            <a href="/methodology">Methodology</a>
+            <a href="mailto:11narensara11@gmail.com">Contact</a>
+          </nav>
+          <p className="sitefoot__updated">
+            Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
+          </p>
         </div>
       </div>
     </footer>
