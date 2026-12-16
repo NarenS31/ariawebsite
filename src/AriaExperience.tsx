@@ -42,6 +42,7 @@ const footerGroups = [
     { label: "For educators", href: "/participate" },
     { label: "For students", href: "/students" },
     { label: "Join ARIA", href: "/join" },
+    { label: "Summit record (Oct 24, 2026)", href: "/roadmap#summit" },
     { label: "Contact", href: "mailto:11narensara11@gmail.com" },
   ] },
 ] as const;
@@ -488,10 +489,6 @@ export function Navigation() {
 
   return (
     <header className={`site-header${compact ? " site-header--compact" : ""}`}>
-      <a className="summit-banner" href="/roadmap#summit">
-        {/* Site-wide, rendered only here (Navigation). The event is over; the banner points at the summit record on /roadmap. */}
-        <span>ARIA was presented at the Khan Lab School AI in Education Summit (October 24, 2026).</span>
-      </a>
       <div className="site-nav shell">
         <a className="wordmark" href="/" aria-label="ARIA">
           <AriaLogo />
@@ -1418,10 +1415,14 @@ export function Summit() {
           <p className="summit-theme">
             Intentional Innovation: Keeping Learning Human in an AI World
           </p>
+          {/* The summit line that used to sit in the site-wide top banner lives here now. */}
           <p>
-            Naren Saravanan and Karthik Malireddy will present ARIA&rsquo;s design, the ARIA-Pace
-            results, and the limitations, and run a short activity asking teachers when they would
-            step in. The aim is critique of the study design and, if a teacher is willing, a
+            <strong>ARIA was presented at the Khan Lab School AI in Education Summit (October 24, 2026).</strong>
+          </p>
+          <p>
+            The session plan: Naren Saravanan and Karthik Malireddy present ARIA&rsquo;s design, the
+            ARIA-Pace results, and the limitations, and run a short activity asking teachers when they
+            would step in. The aim was critique of the study design and, if a teacher was willing, a
             classroom pilot.
           </p>
           <dl>

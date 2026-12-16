@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "../src/hallmark.css";
 import "../src/editorial.css";
 import "../src/v2/v2.css";
+// Loaded last: the site-wide design layer (type scale, buttons, header without the summit banner).
+import "../src/site.css";
 
 // Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
 const HOME_TITLE = "ARIA | Math practice with hints, not answers";
