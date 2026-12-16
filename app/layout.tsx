@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import localFont from "next/font/local";
 import { GeistMono } from "geist/font/mono";
 import { GeistPixelSquare } from "geist/font/pixel/square";
 import "../src/hallmark.css";
@@ -10,6 +10,17 @@ import "../src/site.css";
 // The 2026-12 design system: tokens, fonts, dark theme, primitives. Must stay last.
 import "../src/system.css";
 import "../src/system/dark.css";
+
+// Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
+const jakarta = localFont({
+  src: [
+    { path: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
+    { path: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-jakarta",
+  display: "swap",
+  fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
 
 // Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
 const HOME_TITLE = "ARIA | Math practice with hints, not answers";
@@ -41,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}>
       <body>{children}</body>
     </html>
   );

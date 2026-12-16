@@ -8,7 +8,7 @@ The public research website for ARIA, a student-led research initiative studying
 - React 19
 - TypeScript
 - Framer Motion
-- Geist and Geist Mono
+- Plus Jakarta Sans, Geist Mono and Geist Pixel
 - Plain CSS
 
 ## Local development
@@ -33,7 +33,7 @@ npm start
 
 ## Design system
 
-The 2026-12 remodel lives in `src/system.css` (tokens, Geist fonts, dark theme, primitives) and `src/system/`.
+The 2026-12 remodel lives in `src/system.css` (tokens, fonts, dark theme, primitives) and `src/system/`.
 The brand rules are in `docs/brand-foundation.md`; `/system` previews them (not linked, not indexed).
 `npm run check:design` enforces the motion and type rules.
 

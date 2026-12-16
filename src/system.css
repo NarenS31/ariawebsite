@@ -4,9 +4,9 @@
    text, no bounce in any easing, gold only for the hint and primary actions. Checked by npm run check:design. */
 
 :root {
-  /* Fonts: Geist and Geist Mono come from next/font in app/layout.tsx. */
-  --font-display: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
-  --font-body: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  /* Fonts (app/layout.tsx): Plus Jakarta Sans for text and headings, Geist Mono for labels and numbers, Geist Pixel for big figures. */
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
   --font-pixel: var(--font-geist-pixel-square), var(--font-geist-mono), ui-monospace, monospace;
 
@@ -193,3 +193,9 @@
 
 /* 12px minimum for the small mono pills (were 11.2px). */
 .pill { font-size: var(--t-label); }
+
+/* Plus Jakarta Sans tracking: its letters sit close, so body text gets a touch of air and headings only a light squeeze. */
+body { letter-spacing: 0.005em; }
+:is(h1, h2, h3) { letter-spacing: -0.015em; }
+.sys-h1 { letter-spacing: -0.02em; }
+.sys-h2, .sys-h3 { letter-spacing: -0.01em; }

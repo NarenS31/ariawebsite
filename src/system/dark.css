@@ -43,7 +43,7 @@
 
 /* Hero */
 [data-theme="dark"] .start { background: transparent; color: var(--fg); padding-bottom: var(--s-10); }
-[data-theme="dark"] .start h1 { font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 650; max-width: 16ch; }
+[data-theme="dark"] .start h1 { font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem); line-height: 1.06; letter-spacing: -0.02em; font-weight: 650; max-width: 16ch; }
 [data-theme="dark"] .start .start__label { font-family: var(--font-mono); font-weight: 500; font-size: var(--t-label); letter-spacing: 0.1em; color: var(--brand-gold); }
 [data-theme="dark"] .start .start__sub { color: var(--fg-2); font-size: var(--t-lead); }
 [data-theme="dark"] .start__research a { color: var(--fg); }
@@ -63,7 +63,7 @@
 /* Sections: no flat bands, the glow shows through */
 [data-theme="dark"] .v2 .band { background: transparent; }
 [data-theme="dark"] .v2 .eyebrow { font-family: var(--font-mono); font-weight: 500; font-size: var(--t-label); letter-spacing: 0.1em; color: var(--brand-gold); }
-[data-theme="dark"] .v2 h2 { font-weight: 650; letter-spacing: -0.03em; }
+[data-theme="dark"] .v2 h2 { font-weight: 650; letter-spacing: -0.015em; }
 [data-theme="dark"] .v2 .home-steps li,
 [data-theme="dark"] .v2 .home-cards a {
   background: var(--glass);

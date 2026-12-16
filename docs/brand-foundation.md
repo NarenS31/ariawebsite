@@ -69,7 +69,7 @@ Glows on dark pages: a gold radial glow and a blue one at low opacity (12–18%)
 
 ## 6. Typography first
 
-- **Text:** Geist, 400–600. **Labels, numbers and math metadata:** Geist Mono. **Display:** Geist 600–700, tight
+- **Text:** Plus Jakarta Sans, 400–600 (chosen by the team 2026-12-16). **Labels, numbers and math metadata:** Geist Mono. **Display:** Plus Jakarta Sans 650–700, tight
   tracking (-0.02em) at large sizes. Math stays in KaTeX.
 - 8-point spacing grid; 12px minimum text.
 
