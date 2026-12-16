@@ -69,6 +69,7 @@ export default function ResearchPage() {
           suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
           synthetic checks described below, and nothing on this site has been shown to improve learning.
         </p>
+        <p>Camera-ready version in preparation.</p>
         <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "PDF coming soon."}</p>
       </section>
       <Research />
