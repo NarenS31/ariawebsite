@@ -10,6 +10,8 @@ import {
   SitePage,
   TestingNext,
 } from "@/src/AriaExperience";
+import Sandbox from "@/src/sandbox/Sandbox";
+import IntegrateSection from "@/src/sandbox/IntegrateSection";
 
 export const metadata: Metadata = {
   title: "Research | ARIA Research Initiative",
@@ -53,6 +55,9 @@ export default function ResearchPage() {
       </section>
       <Research />
       <Limitations />
+      {/* Moved from the homepage: the policy replay (with its profile table and the simulated-student audit figure) and the API. */}
+      <Sandbox />
+      <IntegrateSection />
       <TestingNext />
       <IdeasBuildOn />
       <Inspiration />

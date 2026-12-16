@@ -605,3 +605,19 @@
 
 /* footer text was squeezed into a narrow column beside the logo on phones */
 @media (max-width: 40rem) { .footer-meta.footer-meta { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- homepage: how it works, tutors, research teaser */
+.v2 .home-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); margin: 0 0 2rem; padding: 0; list-style: none; }
+.v2 .home-steps li { min-width: 0; padding: 1.4rem 1.3rem 1.5rem; background: var(--v2-white); border: 1px solid var(--v2-rule); border-radius: 14px; }
+.v2 .home-steps__n { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 999px; background: var(--v2-yellow); color: var(--v2-ink); font-weight: 750; }
+.v2 .home-steps h3 { margin: 0 0 0.5rem; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.2; }
+.v2 .home-steps p { margin: 0 0 0.6rem; color: var(--v2-ink-2); font-size: 0.97rem; line-height: 1.55; overflow-wrap: anywhere; }
+.v2 .home-steps p:last-child { margin-bottom: 0; }
+.v2 .home-how__note { max-width: 62ch; color: var(--v2-muted); font-size: 0.9rem; }
+.v2 .home-tutor p, .v2 .home-research p { max-width: 62ch; color: var(--v2-ink-2); }
+.v2 .home-tutor ul { max-width: 62ch; margin: 0 0 1.5rem; padding-inline-start: 1.2rem; color: var(--v2-ink-2); }
+.v2 .home-tutor li { margin-bottom: 0.45rem; }
+.v2 .home-tutor .start__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.7rem 1.4rem; border: 2px solid var(--v2-ink); border-radius: 999px; font-weight: 700; color: var(--v2-ink); text-decoration: none; text-align: center; }
+.v2 .home-tutor .start__btn:focus-visible { outline: 3px solid var(--v2-focus); outline-offset: 3px; }
+.v2 .home-research__links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+@media (max-width: 52rem) { .v2 .home-steps { grid-template-columns: minmax(0, 1fr); } }

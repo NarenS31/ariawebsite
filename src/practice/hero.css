@@ -11,3 +11,6 @@
 .start__more { display: inline-block; font-size: .9rem; color: inherit; }
 .start .start__pillrow { min-height: 2.4rem; }
 @media (max-width: 40rem) { .start .start__pillrow { min-height: 3.7rem; } }
+.start .start__research { margin: 1.25rem 0 0; font-size: .82rem; color: #62635a; }
+.start__research a { color: inherit; text-underline-offset: 3px; }
+.start__research a:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
