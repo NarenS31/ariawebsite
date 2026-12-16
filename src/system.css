@@ -190,3 +190,6 @@
 .aria-logo__img--dark { display: none !important; }
 [data-theme="dark"] .aria-logo__img--light { display: none !important; }
 [data-theme="dark"] .aria-logo__img--dark { display: block !important; }
+
+/* 12px minimum for the small mono pills (were 11.2px). */
+.pill { font-size: var(--t-label); }

@@ -3,7 +3,6 @@ import { Reveal } from "./motion";
 import StartHero from "../practice/StartHero";
 import { Preloader } from "../system/Preloader";
 import { PaceScene } from "../system/PaceScene";
-import "../system/dark.css";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [

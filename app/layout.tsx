@@ -9,6 +9,7 @@ import "../src/v2/v2.css";
 import "../src/site.css";
 // The 2026-12 design system: tokens, fonts, dark theme, primitives. Must stay last.
 import "../src/system.css";
+import "../src/system/dark.css";
 
 // Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
 const HOME_TITLE = "ARIA | Math practice with hints, not answers";

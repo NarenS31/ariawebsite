@@ -41,7 +41,7 @@ const phases = [
 
 export default function AboutPage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2">
         <header className="band band--grid pagehead">
           <div className="wrap">

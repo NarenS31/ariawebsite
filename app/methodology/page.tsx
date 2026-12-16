@@ -77,7 +77,8 @@ const evidenceRows = [
 
 export default function MethodologyPage() {
   return (
-    <>
+    <div data-theme="dark" className="sys-page">
+    <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
     <Navigation />
     <main className="methodology-page">
 
@@ -351,6 +352,6 @@ export default function MethodologyPage() {
       </article>
     </main>
     <Footer />
-    </>
+    </div>
   );
 }

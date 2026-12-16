@@ -23,7 +23,7 @@ const people = [
 
 export default function TeamPage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2 team-page">
         <header className="band band--grid pagehead">
           <div className="wrap g12">

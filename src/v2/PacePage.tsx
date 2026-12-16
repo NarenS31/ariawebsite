@@ -55,7 +55,7 @@ function Fig({ n, title, children, caption, source }: { n: number; title: string
 
 export default function PacePage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2">
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">

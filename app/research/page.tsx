@@ -25,7 +25,7 @@ const PAPER_PDF = "/papers/aria-cale-aaai.pdf";
 export default function ResearchPage() {
   const hasPdf = existsSync(join(process.cwd(), "public", PAPER_PDF));
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <PageIntro kicker="Research" title="What the evidence shows, and what it does not.">
         Two kinds of result exist so far: development checks on synthetic text, and an offline
         replay of real student logs. Neither is a learning result. Each number below says which

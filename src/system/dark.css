@@ -149,3 +149,57 @@
   .pscene__dot { animation: none; }
 }
 @media (max-width: 35rem) { .start--dark .start__cta .sys-btn { flex: 1 1 100%; } }
+
+/* ---------- Phase 3: older content pages on dark ---------- */
+[data-theme="dark"] {
+  --color-muted: color-mix(in oklab, var(--brand-paper) 62%, transparent);
+  --color-paper-cyan: color-mix(in oklab, var(--brand-blue) 10%, var(--brand-night));
+  --color-paper-coral: color-mix(in oklab, var(--brand-red) 10%, var(--brand-night));
+  --color-paper-mint: color-mix(in oklab, #5fd19a 9%, var(--brand-night));
+  --color-whiteboard: var(--brand-night-2);
+  --color-on-dark: var(--brand-paper);
+  --color-shadow: rgb(0 0 0 / 0.5);
+  --color-shadow-soft: rgb(0 0 0 / 0.3);
+  --v2-yellow-soft: color-mix(in oklab, var(--brand-gold) 14%, var(--brand-night));
+  --v2-yellow-deep: var(--brand-gold);
+  --color-accent-ink: #1a1608;
+}
+
+/* Light boxes that were hard-coded white or cream become glass. */
+[data-theme="dark"] :is(.research-product, .results-sheet, .method-summary, .methodology-next, .watched-card, .privacy-note,
+  .feedback-questions, .question-card, .thought-playground, .sbx__pane, .sbx__inspect, .callout, .tl__card--now, .code--bib) {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  color: var(--fg);
+  box-shadow: none;
+}
+[data-theme="dark"] :is(.tl__card--now, .callout, .sbx__pane--accent) { border-color: color-mix(in oklab, var(--brand-gold) 50%, transparent); }
+[data-theme="dark"] .is-current, [data-theme="dark"] .sbx__count, [data-theme="dark"] .v2 .num,
+[data-theme="dark"] .v2 th, [data-theme="dark"] .v2 td { background-color: transparent; }
+[data-theme="dark"] .help-model { background: var(--color-paper-cyan); }
+[data-theme="dark"] :is(.sbx button, .sbx select, .sbx__tabs button) { color: var(--fg); background: var(--glass); border-color: var(--glass-line); }
+[data-theme="dark"] :is(.sbx button[aria-selected="true"], .sbx .on) { color: #1a1608; background: var(--brand-gold); border-color: var(--brand-gold); }
+
+/* Things that were "ink" (dark) buttons and badges: now gold with dark text. Gold surfaces always carry dark text. */
+[data-theme="dark"] :is(.btn--ink, .v2 .btn2--ink) { color: #1a1608; background: var(--brand-gold); border-color: var(--brand-gold); }
+[data-theme="dark"] .joincard--ink { background: var(--glass); color: var(--fg); border: 1px solid var(--glass-line); }
+[data-theme="dark"] :is(.v2 .pipeline__n, .pill--current, .tl__node--current, .joincard--yellow, .btn--ink, .v2 .btn2--ink) { color: #1a1608; }
+[data-theme="dark"] .joincard--yellow :is(h3, p, a) { color: #1a1608; }
+[data-theme="dark"] .v2 .pipeline__n { border-color: var(--brand-gold); }
+[data-theme="dark"] .value-number { color: var(--fg); }
+[data-theme="dark"] { --color-paper-3: var(--brand-night-2); }
+[data-theme="dark"] :is(.workflow-throughline, .methodology-status, .methodology-table-wrap) { background: var(--glass); border-color: var(--glass-line); color: var(--fg); }
+[data-theme="dark"] .kicker { color: var(--link); }
+/* Inverted ("white on ink") pieces from v2.css: the variables they used are transparent on dark, so set them directly. */
+[data-theme="dark"] .v2 .pacehero h1 { color: var(--fg); }
+[data-theme="dark"] .v2 .band--dark { background: var(--bg-2); color: var(--fg); }
+[data-theme="dark"] .v2 .textlink--on-dark { color: var(--fg); }
+[data-theme="dark"] :is(.pill--complete, .tl__node--complete) { color: var(--brand-night); background: var(--brand-paper); border-color: var(--brand-paper); }
+/* v2.css draws 2px ink outlines; on dark they read as heavy white frames, so cards and boxes get the glass edge instead.
+   Table rules, list dividers and the small pills keep their light line. */
+[data-theme="dark"] :is(.v2 .definition, .v2 .pipeline li, .v2 .figure__plot, .v2 .note, .v2 .miniphases li, .tl__card, .v2 .person, .shot, .paper-meta > div) {
+  border-color: var(--glass-line);
+  background-color: var(--glass);
+}
+[data-theme="dark"] .tl__card--now { border-color: color-mix(in oklab, var(--brand-gold) 50%, transparent); }
+[data-theme="dark"] :is(.v2 .limits li, .v2 .reasons li, .v2 .table tbody tr:last-child > *, .v2 .table thead th) { border-color: var(--line); }
