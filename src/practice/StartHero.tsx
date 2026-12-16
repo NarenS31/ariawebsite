@@ -1,29 +1,35 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import "./practice.css";
 import "./hero.css";
 
-type Stats = { sessions_started: number; turns_paced: number; hints_held: number };
-
+/** Homepage hero: what you can do here, in one look. The screenshot is the real /practice workspace on a bank problem. */
 export default function StartHero() {
-  const [st, setSt] = useState<Stats | null>(null);
-  useEffect(() => {
-    fetch("/api/practice-stats").then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.sessions_started > 0) setSt(j); }).catch(() => {});
-  }, []);
-  const n = (x: number) => x.toLocaleString("en-US");
   return (
     <section className="start" aria-labelledby="start-h">
       <div className="start__wrap">
-        <h1 id="start-h">Work through math problems yourself, with hints instead of the answer.</h1>
-        <p>Paste a screenshot of the problem you are stuck on, or type it. Then solve it one step at a time. No account, no extension.</p>
-        <div className="start__cta">
-          <a className="start__btn start__btn--ink" href="/practice">Paste a Problem &amp; Practice</a>
-          <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
+        <div className="start__copy">
+          <p className="start__label">Math practice with guided hints</p>
+          <h1 id="start-h">Work through math problems yourself, with hints instead of the answer.</h1>
+          <p className="start__sub">Paste a screenshot of the problem you are stuck on, or type it, then solve it one step at a time.</p>
+          <div className="start__cta">
+            <a className="start__btn start__btn--primary" href="/practice">Paste a Problem &amp; Practice</a>
+            <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
+          </div>
+          <p className="start__research">
+            Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).{" "}
+            <a href="/research#paper">See the research →</a>
+          </p>
         </div>
-        <div className="start__pillrow">{st && <p className="start__pill">Practice sessions {n(st.sessions_started)} · Turns paced {n(st.turns_paced)} · Hints held {n(st.hints_held)}</p>}</div>
-        <a className="start__more" href="#how-it-works">How it works ↓</a>
-        <p className="start__research"><a href="/research#paper">Research: accepted to the CALE-AI workshop at AAAI, 2027.</a></p>
+        <figure className="start__shot">
+          {/* Real /practice output, captured at 1280px wide on the bank problem "Expand (x + 3)^2" (no AI key set, so the hint is the
+              scripted Stage 2 cue). The left column's problem box is stacked above the right column's step card, same scale, so it reads
+              at hero size; nothing else is edited. Recapture with the scratch script described in the commit message if the UI changes. */}
+          <img
+            src="/images/practice-hero.webp"
+            width={1276}
+            height={650}
+            alt="The ARIA practice workspace on the problem Expand (x + 3)². The student's step 1, x² + 9, is marked Check Sign or Algebra, and the tutor replies with a Stage 2 rule cue, a question instead of the answer: What name would you give the technique this problem is built for?"
+          />
+        </figure>
       </div>
     </section>
   );
