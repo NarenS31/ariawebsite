@@ -28,6 +28,16 @@ export default function HomePage() {
   return (
     <SitePage progress>
       <StartHero />
+      {/* Each fact restates existing copy: no account (StartHero, /practice), the hint stages (ladder.ts), who checks a step
+          (route.ts: answer key, AI verdict, or the student's self-check), and /research's limitations section. No counts. */}
+      <section className="trust" aria-label="At a glance">
+        <ul className="trust__row">
+          <li>No account needed</li>
+          <li>Hints in stages, not answers</li>
+          <li>Step checks: answer key, AI check, or your own check</li>
+          <li>Research published with its limitations</li>
+        </ul>
+      </section>
       <div className="v2">
         <section className="band band--warm home-how" id="how-it-works" aria-labelledby="how-h">
           <div className="wrap">

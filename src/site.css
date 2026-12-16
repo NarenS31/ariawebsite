@@ -63,3 +63,11 @@
 .prac button.prac__primary:hover:not(:disabled) { background: #e5ac17; transform: none; box-shadow: none; }
 .btn:active, .v2 .btn2:active, .start__btn:active { transform: none; box-shadow: none; }
 .start__btn:focus-visible, .btn:focus-visible, .v2 .btn2:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------- 3. trust row under the hero */
+.trust { background: #fff; border-block: 1px solid var(--rule); }
+.trust__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 2rem; max-width: var(--shell); margin: 0 auto; padding: 1.4rem var(--page-gutter); list-style: none; }
+.trust__row li { position: relative; padding-inline-start: 1.35rem; color: var(--ink); font-size: .9375rem; font-weight: 600; line-height: 1.4; }
+.trust__row li::before { content: ""; position: absolute; inset-inline-start: 0; top: .45em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
+@media (max-width: 64rem) { .trust__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 35rem) { .trust__row { grid-template-columns: minmax(0, 1fr); } }
