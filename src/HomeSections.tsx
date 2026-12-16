@@ -11,7 +11,7 @@ export function StudentValue() {
         </div>
         <div className="value-rows">
           <article><span className="value-number">01</span><div><h3>Space to keep going.</h3><p>A valid step does not need another question. When the math is progressing, ARIA stays quiet.</p></div><p className="value-example"><span>Valid step</span>3x − 3 = 9<strong>ARIA watches without interrupting.</strong></p></article>
-          <article><span className="value-number">02</span><div><h3>A small hint when it matters.</h3><p>A wrong step or a request for help can trigger one hint that points at the next step, never the answer.</p></div><p className="value-example"><span>Hint from the demo</span>“Write (x + 3)(x + 3) and multiply each term. What do you get?”</p></article>
+          <article><span className="value-number">02</span><div><h3>A small hint when it matters.</h3><p>A wrong step or a request for help can trigger one guiding question, never the answer.</p></div>{/* Verbatim from the scripted Rule cue fallback (FALLBACKS[2][0] in src/practice/core.ts), which route.ts returns when the AI reply is missing or fails the output check. */}<p className="value-example"><span>Rule cue in /practice (scripted)</span>“Which rule or property applies to the kind of expression in your last step?”</p></article>
           <article><span className="value-number">03</span><div><h3>Keep the thinking yours.</h3><p>Explain a plan, notice an error, and choose your next move. ARIA is designed to support that process rather than complete the problem for you.</p></div><p className="value-example"><span>The goal</span>Students plan, check their work, and revise their approach.</p></article>
         </div>
       </div>
