@@ -31,10 +31,9 @@ const toc = [
 ];
 
 // Workshop presentation, not a proceedings paper: CALE-AI 2027 is non-archival, so no publisher, booktitle or pages.
-// TODO: confirm the full author list before publishing. Until then this keeps the two authors the site already credits
-// (footer: "Research by Naren Saravanan and Karthik Malireddy"); match it to /research#paper once [AUTHORS] is filled.
-const bibtex = `@misc{saravanan2027hinttiming,
-  author       = {Saravanan, Naren and Malireddy, Karthik},
+// Authors in paper order, matching /research#paper.
+const bibtex = `@misc{malireddy2027hinttiming,
+  author       = {Malireddy, Karthikeya and Saravanan, Naren},
   title        = {Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay},
   howpublished = {Presented at CALE-AI 2027, a workshop at AAAI-27, Montr{\\'e}al, Canada},
   year         = {2027},

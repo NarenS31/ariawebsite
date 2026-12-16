@@ -44,10 +44,8 @@ export default function ResearchPage() {
       </aside>
       <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
         <h2 id="paper-h">Paper</h2>
-        {/* TODO before deploy, fill in exactly these:
-              1. [AUTHORS] -> the camera-ready author list, in paper order, below.
-              2. The PDF   -> add public/papers/aria-cale-aaai.pdf. This page is static, so the file is
-                 checked at build time: the download link replaces "PDF coming soon" on the next build. */}
+        {/* TODO before deploy: add the PDF at public/papers/aria-cale-aaai.pdf. This page is static, so the file is
+              checked at build time: the download link replaces "PDF coming soon" on the next build. */}
         <dl className="paper-meta">
           <div>
             <dt>Title</dt>
@@ -55,8 +53,8 @@ export default function ResearchPage() {
           </div>
           <div>
             <dt>Authors</dt>
-            {/* Confirm the full author list before publishing. */}
-            <dd>[AUTHORS]</dd>
+            {/* Paper order, as confirmed by the authors on 2026-12-16. */}
+            <dd>Karthikeya Malireddy and Naren Saravanan</dd>
           </div>
           <div>
             <dt>Venue</dt>
