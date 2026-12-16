@@ -45,9 +45,8 @@ export default function ResearchPage() {
       <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
         <h2 id="paper-h">Paper</h2>
         {/* TODO before deploy, fill in exactly these:
-              1. [TITLE]   -> the paper's camera-ready title, below.
-              2. [AUTHORS] -> the camera-ready author list, in paper order, below.
-              3. The PDF   -> add public/papers/aria-cale-aaai.pdf. This page is static, so the file is
+              1. [AUTHORS] -> the camera-ready author list, in paper order, below.
+              2. The PDF   -> add public/papers/aria-cale-aaai.pdf. This page is static, so the file is
                  checked at build time: the download link replaces "PDF coming soon" on the next build. */}
         <dl className="paper-meta">
           <div>
