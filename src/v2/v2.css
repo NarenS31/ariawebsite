@@ -614,8 +614,7 @@
 .v2 .home-steps p { margin: 0 0 1rem; color: var(--v2-ink-2); font-size: 0.97rem; line-height: 1.55; overflow-wrap: anywhere; }
 .v2 .home-steps p:last-child { margin-bottom: 0; }
 .v2 .home-how__note { max-width: 62ch; color: var(--v2-muted); font-size: 0.9rem; }
-.v2 .home-tutor p, .v2 .home-research p { max-width: 62ch; color: var(--v2-ink-2); }
-.v2 .home-research__links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.v2 .home-tutor p { max-width: 62ch; color: var(--v2-ink-2); }
 @media (max-width: 52rem) { .v2 .home-steps { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------------------------------------------------------------- footer link groups (Product / Research / Project) */

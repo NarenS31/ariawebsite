@@ -138,20 +138,38 @@ export default function HomePage() {
         </section>
 
         <section className="band band--tint home-research" id="research" aria-labelledby="research-h">
-          <div className="wrap g12">
-            <Reveal className="c-7">
+          <div className="wrap">
+            <Reveal className="sechead">
               <p className="eyebrow">Research and benchmarks</p>
-              <h2 id="research-h">The research behind the tutor.</h2>
+              <h2 id="research-h">Research behind ARIA.</h2>
               <p>
-                ARIA is also a student-led research project on when a tutor should step in. The rule that decides when to hold a hint was fit on public
-                student logs and tested by offline replay. No study with students has been run, and nothing here has been shown to improve learning.
+                The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students
+                has been run.
               </p>
-              <ul className="home-research__links">
-                <li><a className="textlink" href="/research">Research and results <span aria-hidden="true">→</span></a></li>
-                <li><a className="textlink" href="/methodology">Evaluation methodology <span aria-hidden="true">→</span></a></li>
-                <li><a className="textlink" href="/pace">ARIA-Pace timing benchmark <span aria-hidden="true">→</span></a></li>
-              </ul>
             </Reveal>
+            <ul className="home-cards">
+              <li>
+                <a href="/research#paper">
+                  <h3>Hint timing study (CALE-AI 2027)</h3>
+                  <p>How a risk-based policy decides when to hold a hint, and the limits of evaluating it by replaying logs. Peer-reviewed; the workshop is non-archival.</p>
+                  <span className="home-cards__go">Read about the paper <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="/methodology">
+                  <h3>Methodology</h3>
+                  <p>Which claim each kind of evidence can support, from software checks to learning outcomes, and which results are still pending.</p>
+                  <span className="home-cards__go">Read the methodology <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+              <li>
+                <a href="/pace">
+                  <h3>Benchmarks and limitations</h3>
+                  <p>Replay results on held-out students, robustness checks, and what an offline replay cannot show.</p>
+                  <span className="home-cards__go">See ARIA-Pace <span aria-hidden="true">→</span></span>
+                </a>
+              </li>
+            </ul>
           </div>
         </section>
       </div>
