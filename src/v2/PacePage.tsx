@@ -30,6 +30,10 @@ const toc = [
   { id: "cite", label: "Cite this work" },
 ];
 
+/* TODO (owner decision, do not resolve in code review): these two strings disagree.
+     /pace BibTeX note (src/v2/PacePage.tsx): "Not peer reviewed."
+     Site badge (src/practice/ResearchBadge.tsx): "Peer-Reviewed Research: Accepted at AAAI CALE-AI Workshop"
+     Pick one wording and update both places. */
 const bibtex = `@misc{saravanan2026ariapace,
   author       = {Saravanan, Naren and Malireddy, Karthik},
   title        = {{ARIA-Pace}: When Should a Math Tutor Stay Quiet? An Offline Replay on ASSISTments 2009--10 Logs},
