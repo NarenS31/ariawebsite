@@ -1082,6 +1082,8 @@ export function Inspiration() {
             <h2>Research this work builds on.</h2>
           </div>
           <p>
+            {/* TODO: /pace has no sources or verification-notes list (no id="sources" anywhere since the v2 /pace page),
+                so this sentence and the "/pace#sources" link below are stale. Owner to decide where the list lives. */}
             ARIA is a student project. These are the lines of learning-sciences research that
             define the question and the method. The full list, with verification notes, is on the
             ARIA-Pace page.
@@ -1318,10 +1320,11 @@ export function Research({ compact = false }: { compact?: boolean }) {
             <p>
               They test the language classifier on text written by language models in the same
               style as its training data. They cannot show that ARIA understands real students. In
-              the current tutor, whether to step in after a wrong step is decided by verified
-              correctness and the timing model, not by this classifier. Its flags (they need an
-              explicit feeling word) can add an affect-based reply or prompt a reply to a
-              words-only message, but never override correctness.
+              the summit demo (October 2026), whether to step in after a wrong step was decided by
+              verified correctness and the timing model, not by this classifier; its flags (they
+              needed an explicit feeling word) could add an affect-based reply or prompt a reply to
+              a words-only message, but never override correctness. The{" "}
+              <a href="/practice">/practice</a> tutor does not use this classifier at all.
             </p>
           </div>
         </Reveal>

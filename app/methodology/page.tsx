@@ -205,7 +205,7 @@ export default function MethodologyPage() {
             </table>
           </div>
 
-          <h3 id="evidence-summit">Summit demo (October 2026)</h3>
+          <h3 id="evidence-summit" style={{ marginTop: "2.5rem" }}>Summit demo (October 2026)</h3>
           <p>
             This row describes the build shown at the October 2026 summit, which had a language
             analyzer. The <a href="/practice">/practice</a> tutor reads no language signal: what it
