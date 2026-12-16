@@ -88,7 +88,21 @@ export default function HomePage() {
             <Reveal className="c-7">
               <p className="eyebrow">For tutors</p>
               <h2 id="tutors-h">Send your students a practice room.</h2>
-              <p>Create a room link on the tutor page and share it with your students.</p>
+              {/* Matches src/practice/TutorRoom.tsx and room.ts: stateless rooms, problem list carried in the link, no live view, receipt pasted by the student. */}
+              <p>
+                Create a room link and share it with your own students. They open it and start working: no login or account for you or for them.
+              </p>
+              <ul>
+                <li>Add up to 20 problems, one per line, or leave the list empty and students paste their own.</li>
+                <li>Each room gets a six-character code that labels the student&rsquo;s session receipt.</li>
+                <li>
+                  Rooms are not stored. Your problem list travels inside the link, so anyone with the link can read it.
+                </li>
+                <li>
+                  You do not see your students&rsquo; work. There is no live view; at the end a student can copy a short receipt (counts and timing, no
+                  problems or answers) and send it to you.
+                </li>
+              </ul>
               <a className="start__btn" href="/tutor">For Tutors: Create Room Link</a>
             </Reveal>
           </div>
