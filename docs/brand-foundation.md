@@ -79,3 +79,34 @@ Glows on dark pages: a gold radial glow and a blue one at low opacity (12–18%)
 - One counting preloader on the home page only, once per visit, skippable, and off under reduced motion.
 - Titles blur in by word; scroll reveals happen once.
 - `/practice` gets press feedback only, with no entrance animations that delay a student.
+
+## 8. Logo rules
+
+The visual version is `docs/brand-logo-rules.png`.
+
+**Files** (all in `public/brand/`)
+
+| File | Use it for |
+|---|---|
+| `aria-wordmark-dark.svg` | Dark backgrounds: paper letters, gold crossbar |
+| `aria-wordmark-light.svg` | Light backgrounds: ink letters, gold crossbar |
+| `aria-wordmark-mono-ink.svg` / `-mono-paper.svg` | Only when a single ink is all you have (stamps, one-color print) |
+| `aria-symbol-dark.svg` / `-light.svg` | The A on its own: avatars, the tutor's icon, small spaces |
+| `aria-symbol-mono-ink.svg` / `-mono-paper.svg` | One-color symbol |
+| `aria-app-icon.svg` | Favicon, phone home-screen icon, profile pictures |
+| `/og/aria-home.png`, `/og/aria-team.png` | Link previews (1200 × 630) |
+
+**Clear space.** Leave empty space on every side at least half the height of the letters. For the symbol alone, leave a quarter of its width.
+
+**Smallest sizes.** The wordmark is at least 72 px wide on screen and 20 mm in print. Below that, use the symbol, which works down to 24 px. Below 24 px, use the app icon, which is drawn to work as a 16 px favicon.
+
+**Color.** The crossbar is always gold `#EFB928`, because it means the hint. Use paper letters on dark and ink letters on light. The one-color versions are the only exception.
+
+**Don't:**
+- stretch or squash the mark
+- recolor the crossbar
+- put paper letters on a light background
+- rotate it, outline it or add shadows (the site's own 3D mark and glow are the one designed exception)
+- set "ARIA" in a font and call it the logo
+
+**Names.** Write "ARIA" in capitals. "ARIA-Pace" is the timing rule. "ARIA Research Initiative" is for first mentions and formal use.

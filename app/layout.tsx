@@ -38,9 +38,11 @@ export const metadata: Metadata = {
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
     siteName: "ARIA Research Initiative",
+    images: [{ url: "/og/aria-home.png", width: 1200, height: 630, alt: "ARIA Research Initiative: When should a math tutor stay quiet?" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/og/aria-home.png"],
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
   },
