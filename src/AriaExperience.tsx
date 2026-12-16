@@ -1107,6 +1107,10 @@ export function Inspiration() {
   );
 }
 
+// Summit demo (October 2026) layout, not /practice: per-term "verified" bars came from the summit build's symbolic
+// checker, and the think-aloud and planning-trend panels describe signals /practice does not record.
+// Not rendered anywhere (nothing calls it). There is no /practice version in the repo; if this is ever shown again,
+// caption it "Summit demo (October 2026)" or redraw it from the /practice ledger (src/practice/replay.ts STATUS_LABEL).
 function WorkflowVisual({ index }: { index: number }) {
   if (index === 0) {
     return (
