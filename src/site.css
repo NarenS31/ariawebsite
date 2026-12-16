@@ -71,3 +71,10 @@
 .trust__row li::before { content: ""; position: absolute; inset-inline-start: 0; top: .45em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
 @media (max-width: 64rem) { .trust__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 35rem) { .trust__row { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------------------------------------------------------- 4. how it works: three columns, same-size product images */
+.v2 .home-steps li { display: flex; flex-direction: column; padding: 0 0 1.5rem; overflow: hidden; }
+.v2 .home-steps li > :not(figure) { margin-inline: 1.3rem; }
+.v2 .home-steps__shot { position: relative; margin: 0 0 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: #fbfaf6; border-bottom: 1px solid var(--rule); }
+.v2 .home-steps__shot img { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; }
+.v2 .home-steps__n { width: 1.9rem; height: 1.9rem; margin-bottom: .75rem; font-size: .9rem; }

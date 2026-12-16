@@ -45,47 +45,48 @@ export default function HomePage() {
               <p className="eyebrow">How it works</p>
               <h2 id="how-h">Three steps, and the thinking stays yours.</h2>
             </Reveal>
-            {/* Every claim here is checked against src/practice (PracticeApp, ladder.ts, replay.ts, ReplayCard) and app/api/tutor/route.ts. */}
+            {/* Every claim here is checked against src/practice (PracticeApp, ladder.ts, replay.ts, ReplayCard) and app/api/tutor/route.ts.
+                Images are real /practice crops from one scripted session on a bank problem (see the hero commit message). */}
             <ol className="home-steps">
               <li>
+                <figure className="home-steps__shot">
+                  <img src="/images/how-paste.webp" width={1400} height={944} loading="lazy" alt="The /practice start panel: paste a screenshot with Ctrl or Cmd+V, drop or upload an image, take a photo, or type the problem." />
+                </figure>
                 <span className="home-steps__n" aria-hidden="true">1</span>
-                <h3>Bring a problem</h3>
+                <h3>Paste or type the problem</h3>
                 <p>
-                  Paste a screenshot (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>V</kbd>), drag an image onto the page, upload one or take a photo, or type the
-                  problem. Or pick one of ARIA&rsquo;s 30 practice problems in algebra, trigonometry and calculus.
+                  Paste a screenshot (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>V</kbd>), drag in an image, upload a photo, or type it. Or pick one of
+                  ARIA&rsquo;s 30 practice problems in algebra, trigonometry and calculus.
                 </p>
-                <p>No account, nothing to install.</p>
               </li>
               <li>
+                <figure className="home-steps__shot">
+                  <img src="/images/how-stages.webp" width={910} height={418} loading="lazy" alt="The hint-stage tracker in /practice: four stages, Hold, Rule cue, Pinpoint and Twin, with Rule cue active after a wrong step." />
+                </figure>
                 <span className="home-steps__n" aria-hidden="true">2</span>
-                <h3>Work it one step at a time</h3>
+                <h3>Solve one step at a time</h3>
                 <p>
-                  Write each line in the step-by-step derivation and submit it. Each step gets a status: valid progress, check your sign or algebra, or
-                  needs a next step. ARIA&rsquo;s own problems are checked against an answer key; a pasted problem is checked by the AI tutor, and when it
-                  cannot tell, you decide.
-                </p>
-                <p>
-                  After a wrong try the tutor may hold its hint so you can keep going. If you stay stuck, or press &ldquo;I&rsquo;m Actually
-                  Stuck,&rdquo; help comes in stages: a rule cue, a pinpoint check, then a twin example with different numbers. Each one is a question
-                  or an example, not the answer.
+                  Each step you submit gets a status. After a wrong try the tutor may hold its hint so you can keep going; if you stay stuck,
+                  or press &ldquo;I&rsquo;m Actually Stuck,&rdquo; help escalates: a rule cue, a pinpoint check, then a twin example. Questions
+                  and examples, not answers.
                 </p>
               </li>
               <li>
+                <figure className="home-steps__shot">
+                  <img src="/images/how-replay.webp" width={1270} height={996} loading="lazy" alt="The Thinking Replay card after a solved problem: thinking time, self-corrections without a hint, hints held, first intervention, and each step's status and time." />
+                </figure>
                 <span className="home-steps__n" aria-hidden="true">3</span>
-                <h3>Look back at how you worked</h3>
+                <h3>Review your replay</h3>
                 <p>
-                  When you finish, the Thinking Replay shows your thinking time, the mistakes you fixed without a hint, the hints held back, and where help
-                  first came in, step by step.
-                </p>
-                <p>
-                  It keeps statuses and timing only, not what you wrote. You can copy a session receipt for your tutor or share a challenge link with a
-                  friend.
+                  The Thinking Replay shows each step&rsquo;s status, your timing, and where hints came in. It keeps statuses and timing only,
+                  not what you wrote, and you can copy a receipt for your tutor.
                 </p>
               </li>
             </ol>
             <p className="home-how__note">
-              AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to improve learning.{" "}
-              <a href="/method">How the tutor decides when to help</a>
+              Steps on ARIA&rsquo;s problems are checked against an answer key; on a pasted problem the AI tutor checks them, and when it
+              cannot tell, you do. AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has
+              been shown to improve learning. <a href="/method">How the tutor decides when to help</a>
             </p>
             <a className="textlink" href="/practice">
               Paste a Problem &amp; Practice <span aria-hidden="true">→</span>
