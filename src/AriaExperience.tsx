@@ -1581,10 +1581,12 @@ export function Footer() {
         <a className="footer-wordmark" href="/" aria-label="ARIA">
           <AriaLogo />
         </a>
-        <p>
-          Research by Naren Saravanan and Karthik Malireddy · Last updated{" "}
-          <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
-        </p>
+        <div className="footer-about">
+          <p>Free math practice with guided hints. Research by Naren Saravanan and Karthik Malireddy.</p>
+          <p>
+            Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
+          </p>
+        </div>
         <div className="footer-groups">
           {footerGroups.map((g) => (
             <nav key={g.label} className="footer-group" aria-label={g.label}>

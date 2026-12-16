@@ -100,3 +100,22 @@
 .home-cards p { margin: 0 0 1.25rem; color: var(--ink-2); line-height: 1.55; }
 .home-cards__go { margin-top: auto; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--accent-edge); }
 @media (max-width: 52rem) { .home-cards { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------------------------------------------------------- 7. footer: wordmark and credit on the left, three link groups on the right */
+footer { background: #f7f5ef; border-top: 1px solid var(--rule); }
+footer .footer-meta.footer-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: start; gap: 2rem clamp(2rem, 6vw, 5rem); max-width: var(--shell); margin-inline: auto; padding: clamp(2.5rem, 5vw, 3.5rem) var(--page-gutter); min-height: 0; }
+footer .footer-wordmark { grid-column: 1; grid-row: 1; }
+footer .footer-about { grid-column: 1; grid-row: 2; max-width: 34ch; }
+footer .footer-about p { margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+footer .footer-meta > .footer-groups { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(3, minmax(9rem, max-content)); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); }
+footer .footer-group { gap: .55rem; }
+footer .footer-meta .footer-group__h { margin: 0 0 .25rem; color: var(--ink); font-family: inherit; font-size: var(--fs-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+footer .footer-group a { color: var(--ink-2); font-size: .9375rem; font-weight: 400; text-decoration: none; }
+footer .footer-group a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+footer .footer-group a:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
+@media (max-width: 64rem) {
+  footer .footer-meta.footer-meta { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  footer .footer-about { grid-row: 2; }
+  footer .footer-meta > .footer-groups { grid-column: 1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 35rem) { footer .footer-meta > .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
