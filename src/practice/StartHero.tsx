@@ -25,8 +25,8 @@ export default function StartHero() {
               at hero size; nothing else is edited. Recapture with the scratch script described in the commit message if the UI changes. */}
           <img
             src="/images/practice-hero.webp"
-            width={1276}
-            height={650}
+            width={1272}
+            height={674}
             alt="The ARIA practice workspace on the problem Expand (x + 3)². The student's step 1, x² + 9, is marked Check Sign or Algebra, and the tutor replies with a Stage 2 rule cue, a question instead of the answer: What name would you give the technique this problem is built for?"
           />
         </figure>

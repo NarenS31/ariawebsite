@@ -28,7 +28,7 @@
 .start__btn,
 .btn,
 .v2 .btn2,
-.prac button.prac__primary {
+.prac button.prac__primary.prac__primary {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -56,11 +56,11 @@
 .start__btn--primary,
 .btn,
 .v2 .btn2--ink,
-.prac button.prac__primary { color: var(--ink); background: var(--accent); border: 1.5px solid var(--accent-edge); }
+.prac button.prac__primary.prac__primary { color: var(--ink); background: var(--accent); border: 1.5px solid var(--accent-edge); }
 .start__btn--primary:hover,
 .btn:hover,
 .v2 .btn2--ink:hover,
-.prac button.prac__primary:hover:not(:disabled) { background: #e5ac17; transform: none; box-shadow: none; }
+.prac button.prac__primary.prac__primary:hover:not(:disabled) { background: #e5ac17; transform: none; box-shadow: none; }
 .btn:active, .v2 .btn2:active, .start__btn:active { transform: none; box-shadow: none; }
 .start__btn:focus-visible, .btn:focus-visible, .v2 .btn2:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 3px; }
 
@@ -119,3 +119,60 @@ footer .footer-group a:focus-visible { outline: 3px solid #1b5fd6; outline-offse
   footer .footer-meta > .footer-groups { grid-column: 1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 35rem) { footer .footer-meta > .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- 8. site-wide cleanup */
+/* One heading style on /about, /method, /research, /pace, /methodology (and the homepage): display size for page titles,
+   heading size for section titles, weight 700 everywhere. */
+.v2 h1, .page-intro h1, .methodology-hero h1, .start h1 {
+  max-width: 22ch;
+  font-family: var(--font-body);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.02em;
+}
+.v2 h2, main .section h2, main .section-intro h2, .methodology-page h2, .methodology-section > h2,
+.methodology-limitations h2, .methodology-next h2, #paper h2 {
+  font-family: var(--font-body);
+  font-size: var(--fs-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.v2 h3, main .section h3 { font-family: var(--font-body); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+/* One small-label style: body font, uppercase, AA-contrast muted ink (was monospace or dark gold in places). */
+/* component stylesheets (practice.css, sandbox.css) load after this file, hence the doubled scope on their labels */
+.v2 .eyebrow, .kicker, .sbx .sbx__eyebrow, .prac .prac__eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.v2 .eyebrow--on-dark { color: #d9d4c2; }
+body { font-size: var(--fs-body); }
+
+/* Decoration that carried no information */
+.v2 .band--grid { background-image: none; }
+.joincard, .joincard:hover { transform: none; box-shadow: none; }
+.joincard:hover { border-color: var(--ink); }
+
+/* /practice action buttons share the CTA height, radius and padding. Problem-list rows, topic chips, image-remove
+   buttons and the plain-text "Another problem" link keep their own compact shapes. */
+.prac button:not(.prac__link):not([aria-pressed]):not(.prac__list button):not(.prac__thumb button) {
+  min-height: 3rem;
+  padding: .75rem 1.5rem;
+  border-radius: 999px;
+}
+.prac button:not(.prac__primary):not(.prac__link):not([aria-pressed]):not(.prac__list button) { border-width: 1.5px; }
+/* Contrast fixes found by the AA audit: gold table headers on white (1.5:1) and the muted label on the dark /methodology band. */
+.sbx__table th { color: var(--ink); }
+.methodology-next .kicker { color: #d9d4c2; }
+/* Monospace is for code, BibTeX and math steps only; every label-type element uses the body family. */
+.state, .status__list li b, .v2 .sidenav__title, .v2 .table thead th, .v2 .miniphases li span:first-child, .pill, .tl__phase,
+.paper-meta dt, .methodology-status span, .methodology-status small { font-family: var(--font-body); }
+.methodology-hero > .kicker { font-size: var(--fs-label); }
+/* /about mission statement and /pace headline numbers: same weight as every other heading */
+.v2 .mission { max-width: 30ch; font-size: var(--fs-heading); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
+.v2 .bignums dd { font-weight: 700; }

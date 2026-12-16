@@ -11,8 +11,8 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
   ];
   return (
     <ul className={`joincards${compact ? " joincards--compact" : ""}`}>
-      {cards.map((c, i) => (
-        <li key={c.who} className={`joincard joincard--${c.tone}`} style={{ ["--tilt" as string]: `${[-0.6, 0.5, -0.4, 0.6][i]}deg` }}>
+      {cards.map((c) => (
+        <li key={c.who} className={`joincard joincard--${c.tone}`}>
           <h3>{c.who}</h3>
           <p>{c.ask}</p>
           <a href={c.href}>
@@ -26,7 +26,7 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 
 export default function HomePage() {
   return (
-    <SitePage progress>
+    <SitePage>
       <StartHero />
       {/* Each fact restates existing copy: no account (StartHero, /practice), the hint stages (ladder.ts), who checks a step
           (route.ts: answer key, AI verdict, or the student's self-check), and /research's limitations section. No counts. */}
@@ -50,7 +50,7 @@ export default function HomePage() {
             <ol className="home-steps">
               <li>
                 <figure className="home-steps__shot">
-                  <img src="/images/how-paste.webp" width={1400} height={944} loading="lazy" alt="The /practice start panel: paste a screenshot with Ctrl or Cmd+V, drop or upload an image, take a photo, or type the problem." />
+                  <img src="/images/how-paste.webp" width={1400} height={964} loading="lazy" alt="The /practice start panel: paste a screenshot with Ctrl or Cmd+V, drop or upload an image, take a photo, or type the problem." />
                 </figure>
                 <span className="home-steps__n" aria-hidden="true">1</span>
                 <h3>Paste or type the problem</h3>
@@ -61,7 +61,7 @@ export default function HomePage() {
               </li>
               <li>
                 <figure className="home-steps__shot">
-                  <img src="/images/how-stages.webp" width={910} height={418} loading="lazy" alt="The hint-stage tracker in /practice: four stages, Hold, Rule cue, Pinpoint and Twin, with Rule cue active after a wrong step." />
+                  <img src="/images/how-stages.webp" width={912} height={416} loading="lazy" alt="The hint-stage tracker in /practice: four stages, Hold, Rule cue, Pinpoint and Twin, with Rule cue active after a wrong step." />
                 </figure>
                 <span className="home-steps__n" aria-hidden="true">2</span>
                 <h3>Solve one step at a time</h3>
@@ -73,7 +73,7 @@ export default function HomePage() {
               </li>
               <li>
                 <figure className="home-steps__shot">
-                  <img src="/images/how-replay.webp" width={1270} height={996} loading="lazy" alt="The Thinking Replay card after a solved problem: thinking time, self-corrections without a hint, hints held, first intervention, and each step's status and time." />
+                  <img src="/images/how-replay.webp" width={1270} height={1026} loading="lazy" alt="The Thinking Replay card after a solved problem: thinking time, self-corrections without a hint, hints held, first intervention, and each step's status and time." />
                 </figure>
                 <span className="home-steps__n" aria-hidden="true">3</span>
                 <h3>Review your replay</h3>
@@ -127,8 +127,8 @@ export default function HomePage() {
                 {/* Real /tutor output at 1280px wide with three sample problems; the link shows the production origin instead of localhost. */}
                 <img
                   src="/images/tutor-room.webp"
-                  width={1401}
-                  height={1213}
+                  width={1472}
+                  height={1363}
                   loading="lazy"
                   alt="The /tutor page after creating a room: three problems typed one per line, the option to let students paste their own, the Create room link button, and the new room code with its shareable link."
                 />
