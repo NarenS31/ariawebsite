@@ -1580,33 +1580,31 @@ export function Footer() {
       <div className="shell sitefoot__in">
         {/* Footnotes, in the manner of large product sites: the site-wide qualifiers, in small type, above the directory.
             Each sentence is existing copy from the home page and /research, word for word. */}
-        <ol className="sitefoot__notes">
-          <li>Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).</li>
-          <li>
-            The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with
-            students has been run.
-          </li>
-          <li>
-            AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to
-            improve learning.
-          </li>
-        </ol>
-
+        {/* Compact directory: one row of group headings; each opens its full list (native <details>, works without JS). */}
         <div className="sitefoot__dir">
           <a className="footer-wordmark sitefoot__mark" href="/" aria-label="ARIA">
             <AriaLogo />
           </a>
           {footerGroups.map((g) => (
-            <nav key={g.label} className="footer-group" aria-label={g.label}>
-              <p className="footer-group__h">{g.label}</p>
-              {g.links.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
+            <details key={g.label} className="sitefoot__group">
+              <summary>{g.label}</summary>
+              <nav className="footer-group" aria-label={g.label}>
+                {g.links.map((l) => (
+                  <a key={l.href} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
           ))}
         </div>
+
+        {/* Footnotes: the site-wide qualifiers, word for word from the home page and /research, as one compact line. */}
+        <p className="sitefoot__notes">
+          <span><sup>1</sup> Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).</span>{" "}
+          <span><sup>2</sup> The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students has been run.</span>{" "}
+          <span><sup>3</sup> AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to improve learning.</span>
+        </p>
 
         <div className="sitefoot__legal">
           <p className="sitefoot__copy">Copyright © {SITE_UPDATED.slice(0, 4)} ARIA Research Initiative. All rights reserved.</p>
