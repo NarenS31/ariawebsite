@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import "../src/hallmark.css";
 import "../src/editorial.css";
 import "../src/v2/v2.css";
 // Loaded last: the site-wide design layer (type scale, buttons, header without the summit banner).
 import "../src/site.css";
+// The 2026-12 design system: tokens, fonts, dark theme, primitives. Must stay last.
+import "../src/system.css";
 
 // Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
 const HOME_TITLE = "ARIA | Math practice with hints, not answers";
@@ -12,7 +17,7 @@ const HOME_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aria-learning.org"),
-  icons: { icon: "/aria-symbol.svg", apple: "/aria-symbol.svg" },
+  icons: { icon: "/brand/aria-app-icon.svg", apple: "/brand/aria-app-icon.svg" },
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
   applicationName: "ARIA Research Initiative",
@@ -35,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}>
       <body>{children}</body>
     </html>
   );
