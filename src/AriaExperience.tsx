@@ -1657,7 +1657,14 @@ export function PageIntro({
   );
 }
 
-export function SitePage({ children, progress = false }: { children: ReactNode; progress?: boolean }) {
+export function SitePage({ children, progress = false, theme }: { children: ReactNode; progress?: boolean; theme?: "dark" }) {
+  if (theme === "dark")
+    return (
+      <div data-theme="dark" className="sys-page">
+        <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
+        <SitePage progress={progress}>{children}</SitePage>
+      </div>
+    );
   return (
     <>
       <a className="skip-link" href="#main">

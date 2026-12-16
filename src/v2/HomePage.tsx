@@ -1,6 +1,9 @@
 import { SitePage } from "../AriaExperience";
 import { Reveal } from "./motion";
 import StartHero from "../practice/StartHero";
+import { Preloader } from "../system/Preloader";
+import { PaceScene } from "../system/PaceScene";
+import "../system/dark.css";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [
@@ -26,8 +29,9 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 
 export default function HomePage() {
   return (
-    <SitePage>
-      <StartHero />
+    <SitePage theme="dark">
+      <Preloader />
+      <StartHero dark />
       {/* Each fact restates existing copy: no account (StartHero, /practice), the hint stages (ladder.ts), who checks a step
           (route.ts: answer key, AI verdict, or the student's self-check), and /research's limitations section. No counts. */}
       <section className="trust" aria-label="At a glance">
@@ -39,6 +43,22 @@ export default function HomePage() {
         </ul>
       </section>
       <div className="v2">
+        {/* Live ARIA-Pace scene. Every word is existing copy: the heading is /pace's h1, the caption is the "stall" session's
+            title and blurb from src/sandbox/transcripts.ts, the link text is the research card's below. */}
+        <section className="band home-scene" aria-labelledby="scene-h">
+          <div className="wrap home-scene__grid">
+            <Reveal className="sechead">
+              <p className="eyebrow">ARIA-Pace</p>
+              <h2 id="scene-h">When should a math tutor stay quiet?</h2>
+              <p className="home-scene__title">Flailing, then a real stall</p>
+              <p>Repeated wrong first tries. Watch the gate hold back, then step in once risk crosses the bar.</p>
+              <a className="textlink" href="/pace">
+                See ARIA-Pace <span aria-hidden="true">→</span>
+              </a>
+            </Reveal>
+            <PaceScene label="Flailing, then a real stall. Repeated wrong first tries. Watch the gate hold back, then step in once risk crosses the bar." />
+          </div>
+        </section>
         <section className="band band--warm home-how" id="how-it-works" aria-labelledby="how-h">
           <div className="wrap">
             <Reveal className="sechead">
