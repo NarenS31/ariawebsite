@@ -34,7 +34,7 @@ export const metrics: Metric[] = [
     value: "30",
     label: "Problems with answers re-derived in code",
     description:
-      "The problem bank covers algebra, trigonometry, and calculus. A symbolic engine recomputes every answer when the bank loads and excludes any problem that fails the check.",
+      "The problem bank covers algebra, trigonometry, and calculus. When the bank is exported from the ARIA research repository, SymPy checks every answer (re-deriving 20 of the 30 from the problem itself), and any problem that fails stops the export. On /practice the answers are checked with a small parser and numeric comparison; no symbolic engine runs there.",
   },
   {
     eyebrow: "Classroom evidence",
