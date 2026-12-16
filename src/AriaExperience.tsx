@@ -357,10 +357,10 @@ const ideas = [
 const workflow = [
   {
     number: "01",
-    verb: "Notice",
-    title: "The student works the problem out loud.",
-    body: "A plan, a revision, a pause, or a question gives ARIA more to work with than a final answer alone.",
-    detail: "The student’s words stay central.",
+    verb: "Record",
+    title: "The student writes the work one step at a time.",
+    body: "Each step is a typed line or a photo of scratch work. For every step, /practice records whether it checked out and how long the student spent on it (capped at three minutes a step), and it records each time the student asks for a hint. It does not interpret the student’s words or feelings.",
+    detail: "What is recorded is the step, its check, and the time.",
     tone: "pear",
   },
   {
@@ -381,10 +381,10 @@ const workflow = [
   },
   {
     number: "04",
-    verb: "Transfer",
-    title: "The support should fade.",
-    body: "ARIA looks for the student to begin planning and checking without being prompted.",
-    detail: "Success means ARIA can step back.",
+    verb: "Review",
+    title: "The replay shows how much help was needed.",
+    body: "When the problem ends, the student sees a replay: thinking time, self-corrections made without a hint (a wrong step the tutor stayed quiet on, followed by a right one), hints held, hints asked for, and the step where the tutor first stepped in. The student can copy it as a receipt for a tutor.",
+    detail: "Fewer hints and more self-corrections are what the support is for; nothing here measures learning.",
     tone: "mint",
   },
 ] as const;
@@ -1179,11 +1179,11 @@ export function Workflow() {
       <div className="shell">
         <div className="section-intro">
           <p className="kicker">Method</p>
-          <h2>Notice, verify, scaffold, step back.</h2>
+          <h2>Record, check, scaffold, review.</h2>
           <p>
-            The cycle stays on the step in front of the student. ARIA reads what they write, checks
-            the mathematics, decides whether to say anything, and looks for the support to become
-            unnecessary.
+            The cycle stays on the step in front of the student. The{" "}
+            <a href="/practice">/practice</a> tutor records each step, checks it, decides whether
+            to say anything, and ends with a replay of how much help the problem took.
           </p>
         </div>
         <ol className="workflow-flow">
@@ -1202,15 +1202,17 @@ export function Workflow() {
             </li>
           ))}
         </ol>
+        {/* Each label below is a real /practice output: STATUS_LABEL (src/practice/replay.ts), STAGE_NAME[1]
+            (src/practice/ladder.ts), and the replay's self-correction count (buildReplay). */}
         <div className="workflow-throughline">
-          <span>Student says</span>
-          <strong>“Wait, I multiplied too early.”</strong>
+          <span>Step 2</span>
+          <strong>Check Sign or Algebra</strong>
           <i aria-hidden="true">→</i>
-          <span>ARIA notices</span>
-          <strong>Self-correction</strong>
+          <span>Tutor</span>
+          <strong>Productive Struggle — Hints Held</strong>
           <i aria-hidden="true">→</i>
-          <span>ARIA asks</span>
-          <strong>“What will you check before trying again?”</strong>
+          <span>Step 3 right, then replay</span>
+          <strong>Self-corrections, no hint: 1</strong>
         </div>
       </div>
     </section>
