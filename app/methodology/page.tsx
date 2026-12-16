@@ -30,18 +30,23 @@ const glossary = [
   },
 ];
 
+// Rows that describe only the summit build. /practice reads no language signal: app/api/tutor/route.ts and
+// src/practice/ladder.ts pick a reply from the step check, failed tries, nudges given and hint requests only.
+const summitEvidenceRows = [
+  {
+    layer: "Observable language",
+    status: "Uncertainty, frustration, and help-seeking flags",
+    meaning: "Independent annotation on real student language is pending.",
+    claim: "Language flags shape the tone of help; the math checker determines correctness.",
+  },
+];
+
 const evidenceRows = [
   {
     layer: "Task models",
     status: "30 problems with SymPy-checked reference answers",
     meaning: "Educator correctness review is pending.",
     claim: "When the problem set is exported from the ARIA research repository (scripts/export_pace_assets.py), SymPy checks every reference answer across algebra, trigonometry and calculus: it re-derives 20 of the 30 from the problem itself (including all 8 featured problems) and checks the other 10 by substitution and against authored test answers, and any failure stops the export. No symbolic engine runs on /practice: a step is compared with those answers by a small expression parser and numeric checks, and a pasted problem is judged by an AI verdict or the student’s own check. Summit demo (October 2026): that build ran SymPy on each step live.",
-  },
-  {
-    layer: "Observable language",
-    status: "Uncertainty, frustration, and help-seeking flags",
-    meaning: "Independent annotation on real student language is pending.",
-    claim: "Language flags shape the tone of help; the math checker determines correctness.",
   },
   {
     layer: "Response quality",
@@ -189,6 +194,36 @@ export default function MethodologyPage() {
               </thead>
               <tbody>
                 {evidenceRows.map((row) => (
+                  <tr key={row.layer}>
+                    <th scope="row">{row.layer}</th>
+                    <td>{row.status}</td>
+                    <td>{row.meaning}</td>
+                    <td>{row.claim}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 id="evidence-summit">Summit demo (October 2026)</h3>
+          <p>
+            This row describes the build shown at the October 2026 summit, which had a language
+            analyzer. The <a href="/practice">/practice</a> tutor reads no language signal: what it
+            says depends only on whether the step checked out, how many tries have failed, how many
+            hints have been given, and whether the student asked for one.
+          </p>
+          <div className="methodology-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Evidence layer</th>
+                  <th scope="col">Current status</th>
+                  <th scope="col">What remains</th>
+                  <th scope="col">Claim allowed at the summit</th>
+                </tr>
+              </thead>
+              <tbody>
+                {summitEvidenceRows.map((row) => (
                   <tr key={row.layer}>
                     <th scope="row">{row.layer}</th>
                     <td>{row.status}</td>
