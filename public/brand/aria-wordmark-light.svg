@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 162 48" fill="none" role="img" aria-labelledby="t">
+  <title id="t">ARIA</title>
+  <g stroke="#EFB928" stroke-width="7"><path d="M16 37h16"/><path d="M130 37h16"/></g>
+  <g stroke="#20211D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 49 16-34 16 34"/><path d="m122 49 16-34 16 34"/></g>
+  <g fill="#20211D" transform="translate(-79 0)"><path fill-rule="evenodd" d="M133 49V15h16c9 0 14 4 14 11 0 5-3 9-7 10l9 13h-10l-8-12h-6v12Zm8-19h7c5 0 7-1 7-4s-2-4-7-4h-7Z"/><path d="M179 15h8v34h-8Z"/></g>
+</svg>
