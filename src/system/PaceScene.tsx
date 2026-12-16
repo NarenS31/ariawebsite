@@ -39,7 +39,7 @@ export function PaceScene({ label }: { label: string }) {
     let step = 0;
     const loop = () => {
       if (!visible) return;
-      step = step >= STALL.length ? 0 : step + 1;
+      step = step >= STALL.length ? 1 : step + 1; // restart on step 1, so the scene is never shown empty
       setShown(step);
       timer = window.setTimeout(loop, step >= STALL.length ? REST_MS : STEP_MS);
     };

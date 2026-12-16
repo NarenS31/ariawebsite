@@ -203,3 +203,18 @@
 }
 [data-theme="dark"] .tl__card--now { border-color: color-mix(in oklab, var(--brand-gold) 50%, transparent); }
 [data-theme="dark"] :is(.v2 .limits li, .v2 .reasons li, .v2 .table tbody tr:last-child > *, .v2 .table thead th) { border-color: var(--line); }
+
+/* ---------- Phase 5 check-up fixes ---------- */
+/* The audit chart is a light image, so its panel stays white; its caption and the key box keep dark text. */
+[data-theme="dark"] .sbx__audit { background: #fff; border-color: transparent; }
+[data-theme="dark"] .sbx__audit figcaption, [data-theme="dark"] .sbx__audit figcaption * { color: #3a3b35; }
+[data-theme="dark"] .sbx__keyval { background: var(--glass); color: var(--fg); }
+/* Pace scene: steps not yet played show an outline only, not faded text (axe: contrast). */
+.pscene__step { opacity: 1; border-color: color-mix(in oklab, var(--brand-paper) 8%, transparent); }
+.pscene__step:not(.is-on) :is(.pscene__mark, .pscene__risk) { visibility: hidden; }
+.pscene__step.is-on { border-color: var(--line); }
+.pscene__risk { color: var(--fg-2); }
+[data-theme="dark"] .question-card > span { color: var(--link); }
+[data-theme="dark"] :is(.nav-links a, .menu-button, .mobile-menu a, footer a, .start__research a):focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 3px; }
+[data-theme="dark"] .mobile-menu span { color: var(--brand-gold); font-family: var(--font-mono); }
+@media (max-width: 64rem) { [data-theme="dark"] .site-nav { background: color-mix(in oklab, var(--brand-night) 98%, transparent); } }
