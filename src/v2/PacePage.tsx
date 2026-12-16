@@ -197,8 +197,8 @@ export default function PacePage() {
                   </li>
                   <li>
                     <span className="pipeline__n">2</span>
-                    <b>SymPy checks it</b>
-                    <small>Right or wrong. A right step gets no reply.</small>
+                    <b>The step is checked</b>
+                    <small>Right or wrong. A right step gets no reply. Summit demo (October 2026): SymPy. /practice: answer key, AI verdict, or the student&rsquo;s own check.</small>
                   </li>
                   <li>
                     <span className="pipeline__n">3</span>
@@ -219,7 +219,7 @@ export default function PacePage() {
                   </Reveal>
                   <Reveal delay={80}>
                     <p className="prose">
-                      Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the SymPy check, which is evaluated separately in the live tutor.
+                      Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the step check. That check is evaluated separately: the summit demo (October 2026) used SymPy, and /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.
                     </p>
                   </Reveal>
                 </div>
