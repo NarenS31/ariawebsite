@@ -109,7 +109,7 @@ const helpLevels = [
   {
     mark: "Stage",
     level: "1",
-    title: "Silent Hold",
+    title: "Productive Struggle — Hints Held",
     body: "On a first wrong try, the ARIA-Pace timing rule (quiet profile) estimates how likely the student is to be stuck. If the session is inside the rule’s observation window and that risk is below the bar, the tutor holds the hint and only tells the student to keep going; outside the window it moves straight to Stage 2 or 3. A right step never gets a hint. Asking for help skips this stage: a request for a hint always starts at Stage 2.",
     example: "Productive Struggle — Hints Held. Keep going: reread your last line and try the next move.",
     gate: "First wrong try, risk below the bar",
@@ -118,7 +118,7 @@ const helpLevels = [
   {
     mark: "Stage",
     level: "2",
-    title: "Plain-Language Rule Cue",
+    title: "Rule cue",
     body: "The first nudge on a problem names the property or theorem that applies, in plain words, and asks one short check-in question. It may contain no digits. It is used when the risk is still below the bar and no nudge has been given yet on this problem.",
     example: "Which rule or property applies to the kind of expression in your last step?",
     gate: "First nudge, risk below the bar",
@@ -127,7 +127,7 @@ const helpLevels = [
   {
     mark: "Stage",
     level: "3",
-    title: "Line-Specific Diagnostic",
+    title: "Pinpoint check",
     body: "If a nudge has already been given, or the risk is at or above the bar, the tutor points at the exact place the work went off: a numbered step from the student’s own work, or a specific sign or term in a photo of their scratch work. It says what looks different, never what the corrected expression is.",
     example: "Compare your last line to the line before it: which single term or sign changed, and why?",
     gate: "Second nudge, or risk at or above the bar",
@@ -136,7 +136,7 @@ const helpLevels = [
   {
     mark: "Stage",
     level: "4",
-    title: "Parallel Twin Micro-Example",
+    title: "Twin example",
     body: "After three failed tries on the same problem (or a request for help once two nudges have been given), the tutor stops asking and shows a two-line worked example of a simpler problem of the same type with fresh numbers, then asks the student to apply the same pattern to their own step. The example is rejected if it repeats the student’s problem or uses any number from the problem or the student’s work, other than 0 and 1.",
     example: "Now try applying that same pattern to your step.",
     gate: "Three failed tries, or help asked for after two nudges",

@@ -5,7 +5,7 @@ import { StudentValue } from "@/src/HomeSections";
 export const metadata: Metadata = {
   title: "Method | ARIA Research Initiative",
   description:
-    "How the ARIA practice tutor works: each step is checked, a timing policy decides when to stay quiet, and a four-stage ladder escalates from a silent hold to a rule cue, a line-specific check, and a fresh-number twin example.",
+    "How the ARIA practice tutor works: each step is checked, a timing policy decides when to stay quiet, and a four-stage ladder escalates from Productive Struggle — Hints Held to a rule cue, a pinpoint check, and a twin example.",
 };
 
 export default function MethodPage() {
@@ -13,8 +13,8 @@ export default function MethodPage() {
     <SitePage>
       <PageIntro kicker="Method" title="How the tutor decides what to do.">
         A policy that treats staying quiet as a decision, and a four-stage ladder for when it
-        does speak: Silent Hold, Plain-Language Rule Cue, Line-Specific Diagnostic, and Parallel
-        Twin Micro-Example. The cycle and the ladder describe the current{" "}
+        does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example
+        (the same labels the practice workspace shows during a session). The cycle and the ladder describe the current{" "}
         <a href="/practice">/practice</a> tutor; the states and language signals further down
         describe the October 2026 summit demonstration. The timing model behind the policy is
         documented on the <a href="/pace">ARIA-Pace page</a>.
