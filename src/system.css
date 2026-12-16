@@ -217,12 +217,12 @@ body { letter-spacing: 0.005em; }
 .letterin--armed .letterin__c { opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
 .letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 16ms); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
 
-/* Page transitions: pages cross-fade into each other (browsers with cross-document View Transitions; others just navigate).
-   The header gets its own name so it holds still while the page under it changes. */
+/* Page transitions: the old page lifts away and softens, the new one rises into place out of a blur. Browsers with
+   cross-document View Transitions (Chrome, Edge, Safari 18.2+) animate; others just navigate. The header holds still. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root) { animation: 220ms var(--ease-out) both sys-vt-out; }
-::view-transition-new(root) { animation: 320ms var(--ease-out) both sys-vt-in; }
-@keyframes sys-vt-out { to { opacity: 0; } }
-@keyframes sys-vt-in { from { opacity: 0; transform: translateY(8px); } }
+::view-transition-old(root) { animation: 260ms var(--ease-in-out) both sys-vt-out; }
+::view-transition-new(root) { animation: 560ms var(--ease-out) 80ms both sys-vt-in; }
+@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); filter: blur(6px); } }
+@keyframes sys-vt-in { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

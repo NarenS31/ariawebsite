@@ -15,8 +15,8 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
           {dark ? <BlurIn as="h1" id="start-h" text={H1} /> : <h1 id="start-h">{H1}</h1>}
           <p className="start__sub">Paste a screenshot of the problem you are stuck on, or type it, then solve it one step at a time.</p>
           <div className="start__cta">
-            <a className={dark ? "sys-btn sys-btn--gold" : "start__btn start__btn--primary"} href="/practice">Paste a Problem &amp; Practice</a>
-            <a className={dark ? "sys-btn sys-btn--ghost" : "start__btn"} href="/tutor">For Tutors: Create Room Link</a>
+            <a className={dark ? "sys-btn sys-btn--gold" : "start__btn start__btn--primary"} href="/practice">Paste a problem and practice</a>
+            <a className={dark ? "sys-btn sys-btn--ghost" : "start__btn"} href="/tutor">For tutors: create a room link</a>
           </div>
           <p className="start__research">
             Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).{" "}

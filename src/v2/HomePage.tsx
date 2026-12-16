@@ -44,19 +44,19 @@ export default function HomePage() {
       </section>
       <div className="v2">
         {/* Live ARIA-Pace scene. Every word is existing copy: the heading is /pace's h1, the caption is the "stall" session's
-            title and blurb from src/sandbox/transcripts.ts, the link text is the research card's below. */}
+            title and blurb from src/sandbox/transcripts.ts, with "the gate" changed to "the tutor" (humanizer review, approved 2026-12-16), the link text is the research card's below. */}
         <section className="band home-scene" aria-labelledby="scene-h">
           <div className="wrap home-scene__grid">
             <Reveal className="sechead">
               <p className="eyebrow">ARIA-Pace</p>
               <h2 id="scene-h"><LetterIn text={"When should a math tutor stay quiet?"} /></h2>
               <p className="home-scene__title">Flailing, then a real stall</p>
-              <p>Repeated wrong first tries. Watch the gate hold back, then step in once risk crosses the bar.</p>
+              <p>Repeated wrong first tries. Watch the tutor hold back, then step in once risk crosses the bar.</p>
               <a className="textlink" href="/pace">
                 See ARIA-Pace <span aria-hidden="true">→</span>
               </a>
             </Reveal>
-            <PaceScene label="Flailing, then a real stall. Repeated wrong first tries. Watch the gate hold back, then step in once risk crosses the bar." />
+            <PaceScene label="Flailing, then a real stall. Repeated wrong first tries. Watch the tutor hold back, then step in once risk crosses the bar." />
           </div>
         </section>
         <section className="band band--warm home-how" id="how-it-works" aria-labelledby="how-h">
@@ -86,9 +86,9 @@ export default function HomePage() {
                 <span className="home-steps__n" aria-hidden="true">2</span>
                 <h3>Solve one step at a time</h3>
                 <p>
-                  Each step you submit gets a status. After a wrong try the tutor may hold its hint so you can keep going; if you stay stuck,
-                  or press &ldquo;I&rsquo;m Actually Stuck,&rdquo; help escalates: a rule cue, a pinpoint check, then a twin example. Questions
-                  and examples, not answers.
+                  Each step you submit gets a status. After a wrong try, the tutor may hold its hint so you can keep going. If you stay
+                  stuck, or press &ldquo;I&rsquo;m Actually Stuck,&rdquo; the help steps up: first a rule cue, then a pinpoint check, then a twin
+                  example. You get questions and examples, never the answer.
                 </p>
               </li>
               <li>
@@ -98,18 +98,18 @@ export default function HomePage() {
                 <span className="home-steps__n" aria-hidden="true">3</span>
                 <h3>Review your replay</h3>
                 <p>
-                  The Thinking Replay shows each step&rsquo;s status, your timing, and where hints came in. It keeps statuses and timing only,
-                  not what you wrote, and you can copy a receipt for your tutor.
+                  The Thinking Replay shows each step&rsquo;s status, your timing, and where hints came in. It keeps only statuses and timing,
+                  not what you wrote. You can copy a receipt to send your tutor.
                 </p>
               </li>
             </ol>
             <p className="home-how__note">
-              Steps on ARIA&rsquo;s problems are checked against an answer key; on a pasted problem the AI tutor checks them, and when it
+              Steps on ARIA&rsquo;s problems are checked against an answer key. On a pasted problem, the AI tutor checks them, and when it
               cannot tell, you do. AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has
               been shown to improve learning. <a href="/method">How the tutor decides when to help</a>
             </p>
             <a className="textlink" href="/practice">
-              Paste a Problem &amp; Practice <span aria-hidden="true">→</span>
+              Paste a problem and practice <span aria-hidden="true">→</span>
             </a>
           </div>
         </section>
@@ -140,7 +140,7 @@ export default function HomePage() {
                   </dd>
                 </div>
               </dl>
-              <a className="start__btn start__btn--primary" href="/tutor">For Tutors: Create Room Link</a>
+              <a className="start__btn start__btn--primary" href="/tutor">For tutors: create a room link</a>
             </Reveal>
             <Reveal className="c-6" delay={80}>
               <figure className="home-shot">

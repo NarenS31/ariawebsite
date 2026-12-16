@@ -224,3 +224,37 @@
 .hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--ease-out); }
 .hero3d.is-live { opacity: 1; }
 .hero3d canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- Round 3: scroll transitions (CSS scroll-driven animations; browsers without them show everything still) ----------
+   Pictures open from a cropped, slightly zoomed frame into place as they enter the screen; cards and figures rise out of a blur.
+   Each runs over the element's own entry into view, so it plays forward on the way down and never blocks reading. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .person__photo, .v2 .figure__plot) {
+      animation: sys-pic-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+    [data-theme="dark"] :is(.home-steps__shot img, .home-shot img, .person__photo img) {
+      animation: sys-pic-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+    [data-theme="dark"] :is(.home-steps > li, .home-cards > li, .tl__card, .v2 .person, .joincard, .pscene, .question-card,
+      .watched-card, .v2 .pipeline li, .research-product, .results-sheet, .sbx__audit, .trust__row > li) {
+      animation: sys-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+@keyframes sys-pic-open { from { clip-path: inset(14% 10% 14% 10% round var(--radius-lg)); opacity: 0.3; } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; } }
+@keyframes sys-pic-zoom { from { transform: scale(1.12); filter: brightness(0.7); } to { transform: none; filter: none; } }
+@keyframes sys-rise { from { opacity: 0; transform: translateY(40px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Hero screenshot: opens from the centre once the preloader hands over (paused while it runs). */
+@media (prefers-reduced-motion: no-preference) {
+  .start--dark .start__shot img { animation: sys-hero-open 1100ms var(--ease-out) 150ms both; }
+  .pre-run .start--dark .start__shot img { animation-play-state: paused; }
+}
+@keyframes sys-hero-open { from { clip-path: inset(30% 22% 30% 22% round var(--radius-lg)); opacity: 0; transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; transform: none; } }
