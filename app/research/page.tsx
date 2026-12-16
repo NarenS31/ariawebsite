@@ -52,15 +52,16 @@ export default function ResearchPage() {
         <dl className="paper-meta">
           <div>
             <dt>Title</dt>
-            <dd>[TITLE]</dd>
+            <dd>Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay</dd>
           </div>
           <div>
             <dt>Authors</dt>
+            {/* Confirm the full author list before publishing. */}
             <dd>[AUTHORS]</dd>
           </div>
           <div>
             <dt>Venue</dt>
-            <dd>AAAI CALE-AI Workshop</dd>
+            <dd>CALE-AI 2027, a workshop at AAAI-27, Montréal, February 23, 2027 (non-archival)</dd>
           </div>
         </dl>
         <p>
