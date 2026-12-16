@@ -1,4 +1,5 @@
 import { SitePage } from "../AriaExperience";
+import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
 import { CountUp, Reveal, SideNav } from "./motion";
 import {
@@ -55,7 +56,7 @@ export default function PacePage() {
       <div className="v2">
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">
-            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page · October 2026</p>
+            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page · updated {siteUpdatedMonth()}</p>
             <h1>When should a math tutor stay quiet?</h1>
             <p className="lede lede--on-dark">
               A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} held-out students. An offline replay, not a classroom trial.

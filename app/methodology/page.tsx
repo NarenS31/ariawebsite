@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Footer, Navigation } from "@/src/AriaExperience";
+import { siteUpdatedMonth } from "@/src/siteDate";
 
 export const metadata: Metadata = {
   title: "Research Methodology | ARIA Research Initiative",
@@ -82,7 +83,7 @@ export default function MethodologyPage() {
 
       <article className="methodology-note">
         <header className="methodology-hero">
-          <p className="kicker">Research note 01 · Updated October 2026</p>
+          <p className="kicker">Research note 01 · Updated {siteUpdatedMonth()}</p>
           <h1>How ARIA plans to earn its claims.</h1>
           <p>
             ARIA separates software checks, educator judgment, real-language validation, student

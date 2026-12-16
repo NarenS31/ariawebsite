@@ -6,6 +6,7 @@ import { metrics, team } from "./data";
 import AriaLogo from "./AriaLogo";
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue } from "./HomeSections";
+import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
 
 const summitTicketsUrl =
   "https://www.eventbrite.com/e/ai-in-education-summit-2026-khan-lab-school-tickets-1988581168807?aff=oddtdtcreator";
@@ -1581,7 +1582,10 @@ export function Footer() {
         <a className="footer-wordmark" href="/" aria-label="ARIA">
           <AriaLogo />
         </a>
-        <p>Research by Naren Saravanan and Karthik Malireddy · Last updated October 2026</p>
+        <p>
+          Research by Naren Saravanan and Karthik Malireddy · Last updated{" "}
+          <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
+        </p>
         <div className="footer-groups">
           {footerGroups.map((g) => (
             <nav key={g.label} className="footer-group" aria-label={g.label}>
