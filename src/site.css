@@ -78,3 +78,14 @@
 .v2 .home-steps__shot { position: relative; margin: 0 0 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: #fbfaf6; border-bottom: 1px solid var(--rule); }
 .v2 .home-steps__shot img { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; }
 .v2 .home-steps__n { width: 1.9rem; height: 1.9rem; margin-bottom: .75rem; font-size: .9rem; }
+
+/* ---------------------------------------------------------------- 5. two-column product sections (tutors) and framed screenshots */
+.v2 .home-split { align-items: center; }
+.home-shot { margin: 0; }
+.home-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 12px 32px -16px rgb(32 33 29 / .25); background: #fff; }
+.v2 .home-tutor h2 { margin-bottom: 1rem; }
+.v2 .home-tutor p { margin-bottom: 1.25rem; }
+.v2 .home-tutor__see { display: grid; gap: 1rem; max-width: 62ch; margin: 0 0 1.75rem; }
+.v2 .home-tutor__see > div { padding-top: .85rem; border-top: 1px solid var(--rule); }
+.v2 .home-tutor__see dt { font-size: var(--fs-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+.v2 .home-tutor__see dd { margin: .35rem 0 0; color: var(--ink-2); line-height: 1.55; }

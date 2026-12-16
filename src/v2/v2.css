@@ -615,10 +615,6 @@
 .v2 .home-steps p:last-child { margin-bottom: 0; }
 .v2 .home-how__note { max-width: 62ch; color: var(--v2-muted); font-size: 0.9rem; }
 .v2 .home-tutor p, .v2 .home-research p { max-width: 62ch; color: var(--v2-ink-2); }
-.v2 .home-tutor ul { max-width: 62ch; margin: 0 0 1.5rem; padding-inline-start: 1.2rem; color: var(--v2-ink-2); }
-.v2 .home-tutor li { margin-bottom: 0.45rem; }
-.v2 .home-tutor .start__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.7rem 1.4rem; border: 2px solid var(--v2-ink); border-radius: 999px; font-weight: 700; color: var(--v2-ink); text-decoration: none; text-align: center; }
-.v2 .home-tutor .start__btn:focus-visible { outline: 3px solid var(--v2-focus); outline-offset: 3px; }
 .v2 .home-research__links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
 @media (max-width: 52rem) { .v2 .home-steps { grid-template-columns: minmax(0, 1fr); } }
 
