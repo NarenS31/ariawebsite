@@ -30,6 +30,15 @@ export const metrics: Metric[] = [
       "We trained and tested the model using public, de-identified student logs. We did not collect any student data ourselves. We also ran a cross-dataset test, but its results will remain unpublished until the dataset terms are confirmed.",
   },
   {
+    // Export version: no export log or manifest records which ~/aria commit src/study/problems.json came from.
+    // problems.json was last written in ariawebsite commit f0b24d9 (2026-12-02 19:34 -0500). In ~/aria,
+    // data/demo_problems.json, agent/demo_bank.py and agent/math_check.py were last changed in 4aaf137 (2026-10-23)
+    // and are clean in the working tree. On 2026-12-15, re-running the export logic in memory from that tree
+    // reproduced the committed problems.json exactly (30 problems, 8 featured).
+    // TODO: the counts in this description and on /methodology and /about are wrong for that tree: SymPy re-derives
+    // 20 expression answers (check op) and computes 7 solve problems' roots with solveset (27 of 30, including all 8
+    // featured); only 3 restricted-domain trig problems use authored roots, verified by substitution. Owner to approve
+    // changing "20 of 30" before it is edited.
     eyebrow: "Demo problem bank",
     value: "30",
     label: "Problems with answers re-derived in code",
