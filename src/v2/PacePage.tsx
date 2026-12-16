@@ -1,7 +1,9 @@
+import { LetterIn } from "../system/LetterIn";
+import { Odometer } from "../system/Odometer";
 import { SitePage } from "../AriaExperience";
 import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
-import { CountUp, Reveal, SideNav } from "./motion";
+import { Reveal, SideNav } from "./motion";
 import {
   REPO,
   REPO_BLOB,
@@ -68,7 +70,7 @@ export default function PacePage() {
               <div>
                 <dt>fewer skill sequences hinted, Quiet setting, against hinting after every wrong step</dt>
                 <dd>
-                  <CountUp value={headline.fewer} suffix="%" />
+                  <Odometer value={headline.fewer} suffix="%" />
                 </dd>
               </div>
               <div>
@@ -76,13 +78,13 @@ export default function PacePage() {
                   missed help: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
                 </dt>
                 <dd>
-                  <CountUp value={headline.missedPct} decimals={1} suffix="%" />
+                  <Odometer value={headline.missedPct} decimals={1} suffix="%" />
                 </dd>
               </div>
               <div>
                 <dt>held-out test students, evaluated once</dt>
                 <dd>
-                  <CountUp value={headline.testStudents} />
+                  <Odometer value={headline.testStudents} />
                 </dd>
               </div>
             </dl>
@@ -101,7 +103,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="summary">
                 <Reveal>
                   <p className="eyebrow">1 · Summary</p>
-                  <h2>The short version.</h2>
+                  <h2><LetterIn text={"The short version."} /></h2>
                   <p className="prose prose--lead">
                     When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a knowledge-tracing model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a locked test of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
                   </p>
@@ -112,7 +114,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="question">
                 <Reveal>
                   <p className="eyebrow">2 · The question</p>
-                  <h2>Interrupt now, or let the student keep working?</h2>
+                  <h2><LetterIn text={"Interrupt now, or let the student keep working?"} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -151,7 +153,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="data">
                 <Reveal>
                   <p className="eyebrow">3 · Data</p>
-                  <h2>Public ASSISTments logs, split by student.</h2>
+                  <h2><LetterIn text={"Public ASSISTments logs, split by student."} /></h2>
                   <p className="prose">
                     ASSISTments 2009–10 skill-builder logs, corrected and collapsed: {dataCounts.rows} rows from {dataCounts.students} students, public and de-identified. We collected no student data. Rows with no skill tag ({dataCounts.droppedRows}, {dataCounts.droppedShare}) were dropped, leaving {dataCounts.sequences}{" "}sequences, where a sequence is one student&rsquo;s work on one problem set. The data are math logs; the sources do not state a grade level.
                   </p>
@@ -191,7 +193,7 @@ export default function PacePage() {
               <section className="docsec docsec--tint" id="model">
                 <Reveal>
                   <p className="eyebrow">4 · Model</p>
-                  <h2>A step, a check, a risk, a decision.</h2>
+                  <h2><LetterIn text={"A step, a check, a risk, a decision."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="pipeline" aria-label="How ARIA decides">
                   <li>
@@ -233,7 +235,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="protocol">
                 <Reveal>
                   <p className="eyebrow">5 · Evaluation protocol</p>
-                  <h2>Written down first, tested once.</h2>
+                  <h2><LetterIn text={"Written down first, tested once."} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -263,7 +265,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="results">
                 <Reveal>
                   <p className="eyebrow">6 · Results</p>
-                  <h2>Quiet roughly halves the hints and misses few stuck students.</h2>
+                  <h2><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></h2>
                   <p className="prose">
                     We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them wheel-spinning). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
                   </p>
@@ -359,7 +361,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="robustness">
                 <Reveal>
                   <p className="eyebrow">7 · Robustness</p>
-                  <h2>The saving depends on what &ldquo;stuck&rdquo; means.</h2>
+                  <h2><LetterIn text={"The saving depends on what “stuck” means."} /></h2>
                   <p className="prose">
                     These checks use validation students and BKT only. They are labeled exploratory where the source labels them so, and none of them has a locked-test number.
                   </p>
@@ -398,7 +400,7 @@ export default function PacePage() {
               <section className="docsec docsec--tint" id="limitations">
                 <Reveal>
                   <p className="eyebrow">8 · Limitations</p>
-                  <h2>What this does not show.</h2>
+                  <h2><LetterIn text={"What this does not show."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="limits">
                   <li>
@@ -423,7 +425,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="reproducibility">
                 <Reveal>
                   <p className="eyebrow">9 · Reproducibility</p>
-                  <h2>Every number comes from a file.</h2>
+                  <h2><LetterIn text={"Every number comes from a file."} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -458,7 +460,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="cite">
                 <Reveal>
                   <p className="eyebrow">10 · Cite this work</p>
-                  <h2>BibTeX</h2>
+                  <h2><LetterIn text={"BibTeX"} /></h2>
                   <pre className="code code--bib" tabIndex={0} aria-label="BibTeX entry">{bibtex}</pre>
                 </Reveal>
               </section>

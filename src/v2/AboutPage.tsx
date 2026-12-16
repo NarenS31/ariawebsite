@@ -1,3 +1,4 @@
+import { LetterIn } from "../system/LetterIn";
 import { SitePage } from "../AriaExperience";
 import { JoinCards } from "./HomePage";
 import { Reveal, SideNav } from "./motion";
@@ -83,7 +84,7 @@ export default function AboutPage() {
               <section className="docsec docsec--warm" id="what-aria-is">
                 <Reveal>
                   <p className="eyebrow">What ARIA is</p>
-                  <h2>Getting the answer is not the same as learning to recover.</h2>
+                  <h2><LetterIn text={"Getting the answer is not the same as learning to recover."} /></h2>
                 </Reveal>
                 <div className="offset">
                   <Reveal className="note">
@@ -110,7 +111,7 @@ export default function AboutPage() {
               <section className="docsec docsec--white" id="why-math">
                 <Reveal>
                   <p className="eyebrow">Scope</p>
-                  <h2>Why math?</h2>
+                  <h2><LetterIn text={"Why math?"} /></h2>
                   <p className="lede lede--narrow">Four reasons, all specific to mathematics. They explain a scope choice. They do not promise an outcome.</p>
                 </Reveal>
                 <ol className="reasons">
@@ -132,7 +133,7 @@ export default function AboutPage() {
               <section className="docsec docsec--tint" id="roadmap">
                 <Reveal>
                   <p className="eyebrow">Roadmap</p>
-                  <h2>Five phases, in order. We are early.</h2>
+                  <h2><LetterIn text={"Five phases, in order. We are early."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="miniphases">
                   {phases.map((p) => (
@@ -151,7 +152,7 @@ export default function AboutPage() {
               <section className="docsec docsec--white" id="team">
                 <Reveal>
                   <p className="eyebrow">Team</p>
-                  <h2>Two student researchers.</h2>
+                  <h2><LetterIn text={"Two student researchers."} /></h2>
                   <p className="lede lede--narrow">Naren Saravanan and Karthik Malireddy, Marvin Ridge High School, Waxhaw, North Carolina.</p>
                   <a className="textlink" href="/team">
                     Meet the team <span aria-hidden="true">→</span>
@@ -162,7 +163,7 @@ export default function AboutPage() {
               <section className="docsec docsec--warm" id="get-involved">
                 <Reveal>
                   <p className="eyebrow">Get involved</p>
-                  <h2>Where we need help.</h2>
+                  <h2><LetterIn text={"Where we need help."} /></h2>
                 </Reveal>
                 <JoinCards compact />
               </section>

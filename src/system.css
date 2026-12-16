@@ -199,3 +199,30 @@ body { letter-spacing: 0.005em; }
 :is(h1, h2, h3) { letter-spacing: -0.015em; }
 .sys-h1 { letter-spacing: -0.02em; }
 .sys-h2, .sys-h3 { letter-spacing: -0.01em; }
+
+/* Odometer (src/system/Odometer.tsx): each digit is a 0–9 strip moved by --n. */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo__digit { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.odo__strip { display: flex; flex-direction: column; transform: translateY(calc(var(--n, 0) * -1em)); }
+.odo__strip > span { height: 1em; line-height: 1; }
+.odo__sym { line-height: 1; }
+.odo--rolling .odo__strip { transition: transform 1400ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+@media (prefers-reduced-motion: reduce) { .odo .odo__strip { transition: none; } }
+
+/* Visually hidden, still read by screen readers. */
+.sys-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Letter-by-letter headings (src/system/LetterIn.tsx). */
+.letterin__word { display: inline-block; white-space: nowrap; }
+.letterin__c { display: inline-block; }
+.letterin--armed .letterin__c { opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+.letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 16ms); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+
+/* Page transitions: pages cross-fade into each other (browsers with cross-document View Transitions; others just navigate).
+   The header gets its own name so it holds still while the page under it changes. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: 220ms var(--ease-out) both sys-vt-out; }
+::view-transition-new(root) { animation: 320ms var(--ease-out) both sys-vt-in; }
+@keyframes sys-vt-out { to { opacity: 0; } }
+@keyframes sys-vt-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

@@ -1,3 +1,4 @@
+import { LetterIn } from "../system/LetterIn";
 import { SitePage } from "../AriaExperience";
 import { Reveal } from "./motion";
 import StartHero from "../practice/StartHero";
@@ -48,7 +49,7 @@ export default function HomePage() {
           <div className="wrap home-scene__grid">
             <Reveal className="sechead">
               <p className="eyebrow">ARIA-Pace</p>
-              <h2 id="scene-h">When should a math tutor stay quiet?</h2>
+              <h2 id="scene-h"><LetterIn text={"When should a math tutor stay quiet?"} /></h2>
               <p className="home-scene__title">Flailing, then a real stall</p>
               <p>Repeated wrong first tries. Watch the gate hold back, then step in once risk crosses the bar.</p>
               <a className="textlink" href="/pace">
@@ -62,7 +63,7 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal className="sechead">
               <p className="eyebrow">How it works</p>
-              <h2 id="how-h">Three steps, and the thinking stays yours.</h2>
+              <h2 id="how-h"><LetterIn text={"Three steps, and the thinking stays yours."} /></h2>
             </Reveal>
             {/* Every claim here is checked against src/practice (PracticeApp, ladder.ts, replay.ts, ReplayCard) and app/api/tutor/route.ts.
                 Images are real /practice crops from one scripted session on a bank problem (see the hero commit message). */}
@@ -118,7 +119,7 @@ export default function HomePage() {
             <Reveal className="c-6">
               {/* Matches src/practice/TutorRoom.tsx and room.ts: stateless rooms, problem list carried in the link, no live view, receipt pasted by the student. */}
               <p className="eyebrow">For tutors</p>
-              <h2 id="tutors-h">Send your students a practice room.</h2>
+              <h2 id="tutors-h"><LetterIn text={"Send your students a practice room."} /></h2>
               <p>
                 Create a room link and share it with your own students. Add up to 20 problems, one per line, or leave the list empty and
                 students paste their own. Nobody needs a login or an account.
@@ -160,7 +161,7 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal className="sechead">
               <p className="eyebrow">Research and benchmarks</p>
-              <h2 id="research-h">Research behind ARIA.</h2>
+              <h2 id="research-h"><LetterIn text={"Research behind ARIA."} /></h2>
               <p>
                 The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students
                 has been run.

@@ -2,6 +2,7 @@ import "./practice.css";
 import "./hero.css";
 import { BlurIn } from "../system/BlurIn";
 import { HeroTilt } from "../system/HeroTilt";
+import { HeroMark3D } from "../system/HeroMark3D";
 
 /** Homepage hero: what you can do here, in one look. The screenshot is the real /practice workspace on a bank problem. */
 export default function StartHero({ dark = false }: { dark?: boolean }) {
@@ -22,6 +23,8 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
             <a href="/research#paper">See the research →</a>
           </p>
         </div>
+        <div className="start__stage">
+        {dark ? <HeroMark3D /> : null}
         <HeroTilt off={!dark}>
         <figure className="start__shot">
           {/* Real /practice output, captured at 1280px wide on the bank problem "Expand (x + 3)^2" (no AI key set, so the hint is the
@@ -35,6 +38,7 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
           />
         </figure>
         </HeroTilt>
+        </div>
       </div>
     </section>
   );
