@@ -1102,11 +1102,9 @@ export function Inspiration() {
             <h2>Research this work builds on.</h2>
           </div>
           <p>
-            {/* TODO: /pace has no sources or verification-notes list (no id="sources" anywhere since the v2 /pace page),
-                so this sentence and the "/pace#sources" link below are stale. Owner to decide where the list lives. */}
             ARIA is a student project. These are the lines of learning-sciences research that
-            define the question and the method. The full list, with verification notes, is on the
-            ARIA-Pace page.
+            define the question and the method; each card links to its source. The ARIA-Pace page
+            cites the work behind its own definitions where it uses them.
           </p>
         </div>
         <div className="inspiration-grid">
@@ -1122,7 +1120,7 @@ export function Inspiration() {
         <p className="inspiration-note">
           These are influences on our thinking, not endorsements or affiliations. We are not
           affiliated with the researchers or institutions behind this work, and nothing here should
-          be read as their validation of ARIA. <a href="/pace#sources">Sources and verification notes</a>.
+          be read as their validation of ARIA.
         </p>
       </div>
     </section>
