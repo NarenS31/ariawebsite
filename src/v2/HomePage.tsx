@@ -44,7 +44,7 @@ export default function HomePage() {
                 In the summit demo shown here, each step a student typed was checked symbolically. A right step got no interruption; a verified wrong step could earn one hint that pointed at the next move, never the answer.
               </p>
               <p>
-                In <a href="/practice">/practice</a> today there is no symbolic engine: a step on one of ARIA&rsquo;s own problems is checked against an answer key, and a step on a pasted problem is judged by the AI tutor (which can be wrong) or, if it cannot tell, by the student.
+                In <a href="/practice">/practice</a>{" "}today there is no symbolic engine: a step on one of ARIA&rsquo;s own problems is checked against an answer key, and a step on a pasted problem is judged by the AI tutor (which can be wrong) or, if it cannot tell, by the student.
               </p>
               <a className="textlink" href="/method">
                 How /practice checks a step <span aria-hidden="true">→</span>

@@ -589,7 +589,7 @@ export function LanguageSignals() {
           <p className="kicker">Language signals</p>
           <h2>Different moments. Different questions.</h2>
           <p>
-            The <a href="/practice">/practice</a> tutor does not read feelings from what a student
+            The <a href="/practice">/practice</a>{" "}tutor does not read feelings from what a student
             writes. Typed steps and images are treated only as math to check; any instruction
             written inside them, including a request for the answer, is ignored, and every reply
             is screened for answer reveals before it is shown. The signals that change what the
@@ -776,7 +776,7 @@ export function HelpModel() {
           <p className="kicker">Intervention design</p>
           <h2>A four-stage ladder that escalates only as far as needed.</h2>
           <p>
-            The <a href="/practice">/practice</a> tutor climbs a fixed four-stage ladder on each
+            The <a href="/practice">/practice</a>{" "}tutor climbs a fixed four-stage ladder on each
             problem. The stage is chosen before the AI is called, from the timing rule&rsquo;s risk
             estimate, the number of failed tries, and the number of nudges already given. Every
             AI-written reply passes an output check that rejects answer reveals, instructions, and
@@ -820,7 +820,7 @@ export function WatchedStates() {
           <p>
             ARIA decides whether to speak before it decides what to say, and the decision rests
             on whether the step was right, not on how the student sounds. These are the
-            situations the <a href="/practice">/practice</a> tutor distinguishes today.
+            situations the <a href="/practice">/practice</a>{" "}tutor distinguishes today.
           </p>
         </div>
         <div className="watched-grid">
