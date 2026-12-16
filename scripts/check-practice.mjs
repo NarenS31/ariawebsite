@@ -105,6 +105,7 @@ import { stageFor, stageForAsk, STAGE_RULES } from "../src/practice/ladder.ts";
 import { buildReplay, replayLines } from "../src/practice/replay.ts";
 import { entryFrom, nudgesIn, stallsIn } from "../src/practice/ledger.ts";
 import { richParts, toTex } from "../src/practice/tex.ts";
+import katex from "katex";
 const o = { fails: 1, speak: false, risk: 0.2, tau: 0.57, nudges: 0 };
 assert.equal(stageFor(o), 1);                                          // quiet gate, first wrong try
 assert.equal(stageFor({ ...o, speak: true }), 2);                      // outside the window or a repeat: first nudge names the rule
@@ -150,6 +151,16 @@ assert.equal(toTex("(x+1)/(x-1)"), "\\frac{x+1}{x-1}"); assert.equal(toTex("sqrt
 assert.deepEqual(richParts("Solve for x: 3(x - 4) = 2x + 5"), [{ math: false, text: "Solve for x: " }, { math: true, text: "3(x - 4) = 2x + 5" }]);
 assert.deepEqual(richParts("Compare Step 2 with Step 3?"), [{ math: false, text: "Compare Step 2 with Step 3?" }]);
 assert.deepEqual(richParts("A ball is thrown at 12 m/s."), [{ math: false, text: "A ball is thrown at " }, { math: true, text: "12 m/s" }, { math: false, text: "." }]);
+// "Expand (x + 3)^2" is one math run, so KaTeX spaces the "+" as addition: "(x + 3)²", not "(x +3)²".
+assert.deepEqual(richParts("Expand (x + 3)^2"), [{ math: false, text: "Expand " }, { math: true, text: "(x + 3)^2" }]);
+assert.equal(toTex("(x + 3)^2"), "(x + 3)^{2}");
+{
+  const html = katex.renderToString(toTex(richParts("Expand (x + 3)^2")[1].text), { output: "html" });
+  assert.match(html, /<span class="mbin">\+<\/span>/, "the + in (x + 3)^2 must render as a binary operator");
+}
+assert.deepEqual(richParts("Expand (x - 3)^2"), [{ math: false, text: "Expand " }, { math: true, text: "(x - 3)^2" }]);
+assert.deepEqual(richParts("Solve x - 3 = 0"), [{ math: false, text: "Solve " }, { math: true, text: "x - 3 = 0" }]);
+assert.deepEqual(richParts("(a note) about 3 apples"), [{ math: false, text: "(a note) about " }, { math: true, text: "3" }, { math: false, text: " apples" }]);
 
 
 // tuned guard: natural, encouraging phrasing passes; reveals and instructions still fail
