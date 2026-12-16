@@ -4,6 +4,7 @@ import "../src/editorial.css";
 import "../src/v2/v2.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://aria-learning.org"),
   icons: { icon: "/aria-symbol.svg", apple: "/aria-symbol.svg" },
   title: "ARIA | When should a math tutor step in?",
   description:
