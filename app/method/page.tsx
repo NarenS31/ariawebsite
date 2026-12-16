@@ -14,9 +14,9 @@ export default function MethodPage() {
       <PageIntro kicker="Method" title="How the tutor decides what to do.">
         A policy that treats staying quiet as a decision, and a four-stage ladder for when it
         does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example
-        (the same labels the practice workspace shows during a session). The cycle and the ladder describe the current{" "}
-        <a href="/practice">/practice</a> tutor; the states and language signals further down
-        describe the October 2026 summit demonstration. The timing model behind the policy is
+        (the same labels the practice workspace shows during a session). This page describes the
+        current <a href="/practice">/practice</a> tutor; sections labelled &ldquo;Summit demo
+        (October 2026)&rdquo; keep the description of the earlier summit build. The timing model behind the policy is
         documented on the <a href="/pace">ARIA-Pace page</a>.
       </PageIntro>
       <StudentValue />

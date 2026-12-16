@@ -144,6 +144,41 @@ const helpLevels = [
   },
 ] as const;
 
+// What /practice distinguishes today. Each entry is grounded in app/api/tutor/route.ts, src/practice/ladder.ts,
+// src/practice/core.ts (CUES, output guard) and src/practice/PracticeApp.tsx.
+const practiceStates = [
+  {
+    name: "Right step",
+    signal: "The step matches the answer key (ARIA’s own problems), the AI tutor reads it as right (pasted problems), or the student says it is right when the AI cannot tell.",
+    response: "No hint. The tutor says the step checks out; when the AI made the call, it says so and that it can be wrong.",
+  },
+  {
+    name: "Partly right or unreadable",
+    signal: "On ARIA’s own problems, the answer key finds part of the answer, or cannot read the entry at all.",
+    response: "A short cue asks for the rest of the answer, or shows the expected format. It is not counted as a wrong try.",
+  },
+  {
+    name: "Cannot be checked",
+    signal: "On a pasted problem, the AI tutor is unavailable or unsure.",
+    response: "The student is asked whether they think the step is right, and that answer is used as the check.",
+  },
+  {
+    name: "Wrong step",
+    signal: "The step is checked as wrong.",
+    response: "The timing rule and the ladder decide what happens: Productive Struggle — Hints Held on a low-risk first wrong try, otherwise a Rule cue, a Pinpoint check, or (after three failed tries) a Twin example.",
+  },
+  {
+    name: "Asking for help",
+    signal: "The student presses “I’m Actually Stuck — Request Hint”.",
+    response: "A hint is never held on request. Each request climbs the ladder: a Rule cue, then a Pinpoint check, then a Twin example. The answer is never given.",
+  },
+  {
+    name: "Finished",
+    signal: "A right final answer on one of ARIA’s own problems, or the student presses “Complete & Review”.",
+    response: "The tutor stops and shows a replay of the problem: steps, hints held, questions shown, and self-corrections, with a receipt the student can copy for a tutor.",
+  },
+] as const;
+
 const watchedStates = [
   {
     name: "Making progress",
@@ -538,7 +573,7 @@ function ThoughtPlayground() {
         </motion.div>
       </AnimatePresence>
       <p className="playground-note">
-        Whether a step is right or wrong comes from the math checker. The student&rsquo;s words are
+        In the summit demo, whether a step was right or wrong came from the math checker. The student&rsquo;s words were
         used only to notice uncertainty, frustration, and requests for help. ARIA does not diagnose
         a hidden mental state, ability, emotion, or disability.
       </p>
@@ -553,6 +588,23 @@ export function LanguageSignals() {
         <div className="section-intro">
           <p className="kicker">Language signals</p>
           <h2>Different moments. Different questions.</h2>
+          <p>
+            The <a href="/practice">/practice</a> tutor does not read feelings from what a student
+            writes. Typed steps and images are treated only as math to check; any instruction
+            written inside them, including a request for the answer, is ignored, and every reply
+            is screened for answer reveals before it is shown. The signals that change what the
+            tutor says are whether the step was right, how many tries have failed, how many hints
+            have been given, and whether the student pressed &ldquo;I&rsquo;m Actually Stuck&rdquo;.
+          </p>
+        </div>
+        <div className="section-intro" id="language-signals-summit">
+          <p className="kicker">Summit demo (October 2026)</p>
+          <h3>How the summit demo used the student&rsquo;s words</h3>
+          <p>
+            Kept for the record. The summit demo had a language analyzer that flagged explicit
+            uncertainty, frustration, and requests for help. The examples below are from that
+            build, not from /practice.
+          </p>
         </div>
         <ThoughtPlayground />
       </div>
@@ -766,9 +818,45 @@ export function WatchedStates() {
             <h2>Quiet does not always mean stuck.</h2>
           </div>
           <p>
-            ARIA decides whether to speak before it decides what to say. The state comes from
-            verified correctness first; the student&rsquo;s words add flags on top. In the live
-            tutor, these are the situations the policy distinguishes.
+            ARIA decides whether to speak before it decides what to say, and the decision rests
+            on whether the step was right, not on how the student sounds. These are the
+            situations the <a href="/practice">/practice</a> tutor distinguishes today.
+          </p>
+        </div>
+        <div className="watched-grid">
+          {practiceStates.map((state, index) => (
+            <Reveal key={state.name} delay={index * 0.04}>
+              <article className="watched-card">
+                <h3>{state.name}</h3>
+                <p>{state.signal}</p>
+                <p className="watched-card__response">
+                  <span>Response</span>
+                  {state.response}
+                </p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="privacy-note">
+          <div>
+            <span className="kicker">Privacy-aware interaction</span>
+            <h3>Typed steps, a button, and optional images. No voice.</h3>
+          </div>
+          <p>
+            In /practice a student types a step, presses a button, or adds a screenshot or a photo
+            of their work. There is no voice input. Images are shrunk on the student&rsquo;s device
+            and used for that turn only; our code does not store the problem, the step, or the
+            image. See the <a href="/privacy#practice">privacy page</a>.
+          </p>
+        </Reveal>
+
+        <div className="section-intro" id="states-summit" style={{ marginTop: "3rem" }}>
+          <p className="kicker">Summit demo (October 2026)</p>
+          <h3>What the summit demo distinguished</h3>
+          <p>
+            Kept for the record. This describes the tutor shown at the October 2026 summit (tag
+            summit-2026-10-24-pace), which used a symbolic math engine and a language analyzer.
+            The /practice tutor above does neither.
           </p>
         </div>
         <div className="watched-grid">
@@ -787,7 +875,9 @@ export function WatchedStates() {
         </div>
         <Reveal className="privacy-note">
           <div>
-            <span className="kicker">Privacy-aware interaction</span>
+            <span className="kicker">Summit demo: privacy-aware interaction</span>
+            {/* TODO: this repo has no summit-demo code, so whether the summit build offered voice input cannot be checked here.
+                "Voice is optional" may describe a plan rather than a feature; confirm against the aria.kls summit tag. */}
             <h3>Text and lightweight choices first. Voice is optional.</h3>
           </div>
           <p>
