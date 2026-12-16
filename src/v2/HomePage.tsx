@@ -41,10 +41,13 @@ export default function HomePage() {
               <p className="eyebrow">The tutor</p>
               <h2>Quiet while the math is moving. One small hint when it is not.</h2>
               <p>
-                Each step a student types is checked symbolically. A right step gets no interruption. A verified wrong step can earn one hint that points at the next move, never the answer.
+                In the summit demo shown here, each step a student typed was checked symbolically. A right step got no interruption; a verified wrong step could earn one hint that pointed at the next move, never the answer.
+              </p>
+              <p>
+                In <a href="/practice">/practice</a> today there is no symbolic engine: a step on one of ARIA&rsquo;s own problems is checked against an answer key, and a step on a pasted problem is judged by the AI tutor (which can be wrong) or, if it cannot tell, by the student.
               </p>
               <a className="textlink" href="/method">
-                How a step is checked <span aria-hidden="true">→</span>
+                How /practice checks a step <span aria-hidden="true">→</span>
               </a>
               <p className="fineprint">Screenshots of the summit demo, tag summit-2026-10-24-pace.</p>
             </Reveal>

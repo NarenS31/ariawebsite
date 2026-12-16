@@ -38,7 +38,7 @@ const overviewCards = [
     href: "/method",
     kicker: "How the tutor works",
     title: "Method",
-    body: "A symbolic engine checks each step before the policy decides whether to offer help. Each hint points toward the next step rather than giving the student’s final answer.",
+    body: "Each step is checked (an answer key for ARIA’s own problems, the AI tutor or the student for pasted ones) before the policy decides whether to offer help. Hints climb a four-stage ladder and never give the student’s final answer.",
     cta: "Read more",
   },
   {
@@ -1035,7 +1035,7 @@ function WorkflowVisual({ index }: { index: number }) {
   }
   if (index === 1) {
     return (
-      <div className="stage-visual visual-state" aria-label="A symbolic engine checks the student’s step">
+      <div className="stage-visual visual-state" aria-label="The student’s step is checked before ARIA decides anything">
         <div>
           <span>Step check</span>
           <strong>12x³ − 10x</strong>
