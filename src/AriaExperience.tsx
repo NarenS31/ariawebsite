@@ -489,8 +489,8 @@ export function Navigation() {
   return (
     <header className={`site-header${compact ? " site-header--compact" : ""}`}>
       <a className="summit-banner" href="/roadmap#summit">
-        <span>ARIA is presenting at the Khan Lab School AI in Education Summit</span>
-        <strong>October 24 · Mountain View</strong>
+        {/* Site-wide, rendered only here (Navigation). The event is over; the banner points at the summit record on /roadmap. */}
+        <span>ARIA was presented at the Khan Lab School AI in Education Summit (October 24, 2026).</span>
       </a>
       <div className="site-nav shell">
         <a className="wordmark" href="/" aria-label="ARIA">
