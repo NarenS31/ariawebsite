@@ -10,13 +10,39 @@ import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue
 const summitTicketsUrl =
   "https://www.eventbrite.com/e/ai-in-education-summit-2026-khan-lab-school-tickets-1988581168807?aff=oddtdtcreator";
 
+// Primary nav is the product. Research pages (/methodology, /pace, /researchers, /roadmap) sit in the footer's Research group.
 const navItems = [
-  { label: "ARIA-Pace", href: "/pace" },
-  { label: "About", href: "/about" },
-  { label: "Method", href: "/method" },
+  { label: "Practice", href: "/practice" },
+  { label: "Tutors", href: "/tutor" },
+  { label: "How it works", href: "/#how-it-works" },
   { label: "Research", href: "/research" },
-  { label: "Roadmap", href: "/roadmap" },
-  { label: "Team", href: "/team" },
+  { label: "About", href: "/about" },
+] as const;
+
+const footerGroups = [
+  { label: "Product", links: [
+    { label: "Practice", href: "/practice" },
+    { label: "Tutors", href: "/tutor" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "How the tutor decides", href: "/method" },
+    { label: "Privacy and data", href: "/privacy" },
+  ] },
+  { label: "Research", links: [
+    { label: "Research and results", href: "/research" },
+    { label: "Methodology", href: "/methodology" },
+    { label: "ARIA-Pace benchmark", href: "/pace" },
+    { label: "For researchers", href: "/researchers" },
+    { label: "Roadmap", href: "/roadmap" },
+  ] },
+  { label: "Project", links: [
+    { label: "About", href: "/about" },
+    { label: "Team", href: "/team" },
+    { label: "Teacher activity", href: "/activity" },
+    { label: "For educators", href: "/participate" },
+    { label: "For students", href: "/students" },
+    { label: "Join ARIA", href: "/join" },
+    { label: "Contact", href: "mailto:11narensara11@gmail.com" },
+  ] },
 ] as const;
 
 const overviewCards = [
@@ -476,9 +502,6 @@ export function Navigation() {
             </a>
           ))}
         </nav>
-        <a className="nav-cta" href="/activity">
-          Teacher activity
-        </a>
         <button
           ref={toggle}
           className="menu-button"
@@ -508,10 +531,6 @@ export function Navigation() {
                 {item.label}
               </a>
             ))}
-            <a href="/activity" onClick={() => setOpen(false)}>
-              <span>0{navItems.length + 1}</span>
-              Teacher activity
-            </a>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -1563,17 +1582,17 @@ export function Footer() {
           <AriaLogo />
         </a>
         <p>Research by Naren Saravanan and Karthik Malireddy · Last updated October 2026</p>
-        <div>
-          <a href="/pace">ARIA-Pace</a>
-          <a href="/team">Team</a>
-          <a href="/methodology">Methodology</a>
-          <a href="/activity">Teacher activity</a>
-          <a href="/join">Join ARIA</a>
-          <a href="/participate">For educators</a>
-          <a href="/students">For students</a>
-          <a href="/researchers">For researchers</a>
-          <a href="/privacy">Privacy and data</a>
-          <a href="mailto:11narensara11@gmail.com">Contact</a>
+        <div className="footer-groups">
+          {footerGroups.map((g) => (
+            <nav key={g.label} className="footer-group" aria-label={g.label}>
+              <p className="footer-group__h">{g.label}</p>
+              {g.links.map((l) => (
+                <a key={l.href} href={l.href}>
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+          ))}
         </div>
       </div>
     </footer>
