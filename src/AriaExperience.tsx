@@ -107,31 +107,40 @@ const mathReasons = [
 
 const helpLevels = [
   {
-    mark: "Built",
-    level: "01",
-    title: "One hint after a verified wrong step",
-    body: "When a step is verified wrong, ARIA gives one hint that points at the next authored step of the problem that the student has not yet produced. The wording comes from a few templates and rotates, so consecutive replies differ: some are a plain question, some name the step, and some also name that step’s result. The student’s final answer is never given, and every reply is checked for it before it is shown.",
-    example: "Try this: apply the power rule to 3x^4. What do you get?",
-    gate: "In the summit demo",
+    mark: "Stage",
+    level: "1",
+    title: "Silent Hold",
+    body: "On a first wrong try, the ARIA-Pace timing rule (quiet profile) estimates how likely the student is to be stuck. If the session is inside the rule’s observation window and that risk is below the bar, the tutor holds the hint and only tells the student to keep going; outside the window it moves straight to Stage 2 or 3. A right step never gets a hint. Asking for help skips this stage: a request for a hint always starts at Stage 2.",
+    example: "Productive Struggle — Hints Held. Keep going: reread your last line and try the next move.",
+    gate: "First wrong try, risk below the bar",
     tone: "pear",
   },
   {
-    mark: "Built",
-    level: "02",
-    title: "A counter picks the next step, not a higher level",
-    body: "Each hint moves a counter forward, so the next hint points at the next authored step the student has not produced yet. When every authored step is done, the hint falls back to a general question. There is no fixed sequence of levels: nothing moves from a question to an explanation.",
-    example: "What is the smallest useful next step?",
-    gate: "In the summit demo",
+    mark: "Stage",
+    level: "2",
+    title: "Plain-Language Rule Cue",
+    body: "The first nudge on a problem names the property or theorem that applies, in plain words, and asks one short check-in question. It may contain no digits. It is used when the risk is still below the bar and no nudge has been given yet on this problem.",
+    example: "Which rule or property applies to the kind of expression in your last step?",
+    gate: "First nudge, risk below the bar",
     tone: "cyan",
   },
   {
-    mark: "Future work",
-    level: "03",
-    title: "A three-level scaffold is an idea, not a feature",
-    body: "A gate with three levels (silence, a prompt with no mathematical content, an execution hint) could be built on the same checks. It has not been built or tested, no offline data can set its thresholds, and ARIA does not generate a worked example on a different problem. It needs a reviewed study with students first.",
-    example: "",
-    gate: "Design note only: docs/aria_pace/SCAFFOLD_LEVELS.md in the aria.kls repository",
+    mark: "Stage",
+    level: "3",
+    title: "Line-Specific Diagnostic",
+    body: "If a nudge has already been given, or the risk is at or above the bar, the tutor points at the exact place the work went off: a numbered step from the student’s own work, or a specific sign or term in a photo of their scratch work. It says what looks different, never what the corrected expression is.",
+    example: "Compare your last line to the line before it: which single term or sign changed, and why?",
+    gate: "Second nudge, or risk at or above the bar",
     tone: "coral",
+  },
+  {
+    mark: "Stage",
+    level: "4",
+    title: "Parallel Twin Micro-Example",
+    body: "After three failed tries on the same problem (or a request for help once two nudges have been given), the tutor stops asking and shows a two-line worked example of a simpler problem of the same type with fresh numbers, then asks the student to apply the same pattern to their own step. The example is rejected if it repeats the student’s problem or uses any number from the problem or the student’s work, other than 0 and 1.",
+    example: "Now try applying that same pattern to your step.",
+    gate: "Three failed tries, or help asked for after two nudges",
+    tone: "pear",
   },
 ] as const;
 
@@ -255,8 +264,8 @@ const limitations = [
     body: "ARIA has not been shown to improve grades, retention, or transfer, and it is not a substitute for a teacher, a tutor, or an IEP support plan.",
   },
   {
-    heading: "The summit demo works on typed math.",
-    body: "Handwriting and photo input are not supported in the build shown at the summit.",
+    heading: "The summit demo used typed math only.",
+    body: "The /practice workspace now accepts clipboard screenshots, drag-and-drop images, and scratchpad photos. Reading an image needs the AI tutor, and its reading can be wrong. The build shown at the summit took typed math only, and none of the results on this site were measured on image input.",
   },
   {
     heading: "Real-student evaluation is the next step.",
@@ -322,16 +331,16 @@ const workflow = [
   {
     number: "02",
     verb: "Verify",
-    title: "A symbolic engine checks the step.",
-    body: "Each step the student writes is checked for correctness before ARIA decides whether to speak. A correct step is never treated as stuck, and a wrong step is never treated as progress.",
+    title: "The step is checked before ARIA decides anything.",
+    body: "On a problem from ARIA’s own set, the answer is checked against an answer key. On a pasted problem or a screenshot, the AI tutor judges the step, and the site says it can be wrong; if it cannot tell, the student is asked whether they think the step is right. A correct step is never treated as stuck.",
     detail: "Correctness comes from the math, not from the student’s tone.",
     tone: "cyan",
   },
   {
     number: "03",
     verb: "Scaffold",
-    title: "ARIA offers one hint, or none.",
-    body: "While the student is making progress, ARIA stays quiet and shows that it is watching. After a verified wrong step it gives one hint that points at the next authored step, or a short note without a hint while the risk is still below the profile’s bar. The student’s own answer is never given.",
+    title: "ARIA holds back, then climbs a four-stage ladder.",
+    body: "While the student is making progress, ARIA stays quiet. After a wrong step it either holds the hint (Stage 1) or gives one question or example from the next stage of the ladder below. The student’s own answer is never given.",
     detail: "The student keeps ownership of the work.",
     tone: "coral",
   },
@@ -713,12 +722,16 @@ export function HelpModel() {
       <div className="shell">
         <div className="section-intro">
           <p className="kicker">Intervention design</p>
-          <h2>One hint at a time, aimed at the next step.</h2>
+          <h2>A four-stage ladder that escalates only as far as needed.</h2>
           <p>
-            Once ARIA has decided to speak after a verified wrong step, it gives one hint at a time.
-            The student&rsquo;s own answer is never given. Keeping each hint to one step is a design
-            choice informed by work on cognitive load during problem solving (Sweller, 1988); it is
-            a design influence, not evidence that ARIA works.{" "}
+            The <a href="/practice">/practice</a> tutor climbs a fixed four-stage ladder on each
+            problem. The stage is chosen before the AI is called, from the timing rule&rsquo;s risk
+            estimate, the number of failed tries, and the number of nudges already given. Every
+            AI-written reply passes an output check that rejects answer reveals, instructions, and
+            numbers the student has not seen; if a reply fails, a scripted question for the same
+            stage is shown instead. The student&rsquo;s own answer is never given. Keeping each
+            hint small is a design choice informed by work on cognitive load during problem
+            solving (Sweller, 1988); it is a design influence, not evidence that ARIA works.{" "}
             <a href="/research#ideas">Ideas this builds on</a>.
           </p>
         </div>

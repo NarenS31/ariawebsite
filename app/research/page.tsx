@@ -31,12 +31,21 @@ export default function ResearchPage() {
       </PageIntro>
       <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
         <h2 id="paper-h">Paper</h2>
+        {/* TODO before deploy: replace [TITLE] and [AUTHORS] with the camera-ready values. */}
+        <dl>
+          <dt>Title</dt>
+          <dd>[TITLE]</dd>
+          <dt>Authors</dt>
+          <dd>[AUTHORS]</dd>
+          <dt>Venue</dt>
+          <dd>AAAI CALE-AI Workshop</dd>
+        </dl>
         <p>
           Our paper on ARIA-Pace was accepted at the AAAI CALE-AI Workshop. Acceptance means reviewers judged the work
           suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
           synthetic checks described below, and nothing on this site has been shown to improve learning.
         </p>
-        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "The PDF will be posted here."}</p>
+        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "[PDF: public/papers/aria-cale-aaai.pdf]"}</p>
       </section>
       <Research />
       <Limitations />

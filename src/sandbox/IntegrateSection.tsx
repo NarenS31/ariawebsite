@@ -18,7 +18,7 @@ if result.hint:
     show(result.hint)`;
 
 export default function IntegrateSection() {
-  const origin = typeof window === "undefined" ? "https://arialearning.org" : window.location.origin;
+  const origin = typeof window === "undefined" ? "https://aria-learning.org" : window.location.origin;
   const [apiKey, setApiKey] = useState<string | null>(null);
   const [keyErr, setKeyErr] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);

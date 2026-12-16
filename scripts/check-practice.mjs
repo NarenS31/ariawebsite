@@ -15,7 +15,7 @@ assert.deepEqual(decodeSet("#set=" + encodeSet(set)), { problems: ["Solve: x² =
 assert.equal(decodeSet("#set=!!!"), null);
 assert.equal(decodeSet("#set=AAAA"), null);
 assert.equal(cleanProblems(Array(50).fill("a".repeat(900))).length, 20);
-assert.equal(roomUrl("https://arialearning.org", "ABC234", null), "https://arialearning.org/practice?room=ABC234");
+assert.equal(roomUrl("https://aria-learning.org", "ABC234", null), "https://aria-learning.org/practice?room=ABC234");
 const r = receipt({ room: "ABC234", attempted: 4, held: 1, shown: 2, requested: 1, activeMs: 125000 }, "2026-12-03");
 assert.ok(r.includes("Room: ABC234") && r.includes("2 min 5 s"));
 assert.equal(addActive(0, null, 5), 0);
@@ -178,7 +178,7 @@ assert.deepEqual(ch, { p: "alg-02", steps: 4, hints: 2, fixes: 1, solved: true }
 assert.deepEqual(decodeChallenge(encodeChallenge(ch), ids), ch);
 assert.equal(challengeText({ p: null, steps: 3, hints: 0, fixes: 1, solved: true }), "Solved in 3 steps • 0 hints needed • 1 self-correction");
 assert.equal(challengeText({ p: null, steps: 1, hints: 1, fixes: 0, solved: false }), "Worked 1 step • 1 hint needed • 0 self-corrections");
-assert.ok(challengeUrl("https://arialearning.org", ch).startsWith("https://arialearning.org/practice?challenge="));
+assert.ok(challengeUrl("https://aria-learning.org", ch).startsWith("https://aria-learning.org/practice?challenge="));
 assert.equal(decodeChallenge(encodeChallenge({ ...ch, p: "nope" }), ids), null);
 assert.equal(decodeChallenge("!!!", ids), null); assert.equal(decodeChallenge(null, ids), null);
 assert.equal(decodeChallenge(btoa(JSON.stringify({ p: null, s: 9999, h: -1, f: "x", d: 1 })).replace(/=+$/, ""), ids).steps, 99);
