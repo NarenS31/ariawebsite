@@ -1,0 +1,15 @@
+/* Reading text on the dark pages (2026-12-17). Three text levels, one job each:
+   headings near-white; paragraphs and other reading text a softer off-white (about 82%); grey only for short
+   secondary text (labels, dates, captions, metadata, footer). Long paragraphs used to be grey (#8a8f98), which read
+   as dim next to white headings. Light mode gets the same idea: paragraphs in a dark charcoal. */
+[data-theme="dark"] { --l-fg-body: #c9cdd3; }
+html[data-pref="light"] [data-theme="dark"] { --l-fg-body: #34373c; }
+
+[data-theme="dark"] .rpage :is(
+  .hero-lede, .sbx__lede, .sbx__blurb, .api__lede, .section-intro > p, .evidence-heading > p, .rpaper > p,
+  .research-product > p, .research-caveat p, .method-summary__steps p, .paper-meta dd, tbody td
+),
+[data-theme="dark"] .home-lin :is(
+  .sechead > p, .c-6 > p, .start__sub, .howsc__more p, .home-tutor__see dd, .trust__row li, .home-cards a p
+),
+[data-theme="dark"] :is(.updates__body p, .team-head .lede) { color: var(--l-fg-body); }
