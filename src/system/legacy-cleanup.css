@@ -1,0 +1,35 @@
+/* Last traces of the earlier light "v2/hallmark" look on the dark pages (2026-12-17 audit): thick ink outlines,
+   hard offset shadows, a solid yellow card and heavy top rules. Brought into the hairline register used everywhere
+   else. Scoped to [data-theme="dark"], so it applies in both the dark and the light theme of those pages. */
+[data-theme="dark"] .v2 .definition,
+[data-theme="dark"] .v2 .figure__plot,
+[data-theme="dark"] .joincard {
+  border: 1px solid var(--line) !important; border-radius: 12px; box-shadow: none !important;
+}
+[data-theme="dark"] .v2 .definition { background: color-mix(in oklab, var(--fg) 3%, transparent); }
+
+/* /about join cards: the yellow one stays the highlighted card, as a soft gold tint rather than a solid block. */
+[data-theme="dark"] .joincard { background: color-mix(in oklab, var(--fg) 2.5%, transparent) !important; color: var(--fg); }
+[data-theme="dark"] .joincard.joincard--yellow {
+  background: color-mix(in oklab, var(--brand-gold) 10%, transparent) !important;
+  border-color: color-mix(in oklab, var(--brand-gold) 38%, transparent) !important;
+}
+[data-theme="dark"] .joincard :is(h3, p) { color: inherit; }
+[data-theme="dark"] .joincard p { color: var(--l-fg-body); }
+
+/* Status pills and the roadmap timeline */
+[data-theme="dark"] .pill, [data-theme="dark"] .state { border-width: 1px !important; }
+[data-theme="dark"] .tl__node { border-width: 1.5px !important; }
+
+/* Heavy top rules become hairlines */
+[data-theme="dark"] .v2 .pillar { border-top: 1px solid var(--line); }
+[data-theme="dark"] .summit-date, [data-theme="dark"] .methodology-process { border-top-width: 1px !important; border-top-color: var(--line) !important; }
+
+/* /about mini roadmap: the current phase is marked with a gold hairline, not an offset shadow. */
+[data-theme="dark"] .v2 .miniphases .is-current { box-shadow: none; border: 1px solid color-mix(in oklab, var(--brand-gold) 45%, transparent); }
+[data-theme="dark"] .joincard.joincard--yellow :is(h3, a) { color: var(--fg); }
+[data-theme="dark"] .joincard.joincard--yellow p { color: var(--l-fg-body); }
+[data-theme="dark"] .joincard.joincard--yellow a { text-decoration-color: var(--brand-gold); }
+/* /pace headline numbers: a gold hairline above each, matching the other hairlines. */
+[data-theme="dark"] .bignums > div { border-top-width: 1px !important; }
+[data-theme="dark"] .joincard:not(.joincard--yellow) a { text-decoration-color: currentColor; }

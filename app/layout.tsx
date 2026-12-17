@@ -13,6 +13,7 @@ import "../src/system/dark.css";
 // Light-mode overrides for the dark pages (html[data-pref="light"], set by the theme toggle). Must follow dark.css.
 import "../src/system/light-pref.css";
 import "../src/system/reading-text.css";
+import "../src/system/legacy-cleanup.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
 // Upright file only: the site uses italics in a handful of places, where the browser slants it, saving a 29 KB download on every page.
