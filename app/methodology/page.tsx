@@ -165,7 +165,7 @@ export default function MethodologyPage() {
         </section>
 
         <section className="methodology-section">
-          <p className="kicker">Current evidence ledger</p>
+          <p className="kicker" id="evidence-ledger">Current evidence ledger</p>
           <div className="methodology-result-grid">
             <article>
               <strong>30</strong>
@@ -184,7 +184,7 @@ export default function MethodologyPage() {
             </article>
           </div>
 
-          <div className="methodology-table-wrap">
+          <div className="methodology-table-wrap" tabIndex={0} role="region" aria-labelledby="evidence-ledger">
             <table>
               <thead>
                 <tr>
@@ -214,7 +214,7 @@ export default function MethodologyPage() {
             says depends only on whether the step checked out, how many tries have failed, how many
             hints have been given, and whether the student asked for one.
           </p>
-          <div className="methodology-table-wrap">
+          <div className="methodology-table-wrap" tabIndex={0} role="region" aria-labelledby="evidence-summit">
             <table>
               <thead>
                 <tr>
