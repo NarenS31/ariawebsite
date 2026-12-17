@@ -164,3 +164,21 @@ html.theme-vt::view-transition-group(*) { animation-duration: 240ms; animation-t
 html.theme-vt::view-transition-old(*) { animation: none; }
 html.theme-vt::view-transition-new(*) { animation: theme-vt-in 240ms var(--ease-out) both; }
 @keyframes theme-vt-in { from { opacity: 0; } }
+
+/* /research/api in light: the page turns light, the code window stays dark (as most docs sites keep it). */
+html[data-pref="light"] .rpage .api {
+  --a-fg-3: #686b72; --a-line-2: rgb(0 0 0 / 0.16); --a-card: #ffffff; --a-raise: rgb(0 0 0 / 0.05);
+  --a-focus: #1b5fd6; --a-ok: #157347; --a-err: #b42318;
+}
+html[data-pref="light"] .rpage .api .api__panel {
+  --a-fg: #f7f8f8; --a-fg-2: #8a8f98; --a-fg-3: #6f747d; --a-line: rgb(255 255 255 / 0.08);
+  --a-line-2: rgb(255 255 255 / 0.14); --a-raise: rgb(255 255 255 / 0.06); --a-focus: #7aa2ff;
+  --a-ok: #6fd3a0; --a-err: #ff8f87; border-color: rgb(0 0 0 / 0.12); box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.25);
+}
+html[data-pref="light"] .rpage .api .api__panel :is(pre, code) { background: transparent !important; }
+html[data-pref="light"] .rpage .api .api__key { background: #ffffff; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+html[data-pref="light"] .rpage .api .api__key .api__keyfield { background: #f6f6f4 !important; }
+html[data-pref="light"] .rpage .api .api__keyfield.is-empty i { background-image: radial-gradient(circle, rgb(0 0 0 / 0.22) 2.25px, transparent 2.75px); }
+html[data-pref="light"] .rpage .api .api__key .api__btn--primary { color: #fbfbfa; }
+html[data-pref="light"] .rpage .api .api__key .api__btn--primary:hover { background: #000000; }
+html[data-pref="light"] .rpage .api .api__key .api__btn--ghost:hover { background: rgb(0 0 0 / 0.06); }
