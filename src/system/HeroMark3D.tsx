@@ -103,7 +103,6 @@ export function HeroMark3D() {
 
       // The crossbar grows in once the preloader has handed over.
       let barIn = 0;
-      const t0 = performance.now();
       let running = true, raf = 0;
       const frame = (t: number) => {
         if (!running) return;
@@ -114,9 +113,8 @@ export function HeroMark3D() {
         glow.material.opacity = e;
         rx += (tx - rx) * 0.06;
         ry += (ty - ry) * 0.06;
-        const s = (t - t0) / 1000;
-        mark.rotation.set(rx + Math.sin(s * 0.6) * 0.04, ry - 0.35 + Math.sin(s * 0.4) * 0.08, 0);
-        mark.position.y = Math.sin(s * 0.8) * 0.06;
+        // No idle bobbing (slow looping motion is a vestibular trigger); the mark moves only in answer to the pointer.
+        mark.rotation.set(rx, ry - 0.35, 0);
         renderer.render(scene, camera);
         raf = requestAnimationFrame(frame);
       };

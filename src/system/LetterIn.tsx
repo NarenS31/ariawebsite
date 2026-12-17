@@ -25,6 +25,7 @@ export function LetterIn({ text }: { text: string }) {
 
   if (state === "plain") return <span ref={ref}>{text}</span>;
   let i = 0;
+  const step = Math.min(16, 500 / Math.max(1, text.replace(/\s/g, "").length)); // ms per letter, total stagger <= 0.5 s
   return (
     <span ref={ref} className={`letterin letterin--${state}`}>
       <span className="sys-sr">{text}</span>
@@ -32,7 +33,7 @@ export function LetterIn({ text }: { text: string }) {
         {text.split(" ").map((w, wi, all) => (
           <span key={wi}>
             <span className="letterin__word">
-              {[...w].map((c, ci) => <span key={ci} className="letterin__c" style={{ ["--i" as string]: i++ }}>{c}</span>)}
+              {[...w].map((c, ci) => <span key={ci} className="letterin__c" style={{ ["--i" as string]: i++, ["--step" as string]: `${step}ms` }}>{c}</span>)}
             </span>
             {wi < all.length - 1 ? " " : null}
           </span>

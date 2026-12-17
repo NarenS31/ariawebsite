@@ -206,7 +206,7 @@ body { letter-spacing: 0.005em; }
 .odo__strip { display: flex; flex-direction: column; transform: translateY(calc(var(--n, 0) * -1em)); }
 .odo__strip > span { height: 1em; line-height: 1; }
 .odo__sym { line-height: 1; }
-.odo--rolling .odo__strip { transition: transform 1400ms var(--ease-out); transition-delay: calc(var(--k, 0) * 90ms); }
+.odo--rolling .odo__strip { transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--k, 0) * 60ms); }
 @media (prefers-reduced-motion: reduce) { .odo .odo__strip { transition: none; } }
 
 /* Visually hidden, still read by screen readers. */
@@ -215,14 +215,14 @@ body { letter-spacing: 0.005em; }
 .letterin__word { display: inline-block; white-space: nowrap; }
 .letterin__c { display: inline-block; }
 .letterin--armed .letterin__c { opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
-.letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 16ms); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+.letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step, 16ms)); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
 
 /* Page transitions: the old page lifts away and softens, the new one rises into place out of a blur. Browsers with
    cross-document View Transitions (Chrome, Edge, Safari 18.2+) animate; others just navigate. The header holds still. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root) { animation: 260ms var(--ease-in-out) both sys-vt-out; }
-::view-transition-new(root) { animation: 560ms var(--ease-out) 80ms both sys-vt-in; }
+::view-transition-old(root) { animation: 180ms var(--ease-in-out) both sys-vt-out; }
+::view-transition-new(root) { animation: 340ms var(--ease-out) both sys-vt-in; }
 @keyframes sys-vt-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); filter: blur(6px); } }
 @keyframes sys-vt-in { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
@@ -281,3 +281,35 @@ footer.sitefoot .sitefoot__links a:hover { color: var(--sf-fg); text-decoration:
   }
 }
 [data-theme="dark"] .sitefoot { --sf-panel: var(--brand-night-2); }
+
+
+/* ---------- apple-design audit fixes (2026-12-17) ---------- */
+/* H1: every button and button-like link answers on press (pointer-down), 100 ms, no bounce. Replaces the older
+   rules that switched press feedback off. */
+:is(.btn, .v2 .btn2, .start__btn, .nav-cta, .menu-button, .sitefoot__group summary, .math-preview__tabs button, .state-tabs button):active {
+  transform: scale(0.97); box-shadow: none; transition: transform 100ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .v2 .btn2, .start__btn, .nav-cta, .menu-button, .sitefoot__group summary, .math-preview__tabs button, .state-tabs button):active { transform: none; }
+}
+
+/* M3: soft scroll edge under the header instead of a hard 1px line (dark pages). */
+[data-theme="dark"] .site-nav { border-block-end-color: transparent; }
+[data-theme="dark"] .site-nav::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--brand-night) 70%, transparent), transparent);
+}
+[data-theme="dark"] .site-nav { position: relative; }
+
+/* M1: people who ask for less transparency get solid surfaces; people who ask for more contrast get firm edges. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="dark"] :is(.site-nav, .sys-glass, .pscene, .sitefoot__group .footer-group) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-theme="dark"] .site-header .site-nav { background: var(--brand-night); }
+  [data-theme="dark"] { --glass: var(--brand-night-2); }
+  .sys-glow::after { display: none; }
+}
+@media (prefers-contrast: more) {
+  [data-theme="dark"] { --glass: var(--brand-night-2); --glass-line: color-mix(in oklab, var(--brand-paper) 55%, transparent); --line: color-mix(in oklab, var(--brand-paper) 45%, transparent); --fg-2: var(--brand-paper); --fg-3: color-mix(in oklab, var(--brand-paper) 85%, transparent); }
+  [data-theme="dark"] .site-header .site-nav { background: var(--brand-night); }
+  .sys-glow { display: none; }
+}

@@ -54,7 +54,7 @@
   background: var(--glass);
   box-shadow: 0 40px 120px -40px color-mix(in oklab, var(--brand-gold) 30%, transparent), 0 24px 64px -24px rgb(0 0 0 / 0.7);
 }
-.sys-tilt { transition: transform 600ms var(--ease-out); transform-style: preserve-3d; will-change: transform; }
+.sys-tilt { transform-style: preserve-3d; will-change: transform; } /* moved every frame by HeroTilt, no CSS transition lag */
 
 /* Trust row: glass chips */
 [data-theme="dark"] .trust { background: transparent; border-block: 1px solid var(--line); }

@@ -37,8 +37,13 @@ export function PaceScene({ label }: { label: string }) {
     let timer = 0;
     let visible = false;
     let step = 0;
+    let plays = 0;
     const loop = () => {
       if (!visible) return;
+      if (step >= STALL.length) {
+        plays += 1;
+        if (plays >= 2) return; // two plays, then it holds the finished scene: no endless motion
+      }
       step = step >= STALL.length ? 1 : step + 1; // restart on step 1, so the scene is never shown empty
       setShown(step);
       timer = window.setTimeout(loop, step >= STALL.length ? REST_MS : STEP_MS);
@@ -46,7 +51,7 @@ export function PaceScene({ label }: { label: string }) {
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       window.clearTimeout(timer);
-      if (visible) { step = 0; setShown(0); timer = window.setTimeout(loop, 400); }
+      if (visible && plays < 2) { step = 0; setShown(0); timer = window.setTimeout(loop, 400); }
     }, { threshold: 0.35 });
     io.observe(el);
     return () => { io.disconnect(); window.clearTimeout(timer); };

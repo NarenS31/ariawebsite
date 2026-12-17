@@ -518,10 +518,12 @@ export function Navigation() {
             id="mobile-menu"
             className="mobile-menu"
             aria-label="Mobile navigation"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            // Grows out of the Menu button and leaves the same way (critically damped, no bounce).
+            style={{ transformOrigin: "top right" }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            transition={reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.3 }}
           >
             {navItems.map((item, index) => (
               <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
@@ -567,10 +569,10 @@ function ThoughtPlayground() {
           id={panelId}
           role="tabpanel"
           key={active}
-          initial={false}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.25 }}
         >
           <div className="student-bubble">
             <span>Student says</span>
