@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { Join, PageIntro, Researchers, SitePage } from "@/src/AriaExperience";
 import { CommonQuestions } from "@/src/HomeSections";
 import EducatorIntake from "@/src/EducatorIntake";
 import "@/src/system/forms-linear.css";
 
-export const metadata: Metadata = {
-  title: "Collaborate | ARIA Research Initiative",
-  description:
-    "Who is doing the ARIA research and how teachers, students, and researchers can review the study design, host a pilot, or critique the methods.",
-};
+export const metadata: Metadata = shareMeta("/collaborate", "Collaborate | ARIA Research Initiative", "Who is doing the ARIA research and how teachers, students, and researchers can review the study design, host a pilot, or critique the methods.");
 
 export default function CollaboratePage() {
   return (

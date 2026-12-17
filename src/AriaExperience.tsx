@@ -1476,7 +1476,7 @@ export function SitePage({ children, progress = false, theme }: { children: Reac
       {progress ? <ScrollProgress /> : null}
       <Spotlight />
       <Navigation />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
     </>
   );

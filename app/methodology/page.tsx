@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { Footer, Navigation } from "@/src/AriaExperience";
+import { shareMeta } from "@/src/shareMeta";
+import { SitePage } from "@/src/AriaExperience";
 import { siteUpdatedMonth } from "@/src/siteDate";
 import "@/src/system/content-linear.css";
 import "@/src/system/methodology-linear.css";
 
-export const metadata: Metadata = {
-  title: "Research Methodology | ARIA Research Initiative",
-  description:
-    "A plain-language account of ARIA’s evidence levels, research protocols, current metrics, and unanswered questions.",
-};
+export const metadata: Metadata = shareMeta("/methodology", "Research Methodology | ARIA Research Initiative", "A plain-language account of ARIA’s evidence levels, research protocols, current metrics, and unanswered questions.");
 
 const glossary = [
   {
@@ -79,10 +76,8 @@ const evidenceRows = [
 
 export default function MethodologyPage() {
   return (
-    <div data-theme="dark" className="sys-page">
-    <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
-    <Navigation />
-    <main className="clin clin--doc clin--methodology methodology-page">
+    <SitePage theme="dark">
+    <div className="clin clin--doc clin--methodology methodology-page">
 
       <article className="methodology-note">
         <header className="methodology-hero">
@@ -352,8 +347,7 @@ export default function MethodologyPage() {
           </a>
         </footer>
       </article>
-    </main>
-    <Footer />
     </div>
+    </SitePage>
   );
 }

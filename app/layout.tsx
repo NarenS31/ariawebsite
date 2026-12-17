@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { HOME_DESCRIPTION, HOME_IMAGE, HOME_TITLE, SITE_NAME } from "../src/shareMeta";
 import "../src/hallmark.css";
 import "../src/editorial.css";
 import "../src/v2/v2.css";
@@ -37,27 +38,22 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-// Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
-const HOME_TITLE = "ARIA | Math practice with hints, not answers";
-const HOME_DESCRIPTION =
-  "Practice math problems step by step with guided hints, and create room links for tutoring sessions.";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://aria-learning.org"),
   icons: { icon: "/brand/aria-app-icon.svg", apple: "/brand/aria-app-icon.svg" },
   title: HOME_TITLE,
   description: HOME_DESCRIPTION,
-  applicationName: "ARIA Research Initiative",
+  applicationName: SITE_NAME,
   openGraph: {
     type: "website",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    siteName: "ARIA Research Initiative",
-    images: [{ url: "/og/aria-home.png", width: 1200, height: 630, alt: "ARIA Research Initiative: When should a math tutor stay quiet?" }],
+    siteName: SITE_NAME,
+    images: [{ url: HOME_IMAGE.url, width: 1200, height: 630, alt: HOME_IMAGE.alt }],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/og/aria-home.png"],
+    images: [HOME_IMAGE.url],
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
   },

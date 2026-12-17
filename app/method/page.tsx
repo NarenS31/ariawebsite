@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { HelpModel, LanguageSignals, PageIntro, SitePage, WatchedStates, Workflow } from "@/src/AriaExperience";
 import { StudentValue } from "@/src/HomeSections";
 import "@/src/system/content-linear.css";
 
-export const metadata: Metadata = {
-  title: "Method | ARIA Research Initiative",
-  description:
-    "How the ARIA practice tutor works: each step is checked, a timing policy decides when to stay quiet, and a four-stage ladder escalates from Productive Struggle — Hints Held to a rule cue, a pinpoint check, and a twin example.",
-};
+export const metadata: Metadata = shareMeta("/method", "Method | ARIA Research Initiative", "How the ARIA practice tutor works: each step is checked, a timing policy decides when to stay quiet, and a four-stage ladder escalates from Productive Struggle — Hints Held to a rule cue, a pinpoint check, and a twin example.");
 
 export default function MethodPage() {
   return (

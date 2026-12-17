@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import "@/src/system/home-linear.css";
 
-export const metadata: Metadata = {
-  title: "Updates | ARIA Research Initiative",
-  description: "What has changed on ARIA, newest first: the tutor, the ARIA-Pace research and the site.",
-};
+export const metadata: Metadata = shareMeta("/updates", "Updates | ARIA Research Initiative", "What has changed on ARIA, newest first: the tutor, the ARIA-Pace research and the site.");
 
 // Every entry is dated from the project's git history (the commit that shipped it) or, where marked,
 // from wording already on the site. Month-only where no exact date is recorded.

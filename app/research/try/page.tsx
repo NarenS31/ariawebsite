@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import Sandbox from "@/src/sandbox/Sandbox";
 import { ResearchShell, ResearchNext } from "@/src/research/ResearchShell";
 
-export const metadata: Metadata = {
-  title: "Try it | ARIA Research Initiative",
-  description:
-    "Replay three scripted sessions and watch two tutoring policies decide on the same answers.",
-};
+export const metadata: Metadata = shareMeta("/research/try", "Try it | ARIA Research Initiative", "Replay three scripted sessions and watch two tutoring policies decide on the same answers.");
 
 export default function Page() {
   return (
