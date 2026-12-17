@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import { siteUpdatedMonth } from "@/src/siteDate";
+import { More } from "@/src/system/More";
+import { MoreToggle } from "@/src/system/MoreToggle";
+import { DisclosureHash } from "@/src/system/DisclosureHash";
 import "@/src/system/content-linear.css";
 import "@/src/system/methodology-linear.css";
 
@@ -79,6 +82,7 @@ export default function MethodologyPage() {
     <SitePage theme="dark">
     <div className="clin clin--doc clin--methodology methodology-page">
 
+      <DisclosureHash />
       <article className="methodology-note">
         <header className="methodology-hero">
           <p className="kicker">Research note 01 · Updated {siteUpdatedMonth()}</p>
@@ -105,8 +109,7 @@ export default function MethodologyPage() {
         </section>
 
         <section className="methodology-section">
-          <p className="kicker">Evidence sequence</p>
-          <h2>Five gates, from a working system to a learning claim.</h2>
+          <More head={<><span className="kicker">Evidence sequence</span><h2>Five gates, from a working system to a learning claim.</h2></>}>
           <ol className="methodology-process">
             <li>
               <span>01</span>
@@ -159,10 +162,11 @@ export default function MethodologyPage() {
               </div>
             </li>
           </ol>
+          </More>
         </section>
 
         <section className="methodology-section">
-          <p className="kicker" id="evidence-ledger">Current evidence ledger</p>
+          <p className="kicker more-row" id="evidence-ledger"><MoreToggle controls="more-ledger">Current evidence ledger</MoreToggle></p>
           <div className="methodology-result-grid">
             <article>
               <strong>30</strong>
@@ -181,6 +185,7 @@ export default function MethodologyPage() {
             </article>
           </div>
 
+          <More id="more-ledger" label="More on the evidence ledger: the full table and the summit demo row">
           <div className="methodology-table-wrap" tabIndex={0} role="region" aria-labelledby="evidence-ledger">
             <table>
               <thead>
@@ -233,11 +238,11 @@ export default function MethodologyPage() {
               </tbody>
             </table>
           </div>
+          </More>
         </section>
 
         <section className="methodology-section">
-          <p className="kicker">Reading the language</p>
-          <h2>Four terms that prevent inflated claims.</h2>
+          <More head={<><span className="kicker">Reading the language</span><h2>Four terms that prevent inflated claims.</h2></>}>
           <dl className="methodology-glossary">
             {glossary.map((item) => (
               <div key={item.term}>
@@ -246,15 +251,19 @@ export default function MethodologyPage() {
               </div>
             ))}
           </dl>
+          </More>
         </section>
 
         <section className="methodology-section">
-          <p className="kicker">Sources behind the design</p>
-          <h2>Evidence for the method, not proof of the product.</h2>
+          <div className="more-row">
+            <p className="kicker">Sources behind the design</p>
+            <h2><MoreToggle controls="more-sources">Evidence for the method, not proof of the product.</MoreToggle></h2>
+          </div>
           <p>
             These sources support how ARIA should be studied. They do not establish that ARIA is
             effective.
           </p>
+          <More id="more-sources" label="Show the sources">
           <dl className="methodology-glossary">
             <div>
               <dt>
@@ -305,11 +314,11 @@ export default function MethodologyPage() {
               <dd>Institutional review, parental permission, affirmative assent, and risk requirements.</dd>
             </div>
           </dl>
+          </More>
         </section>
 
         <section className="methodology-limitations">
-          <p className="kicker">Limitations</p>
-          <h2>What ARIA does not know yet.</h2>
+          <More head={<><span className="kicker">Limitations</span><h2>What ARIA does not know yet.</h2></>}>
           <ul>
             <li>The 30 demo problems have not yet been approved by independent educators.</li>
             <li>The observable-move baseline has not yet been tested against real human labels.</li>
@@ -325,6 +334,7 @@ export default function MethodologyPage() {
             <li>Synthetic benchmark performance does not establish real-student understanding.</li>
             <li>ARIA is an educational prototype, not a diagnostic or clinical tool.</li>
           </ul>
+          </More>
         </section>
 
         <section className="methodology-next">

@@ -13,6 +13,8 @@ import "../src/system/dark.css";
 import "../src/system/light-pref.css";
 import "../src/system/reading-text.css";
 import "../src/system/legacy-cleanup.css";
+// Progressive disclosure rows (<More>) on the long pages.
+import "../src/system/disclosure.css";
 import "../src/fonts/fonts-ext.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: applies a stored light preference so dark pages never flash dark first.
-const THEME_SCRIPT = `try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
+const THEME_SCRIPT = `document.documentElement.dataset.js="";try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
 
 export default function RootLayout({
   children,

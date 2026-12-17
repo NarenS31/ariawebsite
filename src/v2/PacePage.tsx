@@ -5,6 +5,9 @@ import { SitePage } from "../AriaExperience";
 import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
 import { Reveal, SideNav } from "./motion";
+import { More } from "../system/More";
+import { MoreToggle } from "../system/MoreToggle";
+import { DisclosureHash } from "../system/DisclosureHash";
 import {
   REPO,
   REPO_BLOB,
@@ -47,7 +50,8 @@ const bibtex = `@misc{malireddy2027hinttiming,
 function Fig({ n, title, children, caption, source }: { n?: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
   return (
     <Reveal as="figure" className="figure">
-      <div className="figure__plot">{children}</div>
+      {/* Numbered charts are wider than a phone and scroll sideways, so they take keyboard focus (axe scrollable-region-focusable). */}
+      <div className="figure__plot" {...(n ? { tabIndex: 0, role: "region", "aria-label": `Figure ${n}. ${title}` } : {})}>{children}</div>
       <figcaption>
         {n ? <><b>Figure {n}.</b> </> : null}<strong>{title}</strong> {caption}
         <span className="figure__src">Source: {source}</span>
@@ -60,6 +64,7 @@ export default function PacePage() {
   return (
     <SitePage theme="dark">
       <div className="v2">
+        <DisclosureHash />
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">
             <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page · updated {siteUpdatedMonth()}</p>
@@ -114,14 +119,17 @@ export default function PacePage() {
               {/* 2 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--warm" id="question">
                 <Reveal>
-                  <p className="eyebrow">2 · The question</p>
-                  <h2><LetterIn text={"Interrupt now, or let the student keep working?"} /></h2>
+                  <div className="more-row">
+                    <p className="eyebrow">2 · The question</p>
+                    <h2><MoreToggle controls="more-the-question"><LetterIn text={"Interrupt now, or let the student keep working?"} /></MoreToggle></h2>
+                  </div>
+                  <p className="prose">
+                    ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
+                  </p>
                 </Reveal>
+                <More id="more-the-question" label="More on the question: the three cost settings">
                 <div className="split">
                   <Reveal>
-                    <p className="prose">
-                      ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
-                    </p>
                     <p className="prose">
                       We make the trade-off explicit. An unnecessary interruption has a cost, so does a hint that comes too late, and the three settings are three ratios between those two costs. They are cost settings, not types of student.
                     </p>
@@ -148,13 +156,13 @@ export default function PacePage() {
                     </table>
                   </Reveal>
                 </div>
+                </More>
               </section>
 
               {/* 3 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--white" id="data">
+                <More head={<><span className="eyebrow">3 · Data</span><h2><LetterIn text={"Public ASSISTments logs, split by student."} /></h2></>}>
                 <Reveal>
-                  <p className="eyebrow">3 · Data</p>
-                  <h2><LetterIn text={"Public ASSISTments logs, split by student."} /></h2>
                   <p className="prose">
                     ASSISTments 2009–10 skill-builder logs, corrected and collapsed: {dataCounts.rows} rows from {dataCounts.students} students, public and de-identified. We collected no student data. Rows with no skill tag ({dataCounts.droppedRows}, {dataCounts.droppedShare}) were dropped, leaving {dataCounts.sequences}{" "}sequences, where a sequence is one student&rsquo;s work on one problem set. The data are math logs; the sources do not state a grade level.
                   </p>
@@ -188,14 +196,12 @@ export default function PacePage() {
                     <p className="small">Following Wang et al. and Kai et al., which attribute the idea to Beck and Gong (2013).</p>
                   </Reveal>
                 </div>
+                </More>
               </section>
 
               {/* 4 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--tint" id="model">
-                <Reveal>
-                  <p className="eyebrow">4 · Model</p>
-                  <h2><LetterIn text={"A step, a check, a risk, a decision."} /></h2>
-                </Reveal>
+                <More head={<><span className="eyebrow">4 · Model</span><h2><LetterIn text={"A step, a check, a risk, a decision."} /></h2></>}>
                 <Reveal as="ol" className="pipeline" aria-label="How ARIA decides">
                   <li>
                     <span className="pipeline__n">1</span>
@@ -246,14 +252,12 @@ export default function PacePage() {
                   <Pace3D label="The stall session in 3D: stuck risk rises from 0.28 to 1.00 over eight tries. Quiet holds the wrong tries at 0.34 and 0.55, below its threshold of 0.57, and steps in at the first try and at 0.66, 0.84 and 1.00." />
                 </Fig>
                 </div>
+                </More>
               </section>
 
               {/* 5 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--white" id="protocol">
-                <Reveal>
-                  <p className="eyebrow">5 · Evaluation protocol</p>
-                  <h2><LetterIn text={"Written down first, tested once."} /></h2>
-                </Reveal>
+                <More head={<><span className="eyebrow">5 · Evaluation protocol</span><h2><LetterIn text={"Written down first, tested once."} /></h2></>}>
                 <div className="split">
                   <Reveal>
                     <ul className="checklist">
@@ -276,18 +280,22 @@ export default function PacePage() {
                     <p className="small">Hints are considered at tries 3 to 9, at most one counted per sequence.</p>
                   </Reveal>
                 </div>
+                </More>
               </section>
 
               {/* 6 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--warm" id="results">
                 <Reveal>
-                  <p className="eyebrow">6 · Results</p>
-                  <h2><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></h2>
+                  <div className="more-row">
+                    <p className="eyebrow">6 · Results</p>
+                    <h2><MoreToggle controls="more-results"><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></MoreToggle></h2>
+                  </div>
                   <p className="prose">
                     We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them wheel-spinning). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
                   </p>
                 </Reveal>
 
+                <More id="more-results" label="More on the results: figures 1 and 2, tables 3 and 4">
                 <Fig
                   n={1}
                   title="The trade-off."
@@ -372,18 +380,22 @@ export default function PacePage() {
                 >
                   <TimelineFigure />
                 </Fig>
+                </More>
               </section>
 
               {/* 7 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--white" id="robustness">
                 <Reveal>
-                  <p className="eyebrow">7 · Robustness</p>
-                  <h2><LetterIn text={"The saving depends on what “stuck” means."} /></h2>
+                  <div className="more-row">
+                    <p className="eyebrow">7 · Robustness</p>
+                    <h2><MoreToggle controls="more-robustness"><LetterIn text={"The saving depends on what “stuck” means."} /></MoreToggle></h2>
+                  </div>
                   <p className="prose">
                     These checks use validation students and BKT only. They are labeled exploratory where the source labels them so, and none of them has a locked-test number.
                   </p>
                 </Reveal>
 
+                <More id="more-robustness" label="More on robustness: figure 3, pooled parameters and students who left early">
                 <Fig
                   n={3}
                   title="Mastery-definition sensitivity."
@@ -411,14 +423,12 @@ export default function PacePage() {
                     </p>
                   </Reveal>
                 </div>
+                </More>
               </section>
 
               {/* 8 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--tint" id="limitations">
-                <Reveal>
-                  <p className="eyebrow">8 · Limitations</p>
-                  <h2><LetterIn text={"What this does not show."} /></h2>
-                </Reveal>
+                <More head={<><span className="eyebrow">8 · Limitations</span><h2><LetterIn text={"What this does not show."} /></h2></>}>
                 <Reveal as="ol" className="limits">
                   <li>
                     <b>Offline replay.</b> The logs contain no tutor interventions, so nothing here shows how students respond to being helped or interrupted.
@@ -436,14 +446,12 @@ export default function PacePage() {
                     <b>No classroom evidence yet.</b> We make no claim that ARIA improves learning, and the three settings are cost settings, not groups of students. No clinical or demographic claim is made.
                   </li>
                 </Reveal>
+                </More>
               </section>
 
               {/* 9 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--white" id="reproducibility">
-                <Reveal>
-                  <p className="eyebrow">9 · Reproducibility</p>
-                  <h2><LetterIn text={"Every number comes from a file."} /></h2>
-                </Reveal>
+                <More head={<><span className="eyebrow">9 · Reproducibility</span><h2><LetterIn text={"Every number comes from a file."} /></h2></>}>
                 <div className="split">
                   <Reveal>
                     <p className="prose">
@@ -471,15 +479,14 @@ export default function PacePage() {
                     <p className="small">The test evaluation is not in this list on purpose: a lock file blocks a second run. Setup is in DATA.md.</p>
                   </Reveal>
                 </div>
+                </More>
               </section>
 
               {/* 10 ----------------------------------------------------------------------------------------- */}
               <section className="docsec docsec--warm" id="cite">
-                <Reveal>
-                  <p className="eyebrow">10 · Cite this work</p>
-                  <h2><LetterIn text={"BibTeX"} /></h2>
+                <More head={<><span className="eyebrow">10 · Cite this work</span><h2><LetterIn text={"BibTeX"} /></h2></>}>
                   <pre className="code code--bib" tabIndex={0} aria-label="BibTeX entry">{bibtex}</pre>
-                </Reveal>
+                </More>
               </section>
             </div>
           </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { shareMeta } from "@/src/shareMeta";
 import { HelpModel, LanguageSignals, PageIntro, SitePage, WatchedStates, Workflow } from "@/src/AriaExperience";
 import { StudentValue } from "@/src/HomeSections";
+import { DisclosureHash } from "@/src/system/DisclosureHash";
 import "@/src/system/content-linear.css";
 
 export const metadata: Metadata = shareMeta("/method", "Method | ARIA Research Initiative", "How the ARIA practice tutor works: each step is checked, a timing policy decides when to stay quiet, and a four-stage ladder escalates from Productive Struggle — Hints Held to a rule cue, a pinpoint check, and a twin example.");
@@ -18,11 +19,12 @@ export default function MethodPage() {
         (October 2026)&rdquo; keep the description of the earlier summit build. The timing model behind the policy is
         documented on the <a href="/pace">ARIA-Pace page</a>.
       </PageIntro>
-      <StudentValue />
-      <Workflow />
-      <HelpModel />
-      <WatchedStates />
-      <LanguageSignals />
+      <DisclosureHash />
+      <StudentValue collapsible />
+      <Workflow collapsible />
+      <HelpModel collapsible />
+      <WatchedStates collapsible />
+      <LanguageSignals collapsible />
       </div>
     </SitePage>
   );
