@@ -8,7 +8,7 @@ export default function ResearchBenchmark() {
         to step in after a wrong step comes from the math checker and the timing model, not these
         labels; the labels can only add optional flags that need an explicit feeling word.
       </p>
-      <div className="methodology-table-wrap">
+      <div className="methodology-table-wrap" tabIndex={0} role="region" aria-labelledby="benchmark-title">
         <table>
           <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Interpretation</th></tr></thead>
           <tbody>
