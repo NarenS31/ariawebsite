@@ -3,6 +3,7 @@ import "./hero.css";
 import { BlurIn } from "../system/BlurIn";
 import { HeroTilt } from "../system/HeroTilt";
 import { HeroMark3D } from "../system/HeroMark3D";
+import { HeroDemo } from "../system/HeroDemo";
 
 /** Homepage hero: what you can do here, in one look. The screenshot is the real /practice workspace on a bank problem. */
 export default function StartHero({ dark = false }: { dark?: boolean }) {
@@ -26,6 +27,7 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
         <div className="start__stage">
         {dark ? <HeroMark3D /> : null}
         <HeroTilt off={!dark}>
+        {dark ? <div className="start__shot start__shot--demo"><HeroDemo /></div> : (
         <figure className="start__shot">
           {/* Real /practice output, captured at 1280px wide on the bank problem "Expand (x + 3)^2" (no AI key set, so the hint is the
               scripted Stage 2 cue). The left column's problem box is stacked above the right column's step card, same scale, so it reads
@@ -37,6 +39,7 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
             alt="The ARIA practice workspace on the problem Expand (x + 3)². The student's step 1, x² + 9, is marked Check Sign or Algebra, and the tutor replies with a Stage 2 rule cue, a question instead of the answer: What name would you give the technique this problem is built for?"
           />
         </figure>
+        )}
         </HeroTilt>
         </div>
       </div>
