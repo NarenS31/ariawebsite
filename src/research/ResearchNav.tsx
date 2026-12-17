@@ -34,14 +34,30 @@ export function ResearchNav({ active }: { active: ResearchSlug }) {
   };
   const current = () => listRef.current?.querySelector<HTMLElement>('a[aria-current="page"]') ?? null;
 
+  /** On phones the tab row scrolls sideways: fade whichever edge has more tabs beyond it. */
+  const updateFade = () => {
+    const list = listRef.current;
+    if (!list) return;
+    const max = list.scrollWidth - list.clientWidth;
+    list.dataset.fadeStart = String(max > 1 && list.scrollLeft > 1);
+    list.dataset.fadeEnd = String(max > 1 && list.scrollLeft < max - 1);
+  };
+
   useLayoutEffect(() => {
-    place(current(), false);
-    listRef.current?.classList.add("has-pill");
-    current()?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const list = listRef.current, el = current();
+    // Bring the current tab into view inside the row only (scrollIntoView could also move the page).
+    if (list && el && list.scrollWidth > list.clientWidth) {
+      const lr = list.getBoundingClientRect(), r = el.getBoundingClientRect();
+      const left = r.left - lr.left + list.scrollLeft;
+      list.scrollLeft = Math.max(0, left - (list.clientWidth - r.width) / 2);
+    }
+    place(el, false);
+    list?.classList.add("has-pill");
+    updateFade();
   }, [active]);
 
   useEffect(() => {
-    const onResize = () => place(current(), false);
+    const onResize = () => { place(current(), false); updateFade(); };
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -53,6 +69,7 @@ export function ResearchNav({ active }: { active: ResearchSlug }) {
         <ul
           className="rnav__list"
           ref={listRef}
+          onScroll={updateFade}
           onPointerLeave={() => place(current(), true)}
         >
           <span className="rnav__pill" ref={pillRef} aria-hidden="true" />

@@ -52,7 +52,7 @@ export default function Sandbox() {
     <section className="sbx" id="sandbox" aria-labelledby="sbx-h">
       <div className="sbx__wrap">
         <p className="sbx__eyebrow">Try it, no sign-in</p>
-        <h2 id="sbx-h">When should a math tutor speak? Replay three sessions and see two policies decide.</h2>
+        <h1 id="sbx-h">When should a math tutor speak? Replay three sessions and see two policies decide.</h1>
         <p className="sbx__lede">
           Same student, same answers. The left tutor speaks after every wrong first try. The right one is the ARIA-Pace gate: it tracks risk and waits while the student is still likely to recover.
         </p>
@@ -138,7 +138,7 @@ function whyGate(d: ReturnType<typeof shouldIntervene>): string {
 function Pane({ title, tag, note, count, accent, children }: { title: string; tag: string; note: string; count: number; accent?: boolean; children: React.ReactNode }) {
   return (
     <div className={`sbx__pane${accent ? " sbx__pane--accent" : ""}`}>
-      <header><span className="sbx__tag">{tag}</span><h3>{title}</h3><span className="sbx__count" aria-label={`${count} hints so far`}>{count} hints</span></header>
+      <header><span className="sbx__tag">{tag}</span><h2>{title}</h2><span className="sbx__count" aria-label={`${count} hints so far`}>{count} hints</span></header>
       <p className="sbx__note">{note}</p>
       <div className="sbx__log" aria-live="polite">{children}</div>
     </div>

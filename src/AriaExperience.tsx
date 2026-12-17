@@ -802,7 +802,7 @@ export function Limitations() {
         <div className="section-intro section-intro--split">
           <div>
             <p className="kicker">Limitations</p>
-            <h2>What the current evidence does not show.</h2>
+            <h1>What the current evidence does not show.</h1>
           </div>
           <p>
             ARIA is an early-stage research prototype. Each limitation below is a reason a claim
@@ -857,7 +857,7 @@ export function IdeasBuildOn() {
         <div className="section-intro section-intro--split">
           <div>
             <p className="kicker">Background</p>
-            <h2>Ideas this builds on.</h2>
+            <h1>Ideas this builds on.</h1>
           </div>
           <p>
             These ideas motivated the question. Each one is listed with what ARIA does not test, so
@@ -868,7 +868,7 @@ export function IdeasBuildOn() {
         <div className="inspiration-grid">
           {ideas.map((item) => (
             <article className="inspiration-card" key={item.title}>
-              <h3>{item.title}</h3>
+              <h2>{item.title}</h2>
               <p>{item.motive}</p>
               <p><strong>{item.limit}</strong></p>
               <p><small>{item.cite}{"doi" in item ? <> <a href={item.doi}>DOI</a></> : null}</small></p>

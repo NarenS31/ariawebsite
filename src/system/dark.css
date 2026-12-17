@@ -343,7 +343,7 @@
 }
 .rnav__in { display: flex; align-items: center; gap: var(--s-3); width: min(100% - 2 * var(--s-3), 76rem); margin-inline: auto; min-height: 52px; }
 .rnav__title { flex: none; font-weight: 650; font-size: var(--t-small); color: var(--fg) !important; text-decoration: none; }
-.rnav__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 90%, transparent); }
+.rnav__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .rnav__list::-webkit-scrollbar { display: none; }
 .rnav__list a {
   display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-2); border-radius: var(--radius-pill); white-space: nowrap;
@@ -411,6 +411,10 @@
 .rnav__list.has-pill a[aria-current="page"], .rnav__list.has-pill a:hover { background: transparent; box-shadow: none; }
 ::view-transition-group(rnav-pill) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) { .rnav__pill { transition: none; } }
+/* Edge fades on the tab row (set from ResearchNav.tsx while it scrolls): a fade marks the side with more tabs. */
+.rnav__list { --fade-s: 0px; --fade-e: 0px; mask-image: linear-gradient(to right, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent); }
+.rnav__list[data-fade-start="true"] { --fade-s: 28px; }
+.rnav__list[data-fade-end="true"] { --fade-e: 28px; }
 
 /* On phones the "On this page" bar sticks under the header: give it a solid, blurred backing so text doesn't show
    through, and dark text on the yellow current pill (the dark link colour made it blue on yellow). */
@@ -423,3 +427,31 @@
   [data-theme="dark"] .sidenav a { color: var(--fg-2); }
   [data-theme="dark"] .sidenav a[aria-current="location"] { color: #1b1c19; background: var(--v2-yellow, #f0b829); border-color: transparent; }
 }
+
+/* ---------- Wide tables on phones (/research/results, /methodology) ----------
+   The table scrolls inside its own focusable region; columns get a sensible minimum width so rows don't turn into
+   tall one-word columns, cells align to the top, and the edge with more columns fades (scroll-driven where supported). */
+@property --tw-s { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tw-e { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tw-edges { 0% { --tw-s: 0px; --tw-e: 28px; } 6% { --tw-s: 28px; } 94% { --tw-e: 28px; } 100% { --tw-s: 28px; --tw-e: 0px; } }
+@media (max-width: 47.99rem) {
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) table { min-width: 0; width: max-content; max-width: none; }
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) :is(th, td) { vertical-align: top; padding: 0.75rem 0.875rem; font-size: 0.9375rem; line-height: 1.5; }
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) thead th { vertical-align: bottom; font-size: max(0.75rem, 12px); line-height: 1.4; }
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) tbody th { width: 9.5rem; min-width: 9.5rem; }
+  :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) td { width: 13.5rem; min-width: 13.5rem; }
+  .rpage .table-wrap td:nth-child(2) { width: auto; min-width: 6.5rem; white-space: nowrap; }
+  @supports (animation-timeline: scroll()) {
+    :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) {
+      mask-image: linear-gradient(to right, transparent, #000 var(--tw-s), #000 calc(100% - var(--tw-e)), transparent);
+      /* Tied to the scroll position, not to time, so it stays on with reduced motion (the global reduced-motion rules
+         switch every animation off with !important, hence the !important here). */
+      animation: tw-edges linear both !important; animation-timeline: scroll(self inline) !important;
+    }
+    /* While focused, the whole region and its focus ring stay fully visible. */
+    :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap):focus-visible { mask-image: none; }
+  }
+}
+/* /methodology: the page behind it matches the dark ground (no white strip on overscroll). */
+html:not([data-pref="light"]):has(.methodology-page) { background: #0e110f; }
