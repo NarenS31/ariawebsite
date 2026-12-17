@@ -97,3 +97,40 @@
 .prac__q { font-size: 1.05rem; margin: .4rem 0 .2rem; }
 .prac__receipt pre { overflow-wrap: anywhere; }
 .prac__challenge { border: 2px solid var(--ink); border-radius: 12px; padding: .8rem 1rem; background: var(--gold); margin: 1rem 0; } .prac__challenge p { margin: .3rem 0; }
+
+/* ---------- Remodel 2026-12 (phase 4): same light, fast tool; new type, press feedback, softer edges, 12px minimum ---------- */
+.prac { --edge: #8a877b; /* 3.6:1 on white: input borders stay visible (WCAG 1.4.11) */ --soft: #e2dfd4; letter-spacing: 0.005em; }
+.prac h1 { font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
+.prac h2 { font-weight: 650; letter-spacing: -0.01em; }
+.prac__eyebrow, .prac__hudlabel, .prac__stage { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.1em; font-size: 0.75rem; }
+.prac__you, .prac kbd { font-family: var(--font-mono); }
+
+/* Buttons: the press shows on pointer-down (apple-design), no bounce. Gold marks the main action, as on the rest of the site. */
+.prac button { transition: transform 100ms ease-out, background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); border-color: var(--edge); }
+.prac button:not(:disabled):hover { background-color: #f7f5ef; border-color: #20211d; }
+.prac button:not(:disabled):active { transform: scale(0.97); }
+.prac button.prac__primary { background: var(--brand-gold); border-color: var(--brand-gold); color: #1a1608; font-weight: 600; }
+.prac button.prac__primary:not(:disabled):hover { background: color-mix(in oklab, var(--brand-gold) 88%, white); border-color: var(--brand-gold); }
+.prac button.prac__primary:disabled { opacity: 0.4; }
+.prac button[aria-pressed="true"], .prac button[aria-pressed="true"]:hover { background: #20211d; border-color: #20211d; color: #f7f5ef; }
+.prac .prac__link, .prac .prac__link:hover { border: 0; background: none; }
+.prac .prac__list button { border-color: var(--soft); border-radius: 12px; padding: 0.75rem 1rem; }
+.prac .prac__list button:not(:disabled):hover { border-color: #20211d; background: #fbfaf6; }
+
+/* Fields and drop zone: lighter edges, ink on focus. */
+.prac textarea, .prac input[readonly] { border-color: var(--edge); border-radius: 12px; transition: border-color 150ms var(--ease-out); }
+.prac textarea:hover { border-color: #20211d; }
+.prac__drop { border: 1.5px dashed var(--edge); border-radius: 16px; background: #fbfaf6; padding: 1.5rem 1rem; transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+.prac__drop--over { border-color: var(--brand-gold); background: #fdf3cc; }
+
+/* Cards: one radius family (12 / 16), soft borders instead of 2px ink. */
+.prac__line, .prac__receipt, .prac__twin { border-radius: 12px; }
+.prac__hud, .prac__replay, .prac__challenge { border-width: 1px; border-color: var(--soft); border-radius: 16px; }
+.prac__hud--s1, .prac__challenge { border-color: color-mix(in oklab, var(--brand-gold) 60%, #20211d); }
+.prac__problem, .prac__tiles div { border-radius: 12px; }
+.prac__tiles dd { font-family: var(--font-mono); font-weight: 600; }
+
+/* 12px minimum (these were 10.9–11.5px). */
+.prac__ladder li, .prac__ladder small, .prac__chip, .prac__q .prac__src, .prac__small, .prac__badge2 { font-size: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) { .prac button:not(:disabled):active { transform: none; } }

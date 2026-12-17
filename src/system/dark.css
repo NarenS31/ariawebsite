@@ -1,0 +1,347 @@
+/* Dark theme for marketing pages (data-theme="dark"), remodel 2026-12. The older stylesheets read their colours from
+   variables, so most of them turn dark by remapping those variables here; the rest are the few hard-coded backgrounds. */
+
+[data-theme="dark"] {
+  /* v2.css */
+  --v2-ink: var(--brand-paper);
+  --v2-ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --v2-muted: color-mix(in oklab, var(--brand-paper) 60%, transparent);
+  --v2-white: transparent;
+  --v2-warm: transparent;
+  --v2-tint: transparent;
+  --v2-rule: color-mix(in oklab, var(--brand-paper) 14%, transparent);
+  --v2-rule-soft: color-mix(in oklab, var(--brand-paper) 8%, transparent);
+  --v2-focus: var(--brand-gold);
+  /* site.css */
+  --ink: var(--brand-paper);
+  --ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --muted: color-mix(in oklab, var(--brand-paper) 60%, transparent);
+  --rule: color-mix(in oklab, var(--brand-paper) 14%, transparent);
+  /* hallmark.css / editorial.css */
+  --color-ink: var(--brand-paper);
+  --color-ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --color-paper: var(--brand-night);
+  --color-paper-2: var(--brand-night-2);
+  --color-rule: color-mix(in oklab, var(--brand-paper) 14%, transparent);
+  --color-rule-dark: color-mix(in oklab, var(--brand-paper) 22%, transparent);
+  --color-overlay: color-mix(in oklab, var(--brand-night) 72%, transparent);
+  min-height: 100vh;
+}
+.sys-glow--fixed { position: fixed; }
+
+/* Header: frosted glass over the scene. */
+[data-theme="dark"] .site-nav {
+  background: color-mix(in oklab, var(--brand-night) 94%, transparent);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  border-block-end: 1px solid var(--line);
+}
+[data-theme="dark"] .nav-links a, [data-theme="dark"] .menu-button { color: var(--fg); }
+[data-theme="dark"] .menu-button { background: var(--glass); border-color: var(--glass-line); }
+[data-theme="dark"] .mobile-menu { background: var(--bg-2); border: 1px solid var(--glass-line); }
+[data-theme="dark"] .mobile-menu a { color: var(--fg); }
+
+/* Hero */
+[data-theme="dark"] .start { background: transparent; color: var(--fg); padding-bottom: var(--s-10); }
+[data-theme="dark"] .start h1 { font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem); line-height: 1.06; letter-spacing: -0.02em; font-weight: 650; max-width: 16ch; }
+[data-theme="dark"] .start .start__label { font-family: var(--font-mono); font-weight: 500; font-size: var(--t-label); letter-spacing: 0.1em; color: var(--brand-gold); }
+[data-theme="dark"] .start .start__sub { color: var(--fg-2); font-size: var(--t-lead); }
+[data-theme="dark"] .start__research a { color: var(--fg); }
+[data-theme="dark"] .start__shot img {
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  padding: var(--s-1);
+  background: var(--glass);
+  box-shadow: 0 40px 120px -40px color-mix(in oklab, var(--brand-gold) 30%, transparent), 0 24px 64px -24px rgb(0 0 0 / 0.7);
+}
+.sys-tilt { transform-style: preserve-3d; will-change: transform; } /* moved every frame by HeroTilt, no CSS transition lag */
+
+/* Trust row: glass chips */
+[data-theme="dark"] .trust { background: transparent; border-block: 1px solid var(--line); }
+[data-theme="dark"] .trust__row li { color: var(--fg); font-weight: 500; }
+
+/* Sections: no flat bands, the glow shows through */
+[data-theme="dark"] .v2 .band { background: transparent; }
+[data-theme="dark"] .v2 .eyebrow { font-family: var(--font-mono); font-weight: 500; font-size: var(--t-label); letter-spacing: 0.1em; color: var(--brand-gold); }
+[data-theme="dark"] .v2 h2 { font-weight: 650; letter-spacing: -0.015em; }
+[data-theme="dark"] .v2 .home-steps li,
+[data-theme="dark"] .v2 .home-cards a {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--brand-paper) 8%, transparent);
+  transition: border-color var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out);
+}
+[data-theme="dark"] .v2 .home-cards a:hover { border-color: color-mix(in oklab, var(--brand-gold) 45%, transparent); background: color-mix(in oklab, var(--brand-paper) 9%, transparent); }
+[data-theme="dark"] .v2 .home-steps__shot { background: color-mix(in oklab, var(--brand-paper) 94%, transparent); border-bottom: 0; }
+[data-theme="dark"] .v2 .home-steps__n { background: var(--brand-gold); color: #1a1608; font-family: var(--font-mono); }
+[data-theme="dark"] .home-shot img { border-color: var(--glass-line); border-radius: var(--radius-lg); box-shadow: 0 24px 64px -24px rgb(0 0 0 / 0.7); }
+[data-theme="dark"] .v2 .start__btn--primary { color: #1a1608; background: var(--brand-gold); border-color: var(--brand-gold); }
+[data-theme="dark"] kbd { color: var(--fg); background: var(--glass); border-color: var(--glass-line); }
+
+/* Footer */
+[data-theme="dark"] footer { background: transparent; border-top: 1px solid var(--line); }
+[data-theme="dark"] footer .footer-group a { color: var(--fg-2); }
+[data-theme="dark"] footer .footer-group a:hover { color: var(--fg); }
+
+/* ---------- Preloader ---------- */
+.sys-pre {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-3);
+  background: var(--brand-night);
+  color: var(--brand-paper);
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 700ms var(--ease-in-out), opacity 700ms var(--ease-out);
+  animation: sys-pre-failsafe 0s 4s forwards; /* never strand the page if scripts fail */
+}
+.pre-done .sys-pre:not(.sys-pre--out) { display: none; }
+.sys-pre--out { clip-path: circle(0% at 50% 50%); opacity: 0; pointer-events: none; }
+.sys-pre__mark { width: 72px; height: 72px; overflow: visible; }
+.sys-pre__a { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
+.sys-pre__bar { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.7) / 0.3, 1)); }
+.sys-pre__n { font-size: 1.5rem; letter-spacing: 0.12em; color: color-mix(in oklab, var(--brand-paper) 72%, transparent); }
+@keyframes sys-pre-failsafe { to { visibility: hidden; opacity: 0; } }
+/* Hold the hero's blur-in until the preloader hands over. */
+.pre-run .sys-blur-word { animation-play-state: paused; }
+
+/* ---------- Live ARIA-Pace scene ---------- */
+.home-scene__grid { display: grid; gap: var(--s-6); align-items: center; }
+@media (min-width: 64rem) { .home-scene__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.home-scene .sechead { margin-bottom: 0; }
+.home-scene__title { margin: var(--s-3) 0 var(--s-1); font-family: var(--font-mono); font-size: var(--t-small); color: var(--fg); }
+.pscene { padding: var(--s-3); }
+.pscene__chart { display: block; width: 100%; height: auto; overflow: visible; }
+.pscene__window { fill: color-mix(in oklab, var(--brand-paper) 4%, transparent); stroke: color-mix(in oklab, var(--brand-paper) 10%, transparent); stroke-dasharray: 3 5; }
+.pscene__tau { stroke: var(--brand-gold); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.8; }
+.pscene__taulabel { fill: var(--brand-gold); font: 500 12px var(--font-mono); }
+.pscene__line { fill: none; stroke: var(--brand-blue); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.pscene__dot { fill: var(--brand-night); stroke: var(--brand-blue); stroke-width: 2.5; animation: pscene-pop var(--dur-base) var(--ease-out) both; }
+.pscene__dot.is-hint { fill: var(--brand-gold); stroke: var(--brand-gold); filter: drop-shadow(0 0 10px color-mix(in oklab, var(--brand-gold) 70%, transparent)); }
+@keyframes pscene-pop { from { opacity: 0; } }
+.pscene__steps { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-1); margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+.pscene__step {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: var(--s-1) 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  opacity: 0.25;
+  transition: opacity var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out);
+}
+.pscene__step.is-on { opacity: 1; }
+.pscene__mark { font: 600 1rem/1 var(--font-mono); }
+.pscene__step.is-right .pscene__mark { color: color-mix(in oklab, var(--brand-paper) 80%, transparent); }
+.pscene__step.is-wrong .pscene__mark { color: var(--brand-red); }
+.pscene__risk { font-size: var(--t-label); color: var(--fg-3); }
+.pscene__bar { width: 60%; height: 4px; border-radius: 2px; background: var(--line); transform-origin: left; transform: scaleX(0.3); transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); }
+.pscene__step.is-on.is-hint { border-color: color-mix(in oklab, var(--brand-gold) 55%, transparent); background: color-mix(in oklab, var(--brand-gold) 8%, transparent); }
+.pscene__step.is-on.is-hint .pscene__bar { background: var(--brand-gold); transform: scaleX(1); box-shadow: 0 0 12px color-mix(in oklab, var(--brand-gold) 70%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-pre { display: none; }
+  .sys-tilt, .pscene__step, .pscene__bar { transition: none; }
+  .pscene__dot { animation: none; }
+}
+@media (max-width: 35rem) { .start--dark .start__cta .sys-btn { flex: 1 1 100%; } }
+
+/* ---------- Phase 3: older content pages on dark ---------- */
+[data-theme="dark"] {
+  --color-muted: color-mix(in oklab, var(--brand-paper) 62%, transparent);
+  --color-paper-cyan: color-mix(in oklab, var(--brand-blue) 10%, var(--brand-night));
+  --color-paper-coral: color-mix(in oklab, var(--brand-red) 10%, var(--brand-night));
+  --color-paper-mint: color-mix(in oklab, #5fd19a 9%, var(--brand-night));
+  --color-whiteboard: var(--brand-night-2);
+  --color-on-dark: var(--brand-paper);
+  --color-shadow: rgb(0 0 0 / 0.5);
+  --color-shadow-soft: rgb(0 0 0 / 0.3);
+  --v2-yellow-soft: color-mix(in oklab, var(--brand-gold) 14%, var(--brand-night));
+  --v2-yellow-deep: var(--brand-gold);
+  --color-accent-ink: #1a1608;
+}
+
+/* Light boxes that were hard-coded white or cream become glass. */
+[data-theme="dark"] :is(.research-product, .results-sheet, .method-summary, .methodology-next, .watched-card, .privacy-note,
+  .feedback-questions, .question-card, .thought-playground, .sbx__pane, .sbx__inspect, .callout, .tl__card--now, .code--bib) {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  color: var(--fg);
+  box-shadow: none;
+}
+[data-theme="dark"] :is(.tl__card--now, .callout, .sbx__pane--accent) { border-color: color-mix(in oklab, var(--brand-gold) 50%, transparent); }
+[data-theme="dark"] .is-current, [data-theme="dark"] .sbx__count, [data-theme="dark"] .v2 .num,
+[data-theme="dark"] .v2 th, [data-theme="dark"] .v2 td { background-color: transparent; }
+[data-theme="dark"] .help-model { background: var(--color-paper-cyan); }
+[data-theme="dark"] :is(.sbx button, .sbx select, .sbx__tabs button) { color: var(--fg); background: var(--glass); border-color: var(--glass-line); }
+[data-theme="dark"] :is(.sbx button[aria-selected="true"], .sbx .on) { color: #1a1608; background: var(--brand-gold); border-color: var(--brand-gold); }
+
+/* Things that were "ink" (dark) buttons and badges: now gold with dark text. Gold surfaces always carry dark text. */
+[data-theme="dark"] :is(.btn--ink, .v2 .btn2--ink) { color: #1a1608; background: var(--brand-gold); border-color: var(--brand-gold); }
+[data-theme="dark"] .joincard--ink { background: var(--glass); color: var(--fg); border: 1px solid var(--glass-line); }
+[data-theme="dark"] :is(.v2 .pipeline__n, .pill--current, .tl__node--current, .joincard--yellow, .btn--ink, .v2 .btn2--ink) { color: #1a1608; }
+[data-theme="dark"] .joincard--yellow :is(h3, p, a) { color: #1a1608; }
+[data-theme="dark"] .v2 .pipeline__n { border-color: var(--brand-gold); }
+[data-theme="dark"] .value-number { color: var(--fg); }
+[data-theme="dark"] { --color-paper-3: var(--brand-night-2); }
+[data-theme="dark"] :is(.workflow-throughline, .methodology-status, .methodology-table-wrap) { background: var(--glass); border-color: var(--glass-line); color: var(--fg); }
+[data-theme="dark"] .kicker { color: var(--link); }
+/* Inverted ("white on ink") pieces from v2.css: the variables they used are transparent on dark, so set them directly. */
+[data-theme="dark"] .v2 .pacehero h1 { color: var(--fg); }
+[data-theme="dark"] .v2 .band--dark { background: var(--bg-2); color: var(--fg); }
+[data-theme="dark"] .v2 .textlink--on-dark { color: var(--fg); }
+[data-theme="dark"] :is(.pill--complete, .tl__node--complete) { color: var(--brand-night); background: var(--brand-paper); border-color: var(--brand-paper); }
+/* v2.css draws 2px ink outlines; on dark they read as heavy white frames, so cards and boxes get the glass edge instead.
+   Table rules, list dividers and the small pills keep their light line. */
+[data-theme="dark"] :is(.v2 .definition, .v2 .pipeline li, .v2 .figure__plot, .v2 .note, .v2 .miniphases li, .tl__card, .v2 .person, .shot, .paper-meta > div) {
+  border-color: var(--glass-line);
+  background-color: var(--glass);
+}
+[data-theme="dark"] .tl__card--now { border-color: color-mix(in oklab, var(--brand-gold) 50%, transparent); }
+[data-theme="dark"] :is(.v2 .limits li, .v2 .reasons li, .v2 .table tbody tr:last-child > *, .v2 .table thead th) { border-color: var(--line); }
+
+/* ---------- Phase 5 check-up fixes ---------- */
+/* The audit chart is a light image, so its panel stays white; its caption and the key box keep dark text. */
+[data-theme="dark"] .sbx__audit { background: #fff; border-color: transparent; }
+[data-theme="dark"] .sbx__audit figcaption, [data-theme="dark"] .sbx__audit figcaption * { color: #3a3b35; }
+[data-theme="dark"] .sbx__keyval { background: var(--glass); color: var(--fg); }
+/* Pace scene: steps not yet played show an outline only, not faded text (axe: contrast). */
+.pscene__step { opacity: 1; border-color: color-mix(in oklab, var(--brand-paper) 8%, transparent); }
+.pscene__step:not(.is-on) :is(.pscene__mark, .pscene__risk) { visibility: hidden; }
+.pscene__step.is-on { border-color: var(--line); }
+.pscene__risk { color: var(--fg-2); }
+[data-theme="dark"] .question-card > span { color: var(--link); }
+[data-theme="dark"] :is(.nav-links a, .menu-button, .mobile-menu a, footer a, .start__research a):focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 3px; }
+[data-theme="dark"] .mobile-menu span { color: var(--brand-gold); font-family: var(--font-mono); }
+@media (max-width: 64rem) { [data-theme="dark"] .site-nav { background: color-mix(in oklab, var(--brand-night) 98%, transparent); } }
+
+/* ---------- Round 2: 3D mark behind the hero screenshot ---------- */
+.start__stage { position: relative; min-width: 0; isolation: isolate; }
+.hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; touch-action: none; opacity: 0; transition: opacity 1200ms var(--ease-out); }
+.hero3d.is-live { opacity: 1; }
+.hero3d canvas { display: block; width: 100%; height: 100%; }
+
+/* ---------- Round 3: scroll transitions (CSS scroll-driven animations; browsers without them show everything still) ----------
+   Pictures open from a cropped, slightly zoomed frame into place as they enter the screen; cards and figures rise out of a blur.
+   Each runs over the element's own entry into view, so it plays forward on the way down and never blocks reading. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] :is(.home-steps__shot, .home-shot) {
+      animation: sys-pic-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 280px;
+    }
+    [data-theme="dark"] :is(.home-steps__shot img, .home-shot img) {
+      animation: sys-pic-zoom linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+    [data-theme="dark"] :is(.home-steps > li, .home-cards > li, .tl__card, .joincard, .pscene, .question-card,
+      .watched-card, .v2 .pipeline li, .research-product, .results-sheet, .sbx__audit, .trust__row > li) {
+      animation: sys-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 160px;
+    }
+  }
+}
+@keyframes sys-pic-open { from { clip-path: inset(14% 10% 14% 10% round var(--radius-lg)); opacity: 0.3; } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; } }
+@keyframes sys-pic-zoom { from { transform: scale(1.12); filter: brightness(0.7); } to { transform: none; filter: none; } }
+@keyframes sys-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* Hero screenshot: opens from the centre once the preloader hands over (paused while it runs). */
+@media (prefers-reduced-motion: no-preference) {
+  .start--dark .start__shot img { animation: sys-hero-open 1100ms var(--ease-out) 150ms both; }
+  .pre-run .start--dark .start__shot img { animation-play-state: paused; }
+}
+@keyframes sys-hero-open { from { clip-path: inset(30% 22% 30% 22% round var(--radius-lg)); opacity: 0; transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; transform: none; } }
+
+/* ---------- Team page: calmer, more formal cards (photo inset in the card, even 8-point spacing) ---------- */
+[data-theme="dark"] .team-page .team-head { padding-bottom: var(--s-4); }
+[data-theme="dark"] .team-page .team-head h1 { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); font-weight: 650; letter-spacing: -0.02em; margin: var(--s-1) 0 var(--s-2); }
+[data-theme="dark"] .team-page .team-head .lede { max-width: 40rem; font-size: var(--t-lead); color: var(--fg-2); }
+[data-theme="dark"] .team-page .people { max-width: 52rem; gap: var(--s-4); }
+[data-theme="dark"] .team-page .person {
+  padding: var(--s-2);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  background: var(--glass);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--brand-paper) 8%, transparent), 0 32px 64px -40px rgb(0 0 0 / 0.8);
+}
+[data-theme="dark"] .team-page .person__photo { aspect-ratio: 4 / 5; border: 0; border-radius: calc(var(--radius-lg) - var(--s-2) + 4px); overflow: hidden; background: var(--bg-2); }
+[data-theme="dark"] .team-page .person__body { padding: var(--s-3) var(--s-1) var(--s-1); gap: 0; }
+[data-theme="dark"] .team-page .person h2 { font-size: var(--t-h3); font-weight: 650; letter-spacing: -0.01em; margin: 0 0 var(--s-1); }
+[data-theme="dark"] .team-page .person__role { margin: 0; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-gold); }
+[data-theme="dark"] .team-page .person__school { margin: var(--s-1) 0 0; color: var(--fg-2); }
+[data-theme="dark"] .team-page .person__paper { margin: var(--s-3) 0 0; padding-top: var(--s-2); border-top: 1px solid var(--line); width: 100%; font-size: var(--t-small); color: var(--fg-2); }
+[data-theme="dark"] .team-page .person .textlink { margin-top: var(--s-2); font-size: var(--t-small); }
+[data-theme="dark"] .team-page .team-join { margin-block: var(--s-4) var(--s-8); }
+@media (max-width: 40rem) { [data-theme="dark"] .team-page .person__photo { aspect-ratio: 1 / 1; } }
+
+/* ---------- Home: scroll-pinned ARIA-Pace story (wide, tall screens; full motion only) ----------
+   The section is tall; its content sticks under the header while the reader scrolls through the eight tries.
+   The query must match PIN_QUERY in src/system/PaceScene.tsx. Elsewhere it is an ordinary section. */
+@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  [data-theme="dark"] .v2 .home-scene--pin { height: calc(100vh + 8 * 22vh); padding-block: 0; }
+  .home-scene--pin .home-scene__stick {
+    position: sticky; top: var(--banner-height, 4rem);
+    height: calc(100vh - var(--banner-height, 4rem));
+    display: grid; align-content: center;
+  }
+}
+
+/* ---------- Pace: 3D risk landscape (src/system/Pace3D.tsx) ---------- */
+.pace3d { display: grid; gap: var(--s-2); }
+.pace3d__stage { position: relative; aspect-ratio: 4 / 3; width: 100%; border-radius: var(--radius-md); cursor: grab; touch-action: pan-y; outline-offset: 4px;
+  background: radial-gradient(80% 70% at 50% 60%, color-mix(in oklab, var(--brand-blue) 10%, transparent), transparent 70%); }
+.pace3d__stage.is-grabbing { cursor: grabbing; }
+.pace3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pace3d__key { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin: 0; padding: 0; list-style: none; font: 500 var(--t-label)/1.4 var(--font-mono); color: var(--fg-2); }
+.pace3d__key li { display: inline-flex; align-items: center; gap: 0.5em; }
+.pace3d__key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.pace3d__key .k-ridge { background: var(--brand-blue); }
+.pace3d__key .k-quiet { background: color-mix(in oklab, var(--brand-gold) 45%, transparent); outline: 1px solid var(--brand-gold); }
+.pace3d__key .k-plane { background: color-mix(in oklab, var(--brand-paper) 10%, transparent); outline: 1px solid color-mix(in oklab, var(--brand-paper) 30%, transparent); }
+.pace3d__key .k-hint { background: var(--brand-gold); border-radius: 50%; }
+.pace3d__key .k-held { background: var(--brand-red); border-radius: 50%; }
+.pace3d__key .k-right { background: var(--brand-paper); border-radius: 50%; }
+@media (min-width: 64rem) { .pace3d__stage { aspect-ratio: 16 / 10; } }
+
+
+/* ---------- Pace charts draw themselves as they scroll in (CSS scroll-driven; static elsewhere) ----------
+   Axes, grid and ticks stay put so the chart is never empty; curves and whiskers trace in, points appear,
+   then labels fade up. Driven by each figure's own position on screen, so it reverses if you scroll back. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] .v2 .figure__plot { view-timeline-name: --fig; }
+    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve--risk, .fig__whisker, .fig__leader) {
+      stroke-dasharray: 2400; animation: sys-fig-draw linear both; animation-timeline: --fig; animation-range: entry 10% entry 520px;
+    }
+    [data-theme="dark"] .v2 .figure__plot .fig__pt {
+      transform-box: fill-box; transform-origin: center;
+      animation: sys-fig-pop linear both; animation-timeline: --fig; animation-range: entry 160px entry 560px;
+    }
+    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve:not(.fig__curve--risk), .fig__thr, .fig__pt-label, .fig__pt-sub, .fig__note, .fig__chip-text, .fig__better, .fig__later, .fig__wait) {
+      animation: sys-fig-fade linear both; animation-timeline: --fig; animation-range: entry 320px entry 640px;
+    }
+  }
+}
+@keyframes sys-fig-draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
+@keyframes sys-fig-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes sys-fig-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Team cards lean toward the pointer (HeroTilt) with a soft light following it (.sys-lit). */
+.team-page .people__item { list-style: none; min-width: 0; perspective: 1400px; }
+[data-theme="dark"] .team-page .person.sys-lit::before { z-index: 1; border-radius: inherit;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 30%), color-mix(in oklab, var(--brand-paper) 10%, transparent), transparent 65%); }
+
+/* The 3D mark can be grabbed once it is live (desktop with WebGL only); before that it never blocks clicks. */
+.hero3d.is-live { pointer-events: auto; cursor: grab; }
+.hero3d.is-grabbing { cursor: grabbing; }
+@media (max-width: 63.99rem) { .hero3d { display: none; } }
+.notfound { min-height: 70vh; display: grid; align-content: center; gap: var(--s-3); padding-block: calc(var(--banner-height, 4rem) + var(--s-8)) var(--s-8); }
+.notfound .sys-label { color: var(--brand-gold); }
+.notfound__go { display: flex; flex-wrap: wrap; gap: var(--s-2); }

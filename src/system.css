@@ -1,0 +1,335 @@
+/* ARIA design system, remodel 2026-12 (hybrid direction). See docs/brand-foundation.md.
+   Loaded last. Light stays the default so /practice and /study look as they did; marketing pages opt in
+   to the dark look with data-theme="dark" on their root element. Rules: 8-point spacing, 12px minimum
+   text, no bounce in any easing, gold only for the hint and primary actions. Checked by npm run check:design. */
+
+:root {
+  /* Fonts (app/layout.tsx): Plus Jakarta Sans for text and headings, Geist Mono for labels and numbers, Geist Pixel for big figures. */
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-pixel: var(--font-geist-pixel-square), var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Brand colours (hex, from the brand foundation). */
+  --brand-night: #0e110f;
+  --brand-night-2: #151916;
+  --brand-paper: #f3f1ea;
+  --brand-gold: #efb928;
+  --brand-gold-deep: #c99412;
+  --brand-blue: #4c8df0;
+  --brand-red: #f0605a;
+
+  /* 8-point spacing. */
+  --s-1: 0.5rem;   /* 8 */
+  --s-2: 1rem;     /* 16 */
+  --s-3: 1.5rem;   /* 24 */
+  --s-4: 2rem;     /* 32 */
+  --s-5: 2.5rem;   /* 40 */
+  --s-6: 3rem;     /* 48 */
+  --s-8: 4rem;     /* 64 */
+  --s-10: 5rem;    /* 80 */
+  --s-12: 6rem;    /* 96 */
+  --s-16: 8rem;    /* 128 */
+
+  /* Type scale. Nothing smaller than 12px. */
+  --t-label: 0.75rem;   /* 12, mono labels */
+  --t-small: 0.875rem;  /* 14 */
+  --t-body: 1.0625rem;  /* 17 */
+  --t-lead: 1.25rem;    /* 20 */
+  --t-h3: 1.5rem;       /* 24 */
+  --t-h2: clamp(2rem, 1.4rem + 2vw, 3rem);
+  --t-h1: clamp(2.75rem, 1.6rem + 4.4vw, 5.5rem);
+  --text-xs: 0.75rem;   /* lifts the old 11.5px size to 12px everywhere */
+
+  /* Motion: critically damped, no overshoot (apple-design). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 100ms;
+  --dur-quick: 200ms;
+  --dur-base: 420ms;
+  --dur-slow: 800ms;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}
+
+/* ---------- Dark theme (marketing pages) ---------- */
+[data-theme="dark"] {
+  --bg: var(--brand-night);
+  --bg-2: var(--brand-night-2);
+  --fg: var(--brand-paper);
+  --fg-2: color-mix(in oklab, var(--brand-paper) 72%, transparent);
+  --fg-3: color-mix(in oklab, var(--brand-paper) 56%, transparent);
+  --line: color-mix(in oklab, var(--brand-paper) 12%, transparent);
+  --glass: color-mix(in oklab, var(--brand-paper) 6%, transparent);
+  --glass-line: color-mix(in oklab, var(--brand-paper) 14%, transparent);
+  --link: #8cb6f7;
+  --focus: var(--brand-gold);
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+/* Soft glows and grain instead of flat colour. */
+.sys-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(42rem 28rem at 82% -6%, color-mix(in oklab, var(--brand-gold) 16%, transparent), transparent 70%),
+    radial-gradient(46rem 32rem at -8% 92%, color-mix(in oklab, var(--brand-blue) 14%, transparent), transparent 70%);
+}
+.sys-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Type ---------- */
+.sys-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fg-3, #5c5d55);
+}
+.sys-h1, .sys-h2, .sys-h3 { font-family: var(--font-display); font-weight: 650; letter-spacing: -0.025em; text-wrap: balance; margin: 0; }
+.sys-h1 { font-size: var(--t-h1); line-height: 1.02; letter-spacing: -0.035em; }
+.sys-h2 { font-size: var(--t-h2); line-height: 1.08; }
+.sys-h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.015em; }
+.sys-lead { font-size: var(--t-lead); line-height: 1.5; color: var(--fg-2, #4a4b44); max-width: 38rem; text-wrap: pretty; }
+.sys-num { font-family: var(--font-pixel); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+/* Word-by-word blur-in (BlurIn component). Static when reduced motion is on. */
+.sys-blur-word {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.25em);
+  animation: sys-blur-in var(--dur-slow) var(--ease-out) forwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+@keyframes sys-blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
+
+/* ---------- Surfaces ---------- */
+.sys-glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--brand-paper) 10%, transparent), 0 24px 64px -32px rgb(0 0 0 / 0.6);
+}
+/* Light that follows the pointer (set --mx/--my from JS via usePointerLight). */
+.sys-lit { position: relative; overflow: hidden; }
+.sys-lit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklab, var(--brand-paper) 9%, transparent), transparent 60%);
+}
+.sys-lit:hover::before { opacity: 1; }
+
+/* ---------- Buttons: feedback on press, never a scale bounce ---------- */
+.sys-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  min-height: 48px;
+  padding: 0 var(--s-3);
+  font: 600 1rem/1 var(--font-body);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--dur-press) ease-out, background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+.sys-btn:active { transform: scale(0.97); }
+.sys-btn--gold { color: #1a1608; background: var(--brand-gold); }
+.sys-btn--gold:hover { background: color-mix(in oklab, var(--brand-gold) 88%, white); }
+.sys-btn--ghost { color: var(--fg, #20211d); border-color: var(--glass-line, #20211d); background: transparent; }
+.sys-btn--ghost:hover { background: var(--glass, #f7f5ef); }
+[data-theme="dark"] :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Layout helper on the 8-point grid. */
+.sys-wrap { width: min(100% - 2 * var(--s-3), 76rem); margin-inline: auto; }
+.sys-section { padding-block: var(--s-12); }
+@media (max-width: 640px) { .sys-section { padding-block: var(--s-8); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-blur-word { animation: none; opacity: 1; filter: none; transform: none; }
+  .sys-btn, .sys-lit::before { transition: none; }
+  .sys-btn:active { transform: none; }
+}
+
+/* Logo sub-label: 12px minimum (was 11px). */
+.aria-logo__sub { font-size: var(--t-label); }
+[data-theme="dark"] .aria-logo__sub { color: var(--fg-3); border-inline-start-color: var(--line); }
+
+/* The older stylesheets colour every heading with the light-theme ink; on dark pages text inherits --fg instead. */
+[data-theme="dark"] :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, figcaption, strong) { color: inherit; }
+[data-theme="dark"] .sys-label { color: var(--fg-3); }
+[data-theme="dark"] .sys-lead { color: var(--fg-2); }
+[data-theme="dark"] a:not(.sys-btn) { color: var(--link); }
+
+/* Wordmark tone follows the theme. */
+.aria-logo__img--dark { display: none !important; }
+[data-theme="dark"] .aria-logo__img--light { display: none !important; }
+[data-theme="dark"] .aria-logo__img--dark { display: block !important; }
+
+/* 12px minimum for the small mono pills (were 11.2px). */
+.pill { font-size: var(--t-label); }
+
+/* Plus Jakarta Sans tracking: its letters sit close, so body text gets a touch of air and headings only a light squeeze. */
+body { letter-spacing: 0.005em; }
+:is(h1, h2, h3) { letter-spacing: -0.015em; }
+.sys-h1 { letter-spacing: -0.02em; }
+.sys-h2, .sys-h3 { letter-spacing: -0.01em; }
+
+/* Odometer (src/system/Odometer.tsx): each digit is a 0–9 strip moved by --n. */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo__digit { display: inline-block; height: 1em; overflow: hidden; line-height: 1; }
+.odo__strip { display: flex; flex-direction: column; transform: translateY(calc(var(--n, 0) * -1em)); }
+.odo__strip > span { height: 1em; line-height: 1; }
+.odo__sym { line-height: 1; }
+.odo--rolling .odo__strip { transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--k, 0) * 60ms); }
+@media (prefers-reduced-motion: reduce) { .odo .odo__strip { transition: none; } }
+
+/* Visually hidden, still read by screen readers. */
+.sys-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Letter-by-letter headings (src/system/LetterIn.tsx). */
+.letterin__word { display: inline-block; white-space: nowrap; }
+.letterin__c { display: inline-block; }
+.letterin--armed .letterin__c { opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+.letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step, 16ms)); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+
+/* Page transitions: the old page lifts away and softens, the new one rises into place out of a blur. Browsers with
+   cross-document View Transitions (Chrome, Edge, Safari 18.2+) animate; others just navigate. The header holds still. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root) { animation: 180ms var(--ease-in-out) both sys-vt-out; }
+::view-transition-new(root) { animation: 340ms var(--ease-out) both sys-vt-in; }
+@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); filter: blur(6px); } }
+@keyframes sys-vt-in { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ---------- Site footer (Apple-style structure): footnotes, directory, about line, legal bar ---------- */
+.sitefoot {
+  --sf-bg: #f5f4ef; --sf-fg: #1d1d1b; --sf-2: #55564f; --sf-3: #6e6f67; --sf-line: #d8d6cc;
+  background: var(--sf-bg); color: var(--sf-2); border-top: 1px solid var(--sf-line);
+  font-size: var(--t-label); line-height: 1.5; letter-spacing: 0.01em;
+}
+[data-theme="dark"] .sitefoot {
+  --sf-bg: transparent; --sf-fg: var(--brand-paper);
+  --sf-2: color-mix(in oklab, var(--brand-paper) 66%, transparent);
+  --sf-3: color-mix(in oklab, var(--brand-paper) 56%, transparent);
+  --sf-line: color-mix(in oklab, var(--brand-paper) 12%, transparent);
+}
+footer.sitefoot .sitefoot__in { display: block; max-width: 980px; margin-inline: auto; padding: var(--s-5) var(--s-3) var(--s-3); }
+.sitefoot__notes { margin: 0; padding: var(--s-2) 0; border-top: 1px solid var(--sf-line); color: var(--sf-3); max-width: 62rem; }
+.sitefoot__notes sup { font-family: var(--font-mono); font-size: var(--t-label); line-height: 0; vertical-align: 0.35em; margin-right: 0.15em; }
+.sitefoot__dir { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s-1) var(--s-5); padding: var(--s-3) 0; }
+footer.sitefoot .sitefoot__mark { flex: 1 1 auto; align-self: center; grid-column: auto; grid-row: auto; }
+.sitefoot__group summary {
+  display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; cursor: pointer; list-style: none;
+  color: var(--sf-fg); font-weight: 600; font-size: var(--t-small);
+}
+.sitefoot__group summary::-webkit-details-marker { display: none; }
+.sitefoot__group summary::after { content: ""; width: 0.45em; height: 0.45em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-0.15em) rotate(45deg); transition: transform var(--dur-quick) var(--ease-out); }
+.sitefoot__group[open] summary::after { transform: translateY(0.1em) rotate(-135deg); }
+.sitefoot__group summary:hover { color: var(--sf-fg); text-decoration: underline; text-underline-offset: 3px; }
+.sitefoot__group .footer-group { padding: 0 0 var(--s-1); }
+.sitefoot__about { margin: 0; padding: var(--s-2) 0; border-top: 1px solid var(--sf-line); color: var(--sf-3); }
+.sitefoot__legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); padding: var(--s-2) 0 var(--s-1); border-top: 1px solid var(--sf-line); }
+.sitefoot__copy, .sitefoot__updated { margin: 0; color: var(--sf-3); }
+.sitefoot__updated { margin-left: auto; }
+.sitefoot__links { display: flex; flex-wrap: wrap; }
+footer.sitefoot .sitefoot__links a { color: var(--sf-2); text-decoration: none; padding: 0 0.75em; border-left: 1px solid var(--sf-line); line-height: 1; }
+footer.sitefoot .sitefoot__links a:first-child { border-left: 0; padding-left: 0; }
+footer.sitefoot .sitefoot__links a:hover { color: var(--sf-fg); text-decoration: underline; text-underline-offset: 3px; }
+.sitefoot a:focus-visible { outline: 2px solid var(--focus, #1b5fd6); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 52rem) {
+  .sitefoot__dir { flex-direction: column; gap: 0; }
+  footer.sitefoot .sitefoot__mark { align-self: flex-start; margin-bottom: var(--s-1); }
+  .sitefoot__group { width: 100%; border-top: 1px solid var(--sf-line); }
+  .sitefoot__group summary { display: flex; justify-content: space-between; width: 100%; }
+  .sitefoot__updated { margin-left: 0; flex-basis: 100%; }
+}
+/* Wide screens: an open group is a small panel that opens upward over the footer, so nothing else moves. */
+@media (min-width: 52.01rem) {
+  footer.sitefoot .sitefoot__mark { align-self: center; }
+  .sitefoot__group { position: relative; }
+  .sitefoot__group .footer-group {
+    position: absolute; z-index: 5; bottom: calc(100% + var(--s-1)); right: 0; min-width: 15rem;
+    padding: var(--s-2); gap: 0.6rem;
+    background: var(--sf-panel, #ffffff); border: 1px solid var(--sf-line); border-radius: var(--radius-md);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.35);
+  }
+}
+[data-theme="dark"] .sitefoot { --sf-panel: var(--brand-night-2); }
+
+
+/* ---------- apple-design audit fixes (2026-12-17) ---------- */
+/* H1: every button and button-like link answers on press (pointer-down), 100 ms, no bounce. Replaces the older
+   rules that switched press feedback off. */
+:is(.btn, .v2 .btn2, .start__btn, .nav-cta, .menu-button, .sitefoot__group summary, .math-preview__tabs button, .state-tabs button):active {
+  transform: scale(0.97); box-shadow: none; transition: transform 100ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .v2 .btn2, .start__btn, .nav-cta, .menu-button, .sitefoot__group summary, .math-preview__tabs button, .state-tabs button):active { transform: none; }
+}
+
+/* M3: soft scroll edge under the header instead of a hard 1px line (dark pages). */
+[data-theme="dark"] .site-nav { border-block-end-color: transparent; }
+[data-theme="dark"] .site-nav::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 18px; pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--brand-night) 70%, transparent), transparent);
+}
+[data-theme="dark"] .site-nav { position: relative; }
+
+/* M1: people who ask for less transparency get solid surfaces; people who ask for more contrast get firm edges. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="dark"] :is(.site-nav, .sys-glass, .pscene, .sitefoot__group .footer-group) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-theme="dark"] .site-header .site-nav { background: var(--brand-night); }
+  [data-theme="dark"] { --glass: var(--brand-night-2); }
+  .sys-glow::after { display: none; }
+}
+@media (prefers-contrast: more) {
+  [data-theme="dark"] { --glass: var(--brand-night-2); --glass-line: color-mix(in oklab, var(--brand-paper) 55%, transparent); --line: color-mix(in oklab, var(--brand-paper) 45%, transparent); --fg-2: var(--brand-paper); --fg-3: color-mix(in oklab, var(--brand-paper) 85%, transparent); }
+  [data-theme="dark"] .site-header .site-nav { background: var(--brand-night); }
+  .sys-glow { display: none; }
+}
+
+/* ---------- Forms (join, participate, students, collaborate): labels outside .field-grid had no styles ---------- */
+.participation-form form > label { display: flex; flex-direction: column; gap: var(--s-1); margin-block: var(--s-3); font-weight: 600; }
+.participation-form textarea {
+  width: 100%; min-height: 7rem; resize: vertical; padding: 0.75rem 0.85rem; font: inherit; font-weight: 400; line-height: 1.5;
+  color: inherit; background: #fff; border: 1px solid var(--color-rule-dark, #8a877b); border-radius: 8px;
+}
+.participation-form textarea:focus-visible { outline: 2px solid var(--color-focus, #1b5fd6); outline-offset: 3px; }
+/* Consent: checkbox first, text wrapping beside it. */
+.participation-form form > label:has(> input[type="checkbox"]) { flex-direction: row; align-items: flex-start; gap: var(--s-1); font-weight: 400; line-height: 1.5; }
+.participation-form input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0.15em 0 0; accent-color: #20211d; }
+/* Consent line on phones: one flowing sentence (checkbox hangs in the margin), not separate flex columns. */
+.participation-form form > label:has(> input[type="checkbox"]) { display: block; position: relative; padding-left: 32px; }
+.participation-form form > label:has(> input[type="checkbox"]) > input[type="checkbox"] { position: absolute; left: 0; top: 0.15em; margin: 0; }
+
+/* In-page "next links" footers (join, participate, students, privacy, activity, researchers, methodology): a quiet
+   row of links on a hairline, not the beige box the old global footer rule gave them. */
+footer.methodology-footer { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin-top: var(--s-6); padding: var(--s-3) 0 0;
+  background: transparent; border: 0; border-top: 1px solid var(--rule, #e2dfd4); min-height: 0; }
+footer.methodology-footer a { font-weight: 600; }

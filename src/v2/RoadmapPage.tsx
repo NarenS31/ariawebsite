@@ -39,7 +39,7 @@ const phases: Phase[] = [
 
 export default function RoadmapPage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2">
         <header className="band band--grid pagehead">
           <div className="wrap g12">

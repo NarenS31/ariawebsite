@@ -1,7 +1,10 @@
+import { LetterIn } from "../system/LetterIn";
+import { Odometer } from "../system/Odometer";
+import { Pace3D } from "../system/Pace3D";
 import { SitePage } from "../AriaExperience";
 import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
-import { CountUp, Reveal, SideNav } from "./motion";
+import { Reveal, SideNav } from "./motion";
 import {
   REPO,
   REPO_BLOB,
@@ -41,12 +44,12 @@ const bibtex = `@misc{malireddy2027hinttiming,
   note         = {Non-archival workshop; peer-reviewed. Offline replay of logged data, not a classroom study.}
 }`;
 
-function Fig({ n, title, children, caption, source }: { n: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
+function Fig({ n, title, children, caption, source }: { n?: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
   return (
     <Reveal as="figure" className="figure">
       <div className="figure__plot">{children}</div>
       <figcaption>
-        <b>Figure {n}.</b> <strong>{title}</strong> {caption}
+        {n ? <><b>Figure {n}.</b> </> : null}<strong>{title}</strong> {caption}
         <span className="figure__src">Source: {source}</span>
       </figcaption>
     </Reveal>
@@ -55,7 +58,7 @@ function Fig({ n, title, children, caption, source }: { n: number; title: string
 
 export default function PacePage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2">
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">
@@ -68,7 +71,7 @@ export default function PacePage() {
               <div>
                 <dt>fewer skill sequences hinted, Quiet setting, against hinting after every wrong step</dt>
                 <dd>
-                  <CountUp value={headline.fewer} suffix="%" />
+                  <Odometer value={headline.fewer} suffix="%" />
                 </dd>
               </div>
               <div>
@@ -76,13 +79,13 @@ export default function PacePage() {
                   missed help: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
                 </dt>
                 <dd>
-                  <CountUp value={headline.missedPct} decimals={1} suffix="%" />
+                  <Odometer value={headline.missedPct} decimals={1} suffix="%" />
                 </dd>
               </div>
               <div>
                 <dt>held-out test students, evaluated once</dt>
                 <dd>
-                  <CountUp value={headline.testStudents} />
+                  <Odometer value={headline.testStudents} />
                 </dd>
               </div>
             </dl>
@@ -101,7 +104,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="summary">
                 <Reveal>
                   <p className="eyebrow">1 · Summary</p>
-                  <h2>The short version.</h2>
+                  <h2><LetterIn text={"The short version."} /></h2>
                   <p className="prose prose--lead">
                     When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a knowledge-tracing model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a locked test of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
                   </p>
@@ -112,7 +115,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="question">
                 <Reveal>
                   <p className="eyebrow">2 · The question</p>
-                  <h2>Interrupt now, or let the student keep working?</h2>
+                  <h2><LetterIn text={"Interrupt now, or let the student keep working?"} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -120,7 +123,7 @@ export default function PacePage() {
                       ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
                     </p>
                     <p className="prose">
-                      We make the trade-off explicit. Each unnecessary interruption has a cost, each opportunity of delayed help has a cost, and the three settings are three ratios of those costs. They are cost settings, not types of student.
+                      We make the trade-off explicit. An unnecessary interruption has a cost, so does a hint that comes too late, and the three settings are three ratios between those two costs. They are cost settings, not types of student.
                     </p>
                   </Reveal>
                   <Reveal delay={80}>
@@ -151,7 +154,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="data">
                 <Reveal>
                   <p className="eyebrow">3 · Data</p>
-                  <h2>Public ASSISTments logs, split by student.</h2>
+                  <h2><LetterIn text={"Public ASSISTments logs, split by student."} /></h2>
                   <p className="prose">
                     ASSISTments 2009–10 skill-builder logs, corrected and collapsed: {dataCounts.rows} rows from {dataCounts.students} students, public and de-identified. We collected no student data. Rows with no skill tag ({dataCounts.droppedRows}, {dataCounts.droppedShare}) were dropped, leaving {dataCounts.sequences}{" "}sequences, where a sequence is one student&rsquo;s work on one problem set. The data are math logs; the sources do not state a grade level.
                   </p>
@@ -191,7 +194,7 @@ export default function PacePage() {
               <section className="docsec docsec--tint" id="model">
                 <Reveal>
                   <p className="eyebrow">4 · Model</p>
-                  <h2>A step, a check, a risk, a decision.</h2>
+                  <h2><LetterIn text={"A step, a check, a risk, a decision."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="pipeline" aria-label="How ARIA decides">
                   <li>
@@ -202,7 +205,7 @@ export default function PacePage() {
                   <li>
                     <span className="pipeline__n">2</span>
                     <b>The step is checked</b>
-                    <small>Right or wrong. A right step gets no reply. Summit demo (October 2026): SymPy. /practice: answer key, AI verdict, or the student&rsquo;s own check.</small>
+                    <small>Right or wrong; a right step gets no reply. The October 2026 summit demo checked with SymPy; /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.</small>
                   </li>
                   <li>
                     <span className="pipeline__n">3</span>
@@ -218,14 +221,30 @@ export default function PacePage() {
                 <div className="split">
                   <Reveal>
                     <p className="prose">
-                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions (single-skill: aria_pace/results/dkt_val.json:28 and aria_pace/results/sakt_val.json:17; multi-skill: aria_pace/RESULTS_v3.md:8), so BKT stayed.
+                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions, so BKT stayed.
                     </p>
+                    <p className="figure__src">Source: aria_pace/results/dkt_val.json:28, aria_pace/results/sakt_val.json:17, aria_pace/RESULTS_v3.md:8</p>
                   </Reveal>
                   <Reveal delay={80}>
                     <p className="prose">
                       Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the step check. That check is evaluated separately: the summit demo (October 2026) used SymPy, and /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.
                     </p>
                   </Reveal>
+                {/* Interactive 3D view of the model's decision on one session. Values from src/pace/policy.ts (parity-tested)
+                    on the "stall" session in src/sandbox/transcripts.ts; thresholds from src/pace/frozen.ts. */}
+                <Fig
+                  title="The stall session, in 3D."
+                  caption={
+                    <>
+                      Stuck risk at each of the eight first tries in the research sandbox&rsquo;s &ldquo;stall&rdquo; session (blue ridge), computed by
+                      the frozen policy, against the three settings&rsquo; thresholds (Quiet in gold). Gold points are where Quiet steps in; red points
+                      are wrong tries it holds. Drag, or use the arrow keys, to turn it.
+                    </>
+                  }
+                  source="src/sandbox/transcripts.ts run through src/pace/policy.ts; thresholds from src/pace/frozen.ts (aria_pace/results/frozen_val.json)"
+                >
+                  <Pace3D label="The stall session in 3D: stuck risk rises from 0.28 to 1.00 over eight tries. Quiet holds the wrong tries at 0.34 and 0.55, below its threshold of 0.57, and steps in at the first try and at 0.66, 0.84 and 1.00." />
+                </Fig>
                 </div>
               </section>
 
@@ -233,7 +252,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="protocol">
                 <Reveal>
                   <p className="eyebrow">5 · Evaluation protocol</p>
-                  <h2>Written down first, tested once.</h2>
+                  <h2><LetterIn text={"Written down first, tested once."} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -263,7 +282,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="results">
                 <Reveal>
                   <p className="eyebrow">6 · Results</p>
-                  <h2>Quiet roughly halves the hints and misses few stuck students.</h2>
+                  <h2><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></h2>
                   <p className="prose">
                     We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them wheel-spinning). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
                   </p>
@@ -337,7 +356,7 @@ export default function PacePage() {
                         ))}
                       </tbody>
                     </table>
-                    <p className="small">ARIA-Pace is not distinguishable in cost from PFA. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
+                    <p className="small">ARIA-Pace is not distinguishable in cost from Performance Factors Analysis (PFA), another knowledge-tracing model. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
                   </Reveal>
                 </div>
 
@@ -359,7 +378,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="robustness">
                 <Reveal>
                   <p className="eyebrow">7 · Robustness</p>
-                  <h2>The saving depends on what &ldquo;stuck&rdquo; means.</h2>
+                  <h2><LetterIn text={"The saving depends on what “stuck” means."} /></h2>
                   <p className="prose">
                     These checks use validation students and BKT only. They are labeled exploratory where the source labels them so, and none of them has a locked-test number.
                   </p>
@@ -398,7 +417,7 @@ export default function PacePage() {
               <section className="docsec docsec--tint" id="limitations">
                 <Reveal>
                   <p className="eyebrow">8 · Limitations</p>
-                  <h2>What this does not show.</h2>
+                  <h2><LetterIn text={"What this does not show."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="limits">
                   <li>
@@ -423,7 +442,7 @@ export default function PacePage() {
               <section className="docsec docsec--white" id="reproducibility">
                 <Reveal>
                   <p className="eyebrow">9 · Reproducibility</p>
-                  <h2>Every number comes from a file.</h2>
+                  <h2><LetterIn text={"Every number comes from a file."} /></h2>
                 </Reveal>
                 <div className="split">
                   <Reveal>
@@ -458,7 +477,7 @@ export default function PacePage() {
               <section className="docsec docsec--warm" id="cite">
                 <Reveal>
                   <p className="eyebrow">10 · Cite this work</p>
-                  <h2>BibTeX</h2>
+                  <h2><LetterIn text={"BibTeX"} /></h2>
                   <pre className="code code--bib" tabIndex={0} aria-label="BibTeX entry">{bibtex}</pre>
                 </Reveal>
               </section>

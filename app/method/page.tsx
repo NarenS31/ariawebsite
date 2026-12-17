@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MethodPage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <PageIntro kicker="Method" title="How the tutor decides what to do.">
         A policy that treats staying quiet as a decision, and a four-stage ladder for when it
         does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example

@@ -52,7 +52,7 @@ const overviewCards = [
     href: "/pace",
     kicker: "The timing model",
     title: "ARIA-Pace",
-    body: "ARIA-Pace combines a knowledge-tracing model fitted on logs from 4,163 students with a rule for when to offer help. Under a high interruption cost and the three-correct-in-a-row mastery definition, it intervened 52% less often than always helping after a wrong step and missed 3.7% of students who went on to get stuck.",
+    body: "ARIA-Pace combines a knowledge-tracing model fitted on logs from 4,163 students with a rule for when to offer help. Under a high interruption cost and the three-correct-in-a-row mastery definition, it hinted 52% fewer skill sequences than always helping after a wrong step and missed help in 3.7% of stuck sequences.",
     cta: "Results and protocol",
   },
   {
@@ -300,7 +300,7 @@ const openQuestions = [
 const limitations = [
   {
     heading: "The language classifier is built on synthetic think-aloud examples.",
-    body: "That text was generated to imitate student reasoning. It was not collected from students in classrooms, and it has not been validated against human labels; it was evaluated only on synthetic messages, and accuracy fell when a different generator wrote them. The ARIA-Pace gate and its published results do not depend on it. In the demo its flags (they need an explicit feeling word) can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.",
+    body: "That text was generated to imitate student reasoning. It was not collected from students in classrooms, and it has not been validated against human labels; it was evaluated only on synthetic messages, and accuracy fell when a different generator wrote them. The ARIA-Pace gate and its published results do not depend on it. In the demo its flags, which need an explicit feeling word, can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.",
   },
   {
     heading: "The timing results come from replaying logs, not from students using ARIA.",
@@ -311,8 +311,8 @@ const limitations = [
     body: "Quiet, balanced, and supportive are explicit trade-offs between interruption and delayed help. The cost of an interruption is an assumed weight in an offline simulation, not a measured harm: whether the quiet setting reduces frustration or preserves working memory has not been measured, and that needs a live comparison with students. Nothing shows that any group of learners corresponds to the settings.",
   },
   {
-    heading: "The timing model was fitted on math logs, not calculus.",
-    body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the pre-registered bar.",
+    heading: "The timing model was fitted on general math logs, not on calculus.",
+    body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the bar set in the specification before testing.",
   },
   {
     heading: "The interaction design is not yet validated.",
@@ -518,10 +518,12 @@ export function Navigation() {
             id="mobile-menu"
             className="mobile-menu"
             aria-label="Mobile navigation"
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: reduceMotion ? 0 : 0.2 }}
+            // Grows out of the Menu button and leaves the same way (critically damped, no bounce).
+            style={{ transformOrigin: "top right" }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
+            transition={reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.3 }}
           >
             {navItems.map((item, index) => (
               <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
@@ -567,10 +569,10 @@ function ThoughtPlayground() {
           id={panelId}
           role="tabpanel"
           key={active}
-          initial={false}
+          initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.25 }}
         >
           <div className="student-bubble">
             <span>Student says</span>
@@ -1248,7 +1250,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
         <div className="section-intro section-intro--split">
           <div>
             <p className="kicker">Results to date</p>
-            <h2>Two kinds of evidence. Neither is a learning result.</h2>
+            <h2>What we have measured so far.</h2>
           </div>
           <p>
             Software checks on synthetic text test whether the system behaves as designed. An
@@ -1336,8 +1338,8 @@ export function Research({ compact = false }: { compact?: boolean }) {
               They test the language classifier on text written by language models in the same
               style as its training data. They cannot show that ARIA understands real students. In
               the summit demo (October 2026), whether to step in after a wrong step was decided by
-              verified correctness and the timing model, not by this classifier; its flags (they
-              needed an explicit feeling word) could add an affect-based reply or prompt a reply to
+              verified correctness and the timing model, not by this classifier. Its flags, which
+              needed an explicit feeling word, could add an affect-based reply or prompt a reply to
               a words-only message, but never override correctness. The{" "}
               <a href="/practice">/practice</a> tutor does not use this classifier at all.
             </p>
@@ -1376,14 +1378,14 @@ export function Research({ compact = false }: { compact?: boolean }) {
             <li>
               <span>03</span>
               <p>
-                Validate the language flags on real student messages, split by complete student or
+                <strong>Next:</strong> Validate the language flags on real student messages, split by complete student or
                 session, against independent human labels.
               </p>
             </li>
             <li>
               <span>04</span>
               <p>
-                Run a reviewed feasibility pilot before testing learning and transfer against an
+                <strong>Later:</strong> Run a reviewed feasibility pilot before testing learning and transfer against an
                 active control.
               </p>
             </li>
@@ -1576,28 +1578,46 @@ export function Join() {
 
 export function Footer() {
   return (
-    <footer>
-      <div className="shell footer-meta">
-        <a className="footer-wordmark" href="/" aria-label="ARIA">
-          <AriaLogo />
-        </a>
-        <div className="footer-about">
-          <p>Free math practice with guided hints. Research by Naren Saravanan and Karthik Malireddy.</p>
-          <p>
+    <footer className="sitefoot">
+      <div className="shell sitefoot__in">
+        {/* Footnotes, in the manner of large product sites: the site-wide qualifiers, in small type, above the directory.
+            Each sentence is existing copy from the home page and /research, word for word. */}
+        {/* Compact directory: one row of group headings; each opens its full list (native <details>, works without JS). */}
+        <div className="sitefoot__dir">
+          <a className="footer-wordmark sitefoot__mark" href="/" aria-label="ARIA">
+            <AriaLogo />
+          </a>
+          {footerGroups.map((g) => (
+            <details key={g.label} className="sitefoot__group">
+              <summary>{g.label}</summary>
+              <nav className="footer-group" aria-label={g.label}>
+                {g.links.map((l) => (
+                  <a key={l.href} href={l.href}>
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          ))}
+        </div>
+
+        {/* Footnotes: the site-wide qualifiers, word for word from the home page and /research, as one compact line. */}
+        <p className="sitefoot__notes">
+          <span><sup>1</sup> Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).</span>{" "}
+          <span><sup>2</sup> The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students has been run.</span>{" "}
+          <span><sup>3</sup> AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to improve learning.</span>
+        </p>
+
+        <div className="sitefoot__legal">
+          <p className="sitefoot__copy">Copyright © {SITE_UPDATED.slice(0, 4)} ARIA Research Initiative. All rights reserved.</p>
+          <nav className="sitefoot__links" aria-label="Legal">
+            <a href="/privacy">Privacy and data</a>
+            <a href="/methodology">Methodology</a>
+            <a href="mailto:11narensara11@gmail.com">Contact</a>
+          </nav>
+          <p className="sitefoot__updated">
             Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
           </p>
-        </div>
-        <div className="footer-groups">
-          {footerGroups.map((g) => (
-            <nav key={g.label} className="footer-group" aria-label={g.label}>
-              <p className="footer-group__h">{g.label}</p>
-              {g.links.map((l) => (
-                <a key={l.href} href={l.href}>
-                  {l.label}
-                </a>
-              ))}
-            </nav>
-          ))}
         </div>
       </div>
     </footer>
@@ -1657,7 +1677,14 @@ export function PageIntro({
   );
 }
 
-export function SitePage({ children, progress = false }: { children: ReactNode; progress?: boolean }) {
+export function SitePage({ children, progress = false, theme }: { children: ReactNode; progress?: boolean; theme?: "dark" }) {
+  if (theme === "dark")
+    return (
+      <div data-theme="dark" className="sys-page">
+        <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
+        <SitePage progress={progress}>{children}</SitePage>
+      </div>
+    );
   return (
     <>
       <a className="skip-link" href="#main">

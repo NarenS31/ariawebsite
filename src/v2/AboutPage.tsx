@@ -1,3 +1,4 @@
+import { LetterIn } from "../system/LetterIn";
 import { SitePage } from "../AriaExperience";
 import { JoinCards } from "./HomePage";
 import { Reveal, SideNav } from "./motion";
@@ -15,7 +16,7 @@ const toc = [
 const mathReasons = [
   {
     title: "A step can be checked.",
-    body: "A math step can be checked, so a wrong step is a fact about the work, not a guess about how the student feels. In the /practice tutor, a step on one of ARIA’s own 30 problems is checked against an answer key (its reference answers were checked with SymPy at export time, in the ~/aria build pipeline, not live); a step on a pasted problem is judged by the AI tutor, which can be wrong, or by the student when the AI cannot tell. ARIA only considers speaking after a step is checked as wrong. Summit demo (October 2026): that build checked each typed step with SymPy directly.",
+    body: "A math step can be checked, so a wrong step is a fact about the work, not a guess about how the student feels. In the /practice tutor, a step on one of ARIA’s own 30 problems is checked against an answer key. Those reference answers were checked with SymPy when the problem bank was exported, not live. A step on a pasted problem is judged by the AI tutor, which can be wrong, or by the student when the AI cannot tell. ARIA only considers speaking after a step is checked as wrong. Summit demo (October 2026): that build checked each typed step with SymPy directly.",
   },
   {
     title: "Productive struggle is well studied in math.",
@@ -41,7 +42,7 @@ const phases = [
 
 export default function AboutPage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
       <div className="v2">
         <header className="band band--grid pagehead">
           <div className="wrap">
@@ -68,7 +69,7 @@ export default function AboutPage() {
                 <ul className="pillars">
                   {[
                     { k: "research", t: "Research", b: "Offline evaluation on public data. A written-down protocol, a locked test set, and the negative results published next to the positive ones." },
-                    { k: "tool", t: "Tool", b: "The free /practice tutor and the room links tutors can share. Each step is checked by an answer key, an AI verdict, or the student’s own check, and the timing rule runs on its Quiet setting (Quiet, Balanced and Supportive are its three cost settings). Summit demo (October 2026): that build checked steps with SymPy." },
+                    { k: "tool", t: "Tool", b: "The free /practice tutor and the room links tutors can share. Each step is checked by an answer key, an AI verdict, or the student’s own check, and the timing rule runs on its Quiet setting, one of three cost settings (Quiet, Balanced and Supportive). The October 2026 summit demo checked steps with SymPy instead." },
                     { k: "engagement", t: "Engagement", b: "Teachers, the Khan Lab School summit, and a planned reviewed pilot. Criticism of the study design is the most useful thing anyone can give us right now." },
                   ].map((p, i) => (
                     <Reveal as="li" className="pillar" key={p.k} delay={i * 70}>
@@ -83,7 +84,7 @@ export default function AboutPage() {
               <section className="docsec docsec--warm" id="what-aria-is">
                 <Reveal>
                   <p className="eyebrow">What ARIA is</p>
-                  <h2>Getting the answer is not the same as learning to recover.</h2>
+                  <h2><LetterIn text={"Getting the answer is not the same as learning to recover."} /></h2>
                 </Reveal>
                 <div className="offset">
                   <Reveal className="note">
@@ -110,8 +111,8 @@ export default function AboutPage() {
               <section className="docsec docsec--white" id="why-math">
                 <Reveal>
                   <p className="eyebrow">Scope</p>
-                  <h2>Why math?</h2>
-                  <p className="lede lede--narrow">Four reasons, all specific to mathematics. They explain a scope choice. They do not promise an outcome.</p>
+                  <h2><LetterIn text={"Why math?"} /></h2>
+                  <p className="lede lede--narrow">Four reasons, all specific to mathematics. They explain why we chose math; they don’t promise any outcome.</p>
                 </Reveal>
                 <ol className="reasons">
                   {mathReasons.map((r, i) => (
@@ -125,14 +126,14 @@ export default function AboutPage() {
                   ))}
                 </ol>
                 <Reveal className="callout">
-                  <b>This is a scope choice, not a hidden limitation.</b> ARIA is not a general homework assistant, and we make no claims about subjects we have not studied.
+                  ARIA is not a general homework assistant, and we make no claims about subjects we have not studied.
                 </Reveal>
               </section>
 
               <section className="docsec docsec--tint" id="roadmap">
                 <Reveal>
                   <p className="eyebrow">Roadmap</p>
-                  <h2>Five phases, in order. We are early.</h2>
+                  <h2><LetterIn text={"Five phases, in order. We are early."} /></h2>
                 </Reveal>
                 <Reveal as="ol" className="miniphases">
                   {phases.map((p) => (
@@ -151,7 +152,7 @@ export default function AboutPage() {
               <section className="docsec docsec--white" id="team">
                 <Reveal>
                   <p className="eyebrow">Team</p>
-                  <h2>Two student researchers.</h2>
+                  <h2><LetterIn text={"Two student researchers."} /></h2>
                   <p className="lede lede--narrow">Naren Saravanan and Karthik Malireddy, Marvin Ridge High School, Waxhaw, North Carolina.</p>
                   <a className="textlink" href="/team">
                     Meet the team <span aria-hidden="true">→</span>
@@ -162,7 +163,7 @@ export default function AboutPage() {
               <section className="docsec docsec--warm" id="get-involved">
                 <Reveal>
                   <p className="eyebrow">Get involved</p>
-                  <h2>Where we need help.</h2>
+                  <h2><LetterIn text={"Where we need help."} /></h2>
                 </Reveal>
                 <JoinCards compact />
               </section>

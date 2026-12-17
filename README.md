@@ -8,6 +8,7 @@ The public research website for ARIA, a student-led research initiative studying
 - React 19
 - TypeScript
 - Framer Motion
+- Plus Jakarta Sans, Geist Mono and Geist Pixel
 - Plain CSS
 
 ## Local development
@@ -30,12 +31,11 @@ npm start
 2. Vercel will detect Next.js automatically.
 3. Deploy using the default framework settings; no custom build or output-directory configuration is required.
 
-## Configuration
+## Design system
 
-- Replace `your-email@example.com` in `src/App.tsx` with the research contact email.
-- Replace `YOUR_FORM_ID` in `src/App.tsx` with the ID from a Formspree form.
-- Add real researcher photos by replacing the `.portrait` placeholders in `src/App.tsx`.
-- Configure a custom domain from the Vercel project settings.
+The 2026-12 remodel lives in `src/system.css` (tokens, fonts, dark theme, primitives) and `src/system/`.
+The brand rules are in `docs/brand-foundation.md`; `/system` previews them (not linked, not indexed).
+`npm run check:design` enforces the motion and type rules.
 
 ## Research data
 
