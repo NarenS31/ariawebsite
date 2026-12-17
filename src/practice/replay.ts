@@ -23,7 +23,7 @@ export function buildReplay(recs: StepRec[]): Replay {
 }
 
 export const fmtDuration = (ms: number): string => {
-  const m = Math.floor(ms / 60000), s = Math.round((ms % 60000) / 1000);
+  const total = Math.round(ms / 1000), m = Math.floor(total / 60), s = total % 60; // round first, so 119.6 s is "2 min 0 s", not "1 min 60 s"
   return m ? `${m} min ${s} s` : `${s} s`;
 };
 
