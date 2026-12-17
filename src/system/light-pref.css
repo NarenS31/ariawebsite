@@ -188,3 +188,4 @@ html[data-pref="light"] .rpage .api .api__key .api__btn--ghost:hover { backgroun
 /* Older v2 cards and status pills: hairline borders in light, like the cards around them. */
 html[data-pref="light"] [data-theme="dark"] .joincard { border-width: 1px; border-color: rgb(0 0 0 / 0.12); }
 html[data-pref="light"] [data-theme="dark"] .pill { border-width: 1px; border-color: rgb(0 0 0 / 0.18); }
+@media (max-width: 63.99rem) { html[data-pref="light"] [data-theme="dark"] .v2 .doc__aside { background: color-mix(in oklab, #fbfbfa 90%, transparent); border-bottom-color: rgb(0 0 0 / 0.08); } }

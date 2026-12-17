@@ -411,3 +411,15 @@
 .rnav__list.has-pill a[aria-current="page"], .rnav__list.has-pill a:hover { background: transparent; box-shadow: none; }
 ::view-transition-group(rnav-pill) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-reduced-motion: reduce) { .rnav__pill { transition: none; } }
+
+/* On phones the "On this page" bar sticks under the header: give it a solid, blurred backing so text doesn't show
+   through, and dark text on the yellow current pill (the dark link colour made it blue on yellow). */
+@media (max-width: 63.99rem) {
+  [data-theme="dark"] .v2 .doc__aside {
+    background: color-mix(in oklab, var(--bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  [data-theme="dark"] .sidenav a { color: var(--fg-2); }
+  [data-theme="dark"] .sidenav a[aria-current="location"] { color: #1b1c19; background: var(--v2-yellow, #f0b829); border-color: transparent; }
+}
