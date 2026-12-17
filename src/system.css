@@ -387,3 +387,26 @@ footer.methodology-footer a { font-weight: 600; }
 @media (max-width: 68rem) { .nav-menus, .nav-panel { display: none !important; } }
 /* The grouped phone menu is taller than a phone screen: it scrolls inside itself (the page behind is locked). */
 .mobile-menu--grouped { max-height: calc(100dvh - var(--banner-height, 4rem) - 16px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* ---------- Spotlight cards (src/system/Spotlight.tsx): a light that follows the mouse along the border ---------- */
+.spot-card { position: relative; isolation: isolate; }
+.spot-card::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  padding: 1px; /* the light shows only in this 1px ring */
+  background: radial-gradient(16rem circle at var(--sx, 50%) var(--sy, 50%), rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12) 40%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 220ms var(--ease-out);
+}
+.spot-card.is-spot::after { opacity: 1; }
+/* Light pages: a darker light so it shows on white cards. */
+:not([data-theme="dark"]) > * .spot-card::after { background: radial-gradient(16rem circle at var(--sx, 50%) var(--sy, 50%), rgb(32 33 29 / 0.45), rgb(32 33 29 / 0.1) 40%, transparent 70%); }
+[data-theme="dark"] .spot-card::after { background: radial-gradient(16rem circle at var(--sx, 50%) var(--sy, 50%), rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.12) 40%, transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .spot-card::after { display: none; } }
+
+/* Pause buttons on the looping demos: hidden until you hover the demo or reach the button with the keyboard
+   (a tap on the demo pauses it on touch screens). Kept, not removed: WCAG 2.2.2 needs a way to stop motion over 5 s. */
+.hdemo__play, .pscene__play { opacity: 0; transition: opacity 200ms var(--ease-out), transform var(--dur-press) ease-out; }
+.hdemo:hover .hdemo__play, .pscene:hover .pscene__play,
+.hdemo__play:focus-visible, .pscene__play:focus-visible,
+.hdemo__play[aria-pressed="true"], .pscene__play[aria-pressed="true"] { opacity: 1; } /* when paused, show it so you can resume */

@@ -396,3 +396,18 @@
 
 /* Room for the fixed header comes from padding on the page itself, so no white base shows behind the header. */
 .sys-page:has(.rnav) { padding-top: var(--banner-height, 4rem); }
+
+/* ---------- Research sub-menu: one sliding pill (src/research/ResearchNav.tsx) ---------- */
+.rnav__list { position: relative; }
+.rnav__pill {
+  position: absolute; left: 0; top: 50%; height: 36px; margin-top: -18px; width: 0; z-index: 0; border-radius: var(--radius-pill); pointer-events: none; opacity: 0;
+  background: color-mix(in oklab, var(--brand-paper) 10%, transparent); box-shadow: inset 0 0 0 1px var(--glass-line);
+  transition: transform 280ms var(--ease-out), width 280ms var(--ease-out), opacity 160ms var(--ease-out);
+  view-transition-name: rnav-pill;
+}
+.rnav__pill.is-instant { transition: none; }
+.rnav__list li { position: relative; z-index: 1; }
+/* With the pill in place, the per-link background is no longer needed (it stays as the no-JS fallback). */
+.rnav__list.has-pill a[aria-current="page"], .rnav__list.has-pill a:hover { background: transparent; box-shadow: none; }
+::view-transition-group(rnav-pill) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .rnav__pill { transition: none; } }

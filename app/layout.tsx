@@ -10,6 +10,8 @@ import "../src/site.css";
 // The 2026-12 design system: tokens, fonts, dark theme, primitives. Must stay last.
 import "../src/system.css";
 import "../src/system/dark.css";
+// Light-mode overrides for the dark pages (html[data-pref="light"], set by the theme toggle). Must follow dark.css.
+import "../src/system/light-pref.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
 // Upright file only: the site uses italics in a handful of places, where the browser slants it, saving a 29 KB download on every page.
@@ -48,13 +50,19 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs before first paint: applies a stored light preference so dark pages never flash dark first.
+const THEME_SCRIPT = `try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`}>
+    <html lang="en" className={`${jakarta.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

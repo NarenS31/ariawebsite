@@ -4,6 +4,8 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { metrics, team } from "./data";
 import AriaLogo from "./AriaLogo";
+import { Spotlight } from "./system/Spotlight";
+import ThemeToggle from "./system/ThemeToggle";
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue } from "./HomeSections";
 import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
@@ -545,7 +547,7 @@ export function Navigation() {
   return (
     <header ref={headerRef} className={`site-header${compact ? " site-header--compact" : ""}`} onPointerLeave={(e) => { if (e.pointerType === "mouse") hoverClose(); }}>
       <div className="site-nav shell">
-        <a className="wordmark" href="/" aria-label="ARIA">
+        <a className="wordmark" href="/">
           <AriaLogo />
         </a>
         <nav className="nav-links nav-menus" aria-label="Main navigation">
@@ -598,6 +600,7 @@ export function Navigation() {
               </li>
             ))}
           </ul>
+          <ThemeToggle />
           <a className="nav-menus__cta" href="/practice">Practice</a>
         </nav>
         <button
@@ -633,6 +636,9 @@ export function Navigation() {
                 ))}
               </div>
             ))}
+            <div className="mobile-menu__theme">
+              <ThemeToggle />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
@@ -1686,7 +1692,7 @@ export function Footer() {
             Each sentence is existing copy from the home page and /research, word for word. */}
         {/* Compact directory: one row of group headings; each opens its full list (native <details>, works without JS). */}
         <div className="sitefoot__dir">
-          <a className="footer-wordmark sitefoot__mark" href="/" aria-label="ARIA">
+          <a className="footer-wordmark sitefoot__mark" href="/">
             <AriaLogo />
           </a>
           {footerGroups.map((g) => (
@@ -1787,6 +1793,7 @@ export function SitePage({ children, progress = false, theme }: { children: Reac
         Skip to content
       </a>
       {progress ? <ScrollProgress /> : null}
+      <Spotlight />
       <Navigation />
       <main id="main">{children}</main>
       <Footer />
