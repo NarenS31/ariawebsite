@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { metrics, team } from "./data";
 import AriaLogo from "./AriaLogo";
+import { Spotlight } from "./system/Spotlight";
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue } from "./HomeSections";
 import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
@@ -1787,6 +1788,7 @@ export function SitePage({ children, progress = false, theme }: { children: Reac
         Skip to content
       </a>
       {progress ? <ScrollProgress /> : null}
+      <Spotlight />
       <Navigation />
       <main id="main">{children}</main>
       <Footer />
