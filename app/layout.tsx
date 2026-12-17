@@ -12,10 +12,10 @@ import "../src/system.css";
 import "../src/system/dark.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
+// Upright file only: the site uses italics in a handful of places, where the browser slants it, saving a 29 KB download on every page.
 const jakarta = localFont({
   src: [
     { path: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
   ],
   variable: "--font-jakarta",
   display: "swap",

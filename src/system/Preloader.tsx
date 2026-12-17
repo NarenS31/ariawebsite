@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const KEY = "aria-preloaded";
-const COUNT_MS = 1100;
+const COUNT_MS = 550; // short: a brand beat, not a wait
 
 // Runs before paint, from the server HTML: skip the preloader if it already ran this visit or motion is reduced,
 // otherwise pause the hero's blur-in until the preloader hands over. Wrapped in try so private modes cannot break the page.
@@ -32,13 +32,13 @@ export function Preloader() {
       try { sessionStorage.setItem(KEY, "1"); } catch {}
       root.classList.remove("pre-run");
       root.classList.add("pre-done");
-      window.setTimeout(() => setGone(true), 700);
+      window.setTimeout(() => setGone(true), 420);
     };
     const tick = (t: number) => {
       const p = Math.min(1, (t - t0) / COUNT_MS);
       setN(Math.round(100 * (1 - Math.pow(1 - p, 3)))); // ease-out: fast start, settles into 100
       if (p < 1) raf = requestAnimationFrame(tick);
-      else window.setTimeout(finish, 180);
+      else window.setTimeout(finish, 60);
     };
     raf = requestAnimationFrame(tick);
     window.addEventListener("pointerdown", finish, { once: true });

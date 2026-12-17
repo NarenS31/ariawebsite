@@ -1472,7 +1472,7 @@ export function Researchers({ compact = false }: { compact?: boolean }) {
             <Reveal className="team-person" key={member.name} delay={index * 0.08}>
               <div className="person-mark person-mark--photo" aria-hidden="true">
                 <img
-                  src={index === 0 ? "/naren-saravanan.jpg" : "/karthik-malireddy.jpg"}
+                  src={index === 0 ? "/naren-saravanan.webp" : "/karthik-malireddy.webp"}
                   alt=""
                 />
               </div>

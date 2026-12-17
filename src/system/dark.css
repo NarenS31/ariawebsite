@@ -96,7 +96,7 @@
   background: var(--brand-night);
   color: var(--brand-paper);
   clip-path: circle(150% at 50% 50%);
-  transition: clip-path 700ms var(--ease-in-out), opacity 700ms var(--ease-out);
+  transition: clip-path 420ms var(--ease-in-out), opacity 420ms var(--ease-out);
   animation: sys-pre-failsafe 0s 4s forwards; /* never strand the page if scripts fail */
 }
 .pre-done .sys-pre:not(.sys-pre--out) { display: none; }
@@ -106,8 +106,7 @@
 .sys-pre__bar { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--p, 0) - 0.7) / 0.3, 1)); }
 .sys-pre__n { font-size: 1.5rem; letter-spacing: 0.12em; color: color-mix(in oklab, var(--brand-paper) 72%, transparent); }
 @keyframes sys-pre-failsafe { to { visibility: hidden; opacity: 0; } }
-/* Hold the hero's blur-in until the preloader hands over. */
-.pre-run .sys-blur-word { animation-play-state: paused; }
+/* The hero's blur-in runs underneath the preloader, so the headline is already settled when the preloader clears. */
 
 /* ---------- Live ARIA-Pace scene ---------- */
 .home-scene__grid { display: grid; gap: var(--s-6); align-items: center; }
@@ -254,8 +253,8 @@
 
 /* Hero screenshot: opens from the centre once the preloader hands over (paused while it runs). */
 @media (prefers-reduced-motion: no-preference) {
-  .start--dark .start__shot img { animation: sys-hero-open 1100ms var(--ease-out) 150ms both; }
-  .pre-run .start--dark .start__shot img { animation-play-state: paused; }
+  .start--dark .start__shot img { animation: sys-hero-open 600ms var(--ease-out) both; }
+  /* the screenshot opens underneath the preloader too (no pause) */
 }
 @keyframes sys-hero-open { from { clip-path: inset(30% 22% 30% 22% round var(--radius-lg)); opacity: 0; transform: scale(1.04); } to { clip-path: inset(0 0 0 0 round var(--radius-lg)); opacity: 1; transform: none; } }
 
@@ -285,7 +284,7 @@
    The section is tall; its content sticks under the header while the reader scrolls through the eight tries.
    The query must match PIN_QUERY in src/system/PaceScene.tsx. Elsewhere it is an ordinary section. */
 @media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
-  [data-theme="dark"] .v2 .home-scene--pin { height: calc(100vh + 8 * 22vh); padding-block: 0; }
+  [data-theme="dark"] .v2 .home-scene--pin { height: calc(100vh + 8 * 11vh); padding-block: 0; }
   .home-scene--pin .home-scene__stick {
     position: sticky; top: var(--banner-height, 4rem);
     height: calc(100vh - var(--banner-height, 4rem));

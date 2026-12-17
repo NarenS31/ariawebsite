@@ -21,7 +21,22 @@ export function HeroMark3D() {
     let disposed = false;
     let cleanup = () => {};
 
-    import("three").then((THREE) => {
+    // Load three.js only after the page is up: once the preloader has handed over and the browser is idle,
+    // so the 3D mark never competes with the headline and screenshot for bandwidth or the main thread.
+    const root = document.documentElement;
+    let mo: MutationObserver | null = null;
+    const whenReady = (fn: () => void) => {
+      const run = () => {
+        const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+        if (w.requestIdleCallback) w.requestIdleCallback(fn, { timeout: 1500 });
+        else window.setTimeout(fn, 300);
+      };
+      const afterLoad = () => (document.readyState === "complete" ? run() : window.addEventListener("load", run, { once: true }));
+      if (!root.classList.contains("pre-run")) return afterLoad();
+      mo = new MutationObserver(() => { if (!root.classList.contains("pre-run")) { mo?.disconnect(); afterLoad(); } });
+      mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+    };
+    whenReady(() => import("three").then((THREE) => {
       if (disposed) return;
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -185,9 +200,9 @@ export function HeroMark3D() {
         renderer.dispose();
         renderer.domElement.remove();
       };
-    });
+    }));
 
-    return () => { disposed = true; cleanup(); };
+    return () => { disposed = true; mo?.disconnect(); cleanup(); };
   }, []);
 
   return <div ref={host} className="hero3d" aria-hidden="true" />;
