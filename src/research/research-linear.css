@@ -1,0 +1,74 @@
+/* Research pages in a Linear-like register (measured from linear.app, 2026-12-17): flat near-black, no glows,
+   590-weight headings with two-tone section titles, grey body copy, mono uppercase labels, hairline-bordered
+   cards and full-width hairlines between sections. Scoped to .rpage so the rest of the site is unchanged. */
+.sys-page:has(.rpage) { --bg: #08090a; --bg-2: #0f1011; background: #08090a; }
+.sys-page:has(.rpage) .sys-glow { display: none; }
+.sys-page:has(.rpage) .site-nav { background: color-mix(in oklab, #08090a 88%, transparent); }
+.sys-page:has(.rpage) .rnav { background: color-mix(in oklab, #08090a 88%, transparent); }
+
+.rpage {
+  --l-fg: #f7f8f8;
+  --l-fg-2: #8a8f98;
+  --l-fg-3: #62666d;
+  --l-line: rgb(255 255 255 / 0.08);
+  --l-card: rgb(255 255 255 / 0.02);
+  --l-card-hover: rgb(255 255 255 / 0.04);
+  color: var(--l-fg-2);
+}
+
+/* Sections: generous space, hairline between them, a common content width. */
+.rpage > section, .rpage > aside { border-top: 1px solid var(--l-line); background: transparent !important; }
+.rpage > section:first-child, .rpage > aside:first-child { border-top: 0; }
+.rpage > .section, .rpage > .sbx, .rpage > section { padding-block: var(--s-12) !important; }
+.rpage .page-intro { padding-bottom: var(--s-8) !important; }
+
+/* Type. */
+.rpage :is(h1, h2, h3) { color: var(--l-fg); font-weight: 590; text-wrap: balance; }
+.rpage h1 { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.022em; max-width: 18ch; }
+.rpage h2 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); line-height: 1.25; letter-spacing: -0.012em; }
+.rpage h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.005em; }
+.rpage p, .rpage li, .rpage dd, .rpage td { color: var(--l-fg-2); }
+.rpage :is(strong, b, dt, th) { color: var(--l-fg); }
+/* Two-tone section titles: the paragraph right after a section heading reads as its grey second line. */
+.rpage .page-intro h1 + p, .rpage .page-intro .shell > p:last-child,
+.rpage :is(.section, .sbx) h2 + p, .rpage .evidence-heading > p, .rpage .sechead > p {
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; color: var(--l-fg-2); max-width: 44rem; font-weight: 450;
+}
+
+/* Labels: small mono uppercase grey, as Linear's section kickers. */
+.rpage :is(.kicker, .eyebrow, .sbx__eyebrow, .evidence-ledger article > span, .rcards .sys-label) {
+  font-family: var(--font-mono); font-size: var(--t-label) !important; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--l-fg-2) !important;
+}
+.rpage .kicker::before { display: none; }
+
+/* Links: light, underlined, not blue. */
+.rpage a:not(.sys-btn):not(.btn):not(.btn2) { color: var(--l-fg) !important; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 3px; }
+.rpage a:not(.sys-btn):not(.btn):not(.btn2):hover { text-decoration-color: var(--l-fg); }
+
+/* Cards and panels: flat, hairline border, 12px radius, no blur or glow. */
+.rpage :is(.research-product, .results-sheet, .method-summary, .question-card, .sbx__pane, .sbx__inspect, .rcards a, .rnext a,
+  .evidence-ledger article, .limitation, .inspiration-card, .sbx__audit) {
+  background: var(--l-card) !important; border: 1px solid var(--l-line) !important; border-radius: 12px !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.rpage .sbx .sbx__audit.sbx__audit { background: #fff !important; } /* the audit chart is a light image, so its panel stays white */
+.rpage :is(.rcards a, .rnext a):hover { background: var(--l-card-hover) !important; border-color: rgb(255 255 255 / 0.16) !important; }
+.rpage .research-product { width: min(100% - 2 * var(--s-3), 76rem); margin: 0 auto var(--s-8); padding: var(--s-3); }
+
+/* Tables and ledgers: hairline rows. */
+.rpage :is(table, .evidence-ledger) { border-color: var(--l-line); }
+.rpage :is(th, td, .evidence-ledger article, .limitations li, .limitation) { border-color: var(--l-line) !important; }
+
+/* Overview cards: Linear-style tiles, label on top, title, grey line. */
+.rpage .rcards { padding-top: var(--s-8) !important; }
+.rpage .rcards strong { font-weight: 590; font-size: 1.0625rem; color: var(--l-fg); }
+.rpage .rcards a { padding: var(--s-3); gap: var(--s-1); }
+
+/* Code and keys stay readable on the darker ground. */
+.rpage :is(pre, code, .code, .sbx__keyval) { background: rgb(255 255 255 / 0.03) !important; border-color: var(--l-line) !important; color: var(--l-fg); }
+/* Header matches the research ground (beats the site-wide 94%/98% header rules). */
+.sys-page:has(.rpage) .site-header .site-nav { background: color-mix(in oklab, #08090a 92%, transparent); border-block-end-color: rgb(255 255 255 / 0.08); }
+.sys-page:has(.rpage) .site-header .site-nav::after { display: none; }
+/* Small panel headings stay small. */
+.rpage .research-product h2 { font-size: 1.0625rem; letter-spacing: -0.005em; margin: 0 0 var(--s-1); }

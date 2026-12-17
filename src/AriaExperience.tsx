@@ -11,14 +11,49 @@ import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
 const summitTicketsUrl =
   "https://www.eventbrite.com/e/ai-in-education-summit-2026-khan-lab-school-tickets-1988581168807?aff=oddtdtcreator";
 
-// Primary nav is the product. Research pages (/methodology, /pace, /researchers, /roadmap) sit in the footer's Research group.
-const navItems = [
-  { label: "Practice", href: "/practice" },
-  { label: "Tutors", href: "/tutor" },
-  { label: "How it works", href: "/#how-it-works" },
-  { label: "Research", href: "/research" },
-  { label: "About", href: "/about" },
-] as const;
+// Header menus (Linear-style): the ARIA tutor (product), the ARIA-Pace research, and the project. Each opens a panel.
+type NavLink = { label: string; href: string; note?: string };
+const navGroups: { id: string; label: string; columns: { title: string; links: NavLink[] }[] }[] = [
+  { id: "product", label: "Product", columns: [
+    { title: "ARIA tutor", links: [
+      { label: "Practice", href: "/practice", note: "Paste or type a problem and work it step by step." },
+      { label: "For tutors", href: "/tutor", note: "Create a room link for your students." },
+      { label: "How it works", href: "/#how-it-works", note: "Paste, solve one step at a time, review your replay." },
+    ] },
+    { title: "Details", links: [
+      { label: "How the tutor decides", href: "/method" },
+      { label: "Privacy and data", href: "/privacy" },
+    ] },
+  ] },
+  { id: "research", label: "Research", columns: [
+    { title: "ARIA-Pace", links: [
+      { label: "Overview", href: "/research", note: "What the evidence shows, and what it does not." },
+      { label: "ARIA-Pace", href: "/pace", note: "The timing rule and its locked-test results." },
+      { label: "Paper", href: "/research/paper", note: "CALE-AI 2027, a workshop at AAAI-27." },
+      { label: "Results", href: "/research/results", note: "What we have measured so far." },
+    ] },
+    { title: "Go deeper", links: [
+      { label: "Limitations", href: "/research/limitations" },
+      { label: "Try it", href: "/research/try" },
+      { label: "API", href: "/research/api" },
+      { label: "Background", href: "/research/background" },
+      { label: "Methodology", href: "/methodology" },
+      { label: "Roadmap", href: "/roadmap" },
+    ] },
+  ] },
+  { id: "about", label: "About", columns: [
+    { title: "Project", links: [
+      { label: "About ARIA", href: "/about", note: "A student-led research initiative." },
+      { label: "Team", href: "/team", note: "Naren Saravanan and Karthik Malireddy." },
+    ] },
+    { title: "Get involved", links: [
+      { label: "Join ARIA", href: "/join" },
+      { label: "Collaborate", href: "/collaborate" },
+      { label: "For researchers", href: "/researchers" },
+      { label: "Contact", href: "mailto:11narensara11@gmail.com" },
+    ] },
+  ] },
+];
 
 const footerGroups = [
   { label: "Product", links: [
@@ -460,7 +495,10 @@ function CharacterMark({ small = false }: { small?: boolean }) {
 export function Navigation() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
+  const [panel, setPanel] = useState<string | null>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const hoverTimer = useRef<number>(0);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
@@ -476,29 +514,89 @@ export function Navigation() {
   }, [open]);
 
   useEffect(() => {
-    if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+    if (!open && !panel) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (panel) {
+        const btn = headerRef.current?.querySelector<HTMLButtonElement>(`[data-menu="${panel}"]`);
+        setPanel(null);
+        btn?.focus();
+      }
+      if (open) {
         setOpen(false);
         toggle.current?.focus();
       }
     };
-    window.addEventListener("keydown", closeOnEscape);
-    return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [open]);
+    const onDown = (event: PointerEvent) => {
+      if (panel && headerRef.current && !headerRef.current.contains(event.target as Node)) setPanel(null);
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pointerdown", onDown); };
+  }, [open, panel]);
+
+  // Hover opens after a short pause (so passing over the header doesn't flash panels); leaving closes after a grace period.
+  const hoverOpen = (id: string) => { window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => setPanel(id), panel ? 0 : 90); };
+  const hoverClose = () => { window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => setPanel(null), 180); };
+  const active = navGroups.find((g) => g.id === panel);
 
   return (
-    <header className={`site-header${compact ? " site-header--compact" : ""}`}>
+    <header ref={headerRef} className={`site-header${compact ? " site-header--compact" : ""}`} onPointerLeave={(e) => { if (e.pointerType === "mouse") hoverClose(); }}>
       <div className="site-nav shell">
         <a className="wordmark" href="/" aria-label="ARIA">
           <AriaLogo />
         </a>
-        <nav className="nav-links" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
+        <nav className="nav-links nav-menus" aria-label="Main navigation">
+          <ul>
+            {navGroups.map((g) => (
+              <li key={g.id} onPointerEnter={(e) => { if (e.pointerType === "mouse") hoverOpen(g.id); }}>
+                <button
+                  type="button"
+                  data-menu={g.id}
+                  className="nav-menus__btn"
+                  aria-expanded={panel === g.id}
+                  aria-controls={`menu-${g.id}`}
+                  onClick={() => setPanel((p) => (p === g.id ? null : g.id))}
+                >
+                  {g.label}
+                  <i aria-hidden="true" />
+                </button>
+                <AnimatePresence>
+                  {panel === g.id && active && (
+          <motion.div
+            key={active.id}
+            id={`menu-${active.id}`}
+            className="nav-panel"
+            onPointerEnter={() => window.clearTimeout(hoverTimer.current)}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={reduceMotion ? { duration: 0.12 } : { type: "spring", bounce: 0, duration: 0.24 }}
+          >
+            <div className="nav-panel__in shell">
+              {active.columns.map((col) => (
+                <div key={col.title} className="nav-panel__col">
+                  <p className="nav-panel__title">{col.title}</p>
+                  <ul>
+                    {col.links.map((l) => (
+                      <li key={l.href}>
+                        <a href={l.href} onClick={() => setPanel(null)} className={l.note ? "has-note" : undefined}>
+                          <span>{l.label}</span>
+                          {l.note ? <small>{l.note}</small> : null}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
+                </AnimatePresence>
+              </li>
+            ))}
+          </ul>
+          <a className="nav-menus__cta" href="/practice">Practice</a>
         </nav>
         <button
           ref={toggle}
@@ -516,7 +614,7 @@ export function Navigation() {
         {open && (
           <motion.nav
             id="mobile-menu"
-            className="mobile-menu"
+            className="mobile-menu mobile-menu--grouped"
             aria-label="Mobile navigation"
             // Grows out of the Menu button and leaves the same way (critically damped, no bounce).
             style={{ transformOrigin: "top right" }}
@@ -525,11 +623,13 @@ export function Navigation() {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
             transition={reduceMotion ? { duration: 0.15 } : { type: "spring", bounce: 0, duration: 0.3 }}
           >
-            {navItems.map((item, index) => (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                <span>0{index + 1}</span>
-                {item.label}
-              </a>
+            {navGroups.map((g) => (
+              <div key={g.id} className="mobile-menu__group">
+                <p className="mobile-menu__h">{g.label}</p>
+                {g.columns.flatMap((c) => c.links).map((l) => (
+                  <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+                ))}
+              </div>
             ))}
           </motion.nav>
         )}

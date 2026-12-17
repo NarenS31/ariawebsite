@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { SitePage } from "../AriaExperience";
 import { ResearchNav, type ResearchSlug } from "./ResearchNav";
+import "./research-linear.css";
 
 /** Every research page: the dark site shell, the research sub-menu, then the page's own content. */
 export function ResearchShell({ active, children }: { active: ResearchSlug; children: ReactNode }) {

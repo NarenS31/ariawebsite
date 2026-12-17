@@ -334,3 +334,56 @@ footer.sitefoot .sitefoot__links a:hover { color: var(--sf-fg); text-decoration:
 footer.methodology-footer { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin-top: var(--s-6); padding: var(--s-3) 0 0;
   background: transparent; border: 0; border-top: 1px solid var(--rule, #e2dfd4); min-height: 0; }
 footer.methodology-footer a { font-weight: 600; }
+
+/* ---------- Header menus (Product / Research / About), Linear-style panels ---------- */
+.nav-menus { display: flex; align-items: center; gap: var(--s-3); }
+.nav-menus ul { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav-menus__btn {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-pill);
+  background: transparent; color: inherit; font: 500 0.9375rem/1 var(--font-body); cursor: pointer;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+.nav-menus__btn i { width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: 0.7; transition: transform var(--dur-quick) var(--ease-out); }
+.nav-menus__btn[aria-expanded="true"] i { transform: translateY(1px) rotate(-135deg); }
+.nav-menus__btn:hover, .nav-menus__btn[aria-expanded="true"] { background: rgb(0 0 0 / 0.05); }
+[data-theme="dark"] .nav-menus__btn:hover, [data-theme="dark"] .nav-menus__btn[aria-expanded="true"] { background: rgb(255 255 255 / 0.07); }
+.nav-menus__btn:active { transform: scale(0.97); }
+.nav-menus__btn:focus-visible { outline: 2px solid var(--focus, #1b5fd6); outline-offset: 2px; }
+.nav-menus .nav-menus__cta {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: var(--radius-pill);
+  background: #20211d; color: #f7f5ef !important; font-weight: 600; font-size: 0.875rem; text-decoration: none;
+}
+.nav-menus .nav-menus__cta::after { display: none !important; }
+[data-theme="dark"] .nav-menus .nav-menus__cta { background: var(--brand-paper); color: #0e110f !important; }
+.nav-menus .nav-menus__cta:active { transform: scale(0.97); }
+
+.nav-panel {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 50;
+  background: color-mix(in oklab, #ffffff 97%, transparent); border-bottom: 1px solid #e2dfd4;
+  backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.25);
+}
+[data-theme="dark"] .nav-panel { background: color-mix(in oklab, #08090a 94%, transparent); border-bottom-color: rgb(255 255 255 / 0.08); box-shadow: 0 32px 64px -32px rgb(0 0 0 / 0.8); }
+.nav-panel__in { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-6); padding-block: var(--s-4) var(--s-5); max-width: 52rem; margin-left: auto; }
+.nav-panel__title { margin: 0 0 var(--s-1); font: 500 var(--t-label)/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #6e6f67; }
+[data-theme="dark"] .nav-panel__title { color: #8a8f98; }
+.nav-panel ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav-panel a { display: grid; gap: 2px; padding: 8px 10px; margin-inline: -10px; border-radius: 8px; text-decoration: none; color: #20211d; font-weight: 500; font-size: 0.9375rem; }
+[data-theme="dark"] .nav-panel a { color: #f7f8f8 !important; }
+.nav-panel a small { font-size: var(--t-label); font-weight: 400; line-height: 1.45; color: #6e6f67; }
+[data-theme="dark"] .nav-panel a small { color: #8a8f98; }
+.nav-panel a:hover { background: rgb(0 0 0 / 0.04); }
+[data-theme="dark"] .nav-panel a:hover { background: rgb(255 255 255 / 0.05); }
+.nav-panel a:focus-visible { outline: 2px solid var(--focus, #1b5fd6); outline-offset: 0; }
+.nav-panel a::after { display: none !important; }
+
+/* Phones: grouped menu with small headings. */
+.mobile-menu--grouped { display: grid; gap: var(--s-2); }
+.mobile-menu__group { display: grid; }
+.mobile-menu__h { margin: var(--s-1) 0 2px; font: 500 var(--t-label)/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #6e6f67; }
+[data-theme="dark"] .mobile-menu__h { color: var(--brand-gold); }
+@media (prefers-reduced-motion: reduce) { .nav-menus__btn i { transition: none; } }
+/* Below 68rem the header uses the Menu button, as before (matches hallmark.css). */
+@media (max-width: 68rem) { .nav-menus, .nav-panel { display: none !important; } }
+/* The grouped phone menu is taller than a phone screen: it scrolls inside itself (the page behind is locked). */
+.mobile-menu--grouped { max-height: calc(100dvh - var(--banner-height, 4rem) - 16px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
