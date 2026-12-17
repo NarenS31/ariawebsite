@@ -72,3 +72,7 @@
 .sys-page:has(.rpage) .site-header .site-nav::after { display: none; }
 /* Small panel headings stay small. */
 .rpage .research-product h2 { font-size: 1.0625rem; letter-spacing: -0.005em; margin: 0 0 var(--s-1); }
+
+/* The first section of each research page starts close under the sub-menu: about 40px on phones, 72px on desktop
+   (was 96 to 168px, which left a mostly empty first screen on phones). */
+.rpage > :is(section, .section, .sbx):first-child { padding-top: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem) !important; margin-top: 0 !important; }
