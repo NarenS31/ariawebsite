@@ -1,0 +1,166 @@
+/* Light mode for the dark marketing pages, chosen with the header toggle (src/system/ThemeToggle.tsx).
+   The pages still render data-theme="dark"; when <html data-pref="light"> is set (inline script in app/layout.tsx,
+   before paint) this file turns them light. Most dark rules read their colours from tokens, so the tokens are
+   re-pointed here (paper becomes ink and night becomes paper); the rest are the few hard-coded dark values in
+   dark.css, research-linear.css, home-linear.css and system.css, neutralised one by one. Light-only pages
+   (/practice, /tutor, forms, /study) have no data-theme="dark", so nothing here touches them.
+   Every selector starts with html[data-pref="light"], which outranks the dark rule it replaces. */
+
+/* ---------- Tokens ---------- */
+html[data-pref="light"] [data-theme="dark"] {
+  color-scheme: light;
+  --brand-night: #fbfbfa;
+  --brand-night-2: #f2f2ef;
+  --brand-paper: #1b1c19;
+  --ink-gold: #7d5a00; /* gold as text on light (contrast 6:1); gold surfaces keep --brand-gold */
+  --link: #1b5fd6;
+  --focus: #1b5fd6;
+  --v2-focus: #1b5fd6;
+  --fg-3: color-mix(in oklab, var(--brand-paper) 70%, transparent);
+  --muted: color-mix(in oklab, var(--brand-paper) 68%, transparent);
+  --v2-muted: color-mix(in oklab, var(--brand-paper) 68%, transparent);
+  --color-muted: color-mix(in oklab, var(--brand-paper) 68%, transparent);
+  --glass: color-mix(in oklab, var(--brand-paper) 3.5%, transparent);
+  --glass-line: color-mix(in oklab, var(--brand-paper) 13%, transparent);
+  --line: color-mix(in oklab, var(--brand-paper) 11%, transparent);
+  --color-shadow: rgb(0 0 0 / 0.12);
+  --color-shadow-soft: rgb(0 0 0 / 0.06);
+  --color-paper-mint: color-mix(in oklab, #2f9d66 9%, var(--brand-night));
+  --v2-yellow-soft: color-mix(in oklab, var(--brand-gold) 18%, var(--brand-night));
+}
+html[data-pref="light"] body:has([data-theme="dark"]) { background: #fbfbfa; }
+@media (prefers-contrast: more) {
+  html[data-pref="light"] [data-theme="dark"] { --fg-2: var(--brand-paper); --fg-3: var(--brand-paper); --line: color-mix(in oklab, var(--brand-paper) 45%, transparent); }
+}
+
+/* Gold as text becomes a deep gold; red as text a deep red. */
+html[data-pref="light"] [data-theme="dark"] :is(.start .start__label, .v2 .eyebrow, .mobile-menu span, .mobile-menu__h,
+  .team-page .person__role, .notfound .sys-label) { color: var(--ink-gold); }
+html[data-pref="light"] .pscene__taulabel { fill: var(--ink-gold); }
+html[data-pref="light"] .pscene__step.is-wrong .pscene__mark { color: #b42318; }
+html[data-pref="light"] [data-theme="dark"] :is(.nav-links a, .menu-button, .mobile-menu a, footer a, .start__research a):focus-visible { outline-color: var(--focus); }
+html[data-pref="light"] .hdemo__play:focus-visible { outline-color: #1b5fd6; }
+
+/* Older light-on-ink pieces (v2.css, hallmark.css) whose band is now light. */
+html[data-pref="light"] [data-theme="dark"] { --v2-yellow-deep: var(--ink-gold); }
+html[data-pref="light"] [data-theme="dark"] :is(.v2 .lede--on-dark, .v2 .bignums dt) { color: var(--fg); }
+html[data-pref="light"] [data-theme="dark"] .v2 .heldnote { color: var(--fg-2); }
+html[data-pref="light"] [data-theme="dark"] :is(.v2 .bignums dd, .v2 .reasons__n, .methodology-status span, thead th, .idea-statement h2 span, .workflow-throughline i, .privacy-note .kicker, .status__list li b) { color: var(--ink-gold); }
+html[data-pref="light"] [data-theme="dark"] .v2 .band--dark a:focus-visible { outline-color: var(--focus); }
+
+/* Wordmark: the light-page tone. */
+html[data-pref="light"] [data-theme="dark"] .aria-logo__img--dark { display: none !important; }
+html[data-pref="light"] [data-theme="dark"] .aria-logo__img--light { display: block !important; }
+
+/* The glow is a tint on light, not a light source. */
+html[data-pref="light"] [data-theme="dark"] .sys-glow { opacity: 0.55; }
+
+/* ---------- Header, menus ---------- */
+html[data-pref="light"] [data-theme="dark"] .nav-menus__btn:hover,
+html[data-pref="light"] [data-theme="dark"] .nav-menus__btn[aria-expanded="true"] { background: rgb(0 0 0 / 0.05); }
+html[data-pref="light"] [data-theme="dark"] .nav-menus .nav-menus__cta { background: #1b1c19; color: #fbfbfa !important; }
+html[data-pref="light"] [data-theme="dark"] .nav-panel { background: color-mix(in oklab, #ffffff 96%, transparent); border-bottom-color: #e4e3de; box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.2); }
+html[data-pref="light"] [data-theme="dark"] .nav-panel__title,
+html[data-pref="light"] [data-theme="dark"] .nav-panel a small { color: #5b5e64; }
+html[data-pref="light"] [data-theme="dark"] .nav-panel a { color: #1b1c19 !important; }
+html[data-pref="light"] [data-theme="dark"] .nav-panel a:hover { background: rgb(0 0 0 / 0.04); }
+html[data-pref="light"] [data-theme="dark"] .mobile-menu { box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.18); }
+html[data-pref="light"] .sys-page:is(:has(.rpage), :has(.home-lin)) .site-header .site-nav { background: color-mix(in oklab, #fbfbfa 92%, transparent); border-block-end-color: rgb(0 0 0 / 0.08); }
+html[data-pref="light"] .sys-page:has(.rpage) .rnav { background: color-mix(in oklab, #fbfbfa 88%, transparent); }
+html[data-pref="light"] [data-theme="dark"] .rnav__list a:hover { background: rgb(0 0 0 / 0.04); }
+html[data-pref="light"] [data-theme="dark"] .rnav__pill,
+html[data-pref="light"] [data-theme="dark"] .rnav__list a[aria-current="page"] { background: #ffffff; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.06); }
+html[data-pref="light"] [data-theme="dark"] .rnav__list.has-pill a[aria-current="page"] { background: transparent; box-shadow: none; }
+
+/* ---------- Surfaces: lighter shadows, no white inset highlights ---------- */
+html[data-pref="light"] [data-theme="dark"] :is(.v2 .home-steps li, .v2 .home-cards a, .sys-card, .sys-glass) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+html[data-pref="light"] [data-theme="dark"] .team-page .person { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -32px rgb(0 0 0 / 0.18); background: #ffffff; }
+html[data-pref="light"] [data-theme="dark"] .team-page .person.sys-lit::before { background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 30%), rgb(0 0 0 / 0.03), transparent 65%); }
+html[data-pref="light"] [data-theme="dark"] .start__shot img { box-shadow: 0 32px 80px -40px rgb(0 0 0 / 0.25); }
+html[data-pref="light"] [data-theme="dark"] .home-shot img { box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.2); }
+html[data-pref="light"] [data-theme="dark"] .v2 .home-steps__shot { background: #f2f2ef; }
+html[data-pref="light"] [data-theme="dark"] .nav-menus__btn:focus-visible { outline-color: #1b5fd6; }
+
+/* Spotlight ring: the darker light used on light pages. */
+html[data-pref="light"] [data-theme="dark"] .spot-card::after { background: radial-gradient(16rem circle at var(--sx, 50%) var(--sy, 50%), rgb(32 33 29 / 0.45), rgb(32 33 29 / 0.1) 40%, transparent 70%); }
+
+/* Footer. */
+html[data-pref="light"] [data-theme="dark"] .sitefoot {
+  --sf-2: color-mix(in oklab, var(--brand-paper) 74%, transparent);
+  --sf-3: color-mix(in oklab, var(--brand-paper) 68%, transparent);
+  --sf-panel: #ffffff;
+}
+
+/* ---------- Research pages (research-linear.css) ---------- */
+html[data-pref="light"] .sys-page:has(.rpage) { --bg: #fbfbfa; --bg-2: #f2f2ef; background: #fbfbfa; }
+html[data-pref="light"] .rpage {
+  --l-fg: #1b1c19;
+  --l-fg-2: #55585e;
+  --l-fg-3: #686b72;
+  --l-line: rgb(0 0 0 / 0.09);
+  --l-card: #ffffff;
+  --l-card-hover: #f7f7f5;
+}
+html[data-pref="light"] .rpage a:not(.sys-btn):not(.btn):not(.btn2) { text-decoration-color: rgb(0 0 0 / 0.3); }
+html[data-pref="light"] .rpage a:not(.sys-btn):not(.btn):not(.btn2):hover { text-decoration-color: var(--l-fg); }
+html[data-pref="light"] .rpage :is(.rcards a, .rnext a):hover { border-color: rgb(0 0 0 / 0.18) !important; }
+html[data-pref="light"] .rpage :is(pre, code, .code, .sbx__keyval) { background: rgb(0 0 0 / 0.035) !important; }
+html[data-pref="light"] .rpage .sbx .sbx__audit.sbx__audit { border-color: var(--l-line) !important; }
+
+/* ---------- Home (home-linear.css) ---------- */
+html[data-pref="light"] .sys-page:has(.home-lin) { --bg: #fbfbfa; --bg-2: #f2f2ef; background: #fbfbfa; }
+html[data-pref="light"] .home-lin { --l-fg: #1b1c19; --l-fg-2: #55585e; --l-line: rgb(0 0 0 / 0.09); --l-card: #ffffff; --l-card-hover: #f7f7f5; }
+html[data-pref="light"] .home-lin .start__research a,
+html[data-pref="light"] :is(.home-lin a.textlink, .home-lin .v2 p a, .home-lin .home-cards__go) { text-decoration-color: rgb(0 0 0 / 0.3); }
+html[data-pref="light"] .home-lin a.textlink:hover { text-decoration-color: var(--l-fg); }
+html[data-pref="light"] .home-lin .start__shot img { background: #f2f2ef; box-shadow: 0 32px 80px -40px rgb(0 0 0 / 0.25); }
+html[data-pref="light"] .home-lin .trust__row li::before { background: rgb(0 0 0 / 0.25); }
+html[data-pref="light"] .home-lin :is(.v2 .home-steps li, .v2 .home-cards a, .pscene) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04) !important; }
+html[data-pref="light"] .home-lin .v2 .home-cards a:hover { border-color: rgb(0 0 0 / 0.18) !important; }
+html[data-pref="light"] .home-lin .v2 .home-steps__shot { background: #f2f2ef !important; }
+html[data-pref="light"] .home-lin .v2 .home-steps__n { background: rgb(0 0 0 / 0.04); }
+html[data-pref="light"] .home-lin .home-shot img { background: #f2f2ef; }
+
+/* Hero demo: the white practice window sits in a soft grey frame. */
+html[data-pref="light"] [data-theme="dark"] .hdemo { background: #f2f2ef; border-color: rgb(0 0 0 / 0.09); box-shadow: 0 32px 80px -40px rgb(0 0 0 / 0.25); }
+html[data-pref="light"] [data-theme="dark"] .hdemo__chrome span { background: rgb(0 0 0 / 0.14); }
+html[data-pref="light"] [data-theme="dark"] .hdemo__chrome em { color: #55585e; }
+html[data-pref="light"] [data-theme="dark"] .hdemo__body { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); }
+html[data-pref="light"] [data-theme="dark"] .hdemo__progress { background: rgb(0 0 0 / 0.08); }
+
+/* Pace scene. */
+html[data-pref="light"] [data-theme="dark"] .pscene__play { background: color-mix(in oklab, #ffffff 85%, transparent); }
+
+/* ---------- Updates page ---------- */
+html[data-pref="light"] .sys-page:has(.updates) { --bg: #fbfbfa; background: #fbfbfa; }
+html[data-pref="light"] .updates :is(h1, .updates__body h2) { color: #1b1c19; }
+html[data-pref="light"] .updates :is(.updates__lede, .sys-label, .updates__date, .updates__body p) { color: #55585e; }
+html[data-pref="light"] .updates :is(.updates__list, .updates__item) { border-color: rgb(0 0 0 / 0.09); }
+html[data-pref="light"] .updates .updates__body a { color: #1b1c19 !important; text-decoration-color: rgb(0 0 0 / 0.3); }
+html[data-pref="light"] .updates .updates__body a:hover { text-decoration-color: #1b1c19; }
+
+/* ---------- The toggle ---------- */
+.theme-toggle { display: none; }
+[data-theme="dark"] .theme-toggle {
+  display: inline-grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0;
+  border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--fg); cursor: pointer;
+  transition: background-color var(--dur-quick) var(--ease-out), transform var(--dur-press) ease-out;
+}
+[data-theme="dark"] .theme-toggle:hover { background: color-mix(in oklab, var(--brand-paper) 8%, transparent); }
+[data-theme="dark"] .theme-toggle:active { transform: scale(0.96); }
+[data-theme="dark"] .theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle__moon { display: none; }
+html[data-pref="light"] .theme-toggle__sun { display: none; }
+html[data-pref="light"] .theme-toggle__moon { display: block; }
+/* In the phone menu: its own row at the end, aligned with the links. */
+.mobile-menu__theme { display: none; }
+[data-theme="dark"] .mobile-menu__theme { display: flex; padding-top: var(--s-1); border-top: 1px solid var(--line); }
+[data-theme="dark"] .mobile-menu__theme .theme-toggle { width: 44px; height: 44px; margin-left: calc(var(--space-sm, 0.75rem) - 13px); } /* icon lines up with the link text */
+@media (prefers-reduced-motion: reduce) { [data-theme="dark"] .theme-toggle { transition: none; } [data-theme="dark"] .theme-toggle:active { transform: none; } }
+
+/* Theme switch crossfade (View Transitions, same document). Replaces the page-navigation lift while it runs. */
+html.theme-vt::view-transition-group(*) { animation-duration: 240ms; animation-timing-function: var(--ease-out); }
+html.theme-vt::view-transition-old(*) { animation: none; }
+html.theme-vt::view-transition-new(*) { animation: theme-vt-in 240ms var(--ease-out) both; }
+@keyframes theme-vt-in { from { opacity: 0; } }

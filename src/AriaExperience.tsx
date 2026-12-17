@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { metrics, team } from "./data";
 import AriaLogo from "./AriaLogo";
 import { Spotlight } from "./system/Spotlight";
+import ThemeToggle from "./system/ThemeToggle";
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue } from "./HomeSections";
 import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
@@ -599,6 +600,7 @@ export function Navigation() {
               </li>
             ))}
           </ul>
+          <ThemeToggle />
           <a className="nav-menus__cta" href="/practice">Practice</a>
         </nav>
         <button
@@ -634,6 +636,9 @@ export function Navigation() {
                 ))}
               </div>
             ))}
+            <div className="mobile-menu__theme">
+              <ThemeToggle />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
