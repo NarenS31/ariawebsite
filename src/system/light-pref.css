@@ -153,10 +153,12 @@ html[data-pref="light"] .updates .updates__body a:hover { text-decoration-color:
 .theme-toggle__moon { display: none; }
 html[data-pref="light"] .theme-toggle__sun { display: none; }
 html[data-pref="light"] .theme-toggle__moon { display: block; }
-/* In the phone menu: its own row at the end, aligned with the links. */
-.mobile-menu__theme { display: none; }
-[data-theme="dark"] .mobile-menu__theme { display: flex; padding-top: var(--s-1); border-top: 1px solid var(--line); }
-[data-theme="dark"] .mobile-menu__theme .theme-toggle { width: 44px; height: 44px; margin-left: calc(var(--space-sm, 0.75rem) - 13px); } /* icon lines up with the link text */
+/* On phones (below 68rem, where the menus collapse into the Menu button) the toggle sits in the header bar next to Menu. */
+.nav-theme-mobile { display: none; }
+@media (max-width: 68rem) { [data-theme="dark"] .nav-theme-mobile { display: flex; align-items: center; margin-left: auto; margin-right: 0.25rem; } [data-theme="dark"] .nav-theme-mobile .theme-toggle { width: 44px; height: 44px; } }
+/* With the toggle in the bar, the logo's sub-label no longer fits beside it on most phones. */
+@media (max-width: 27rem) { [data-theme="dark"] .site-nav .aria-logo__sub { display: none; } }
+@media (max-width: 68rem) { [data-theme="dark"] .nav-theme-mobile + .menu-button { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { [data-theme="dark"] .theme-toggle { transition: none; } [data-theme="dark"] .theme-toggle:active { transform: none; } }
 
 /* Theme switch crossfade (View Transitions, same document). Replaces the page-navigation lift while it runs. */
@@ -182,3 +184,7 @@ html[data-pref="light"] .rpage .api .api__keyfield.is-empty i { background-image
 html[data-pref="light"] .rpage .api .api__key .api__btn--primary { color: #fbfbfa; }
 html[data-pref="light"] .rpage .api .api__key .api__btn--primary:hover { background: #000000; }
 html[data-pref="light"] .rpage .api .api__key .api__btn--ghost:hover { background: rgb(0 0 0 / 0.06); }
+
+/* Older v2 cards and status pills: hairline borders in light, like the cards around them. */
+html[data-pref="light"] [data-theme="dark"] .joincard { border-width: 1px; border-color: rgb(0 0 0 / 0.12); }
+html[data-pref="light"] [data-theme="dark"] .pill { border-width: 1px; border-color: rgb(0 0 0 / 0.18); }

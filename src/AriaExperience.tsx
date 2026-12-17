@@ -603,6 +603,7 @@ export function Navigation() {
           <ThemeToggle />
           <a className="nav-menus__cta" href="/practice">Practice</a>
         </nav>
+        <div className="nav-theme-mobile"><ThemeToggle /></div>
         <button
           ref={toggle}
           className="menu-button"
@@ -636,9 +637,6 @@ export function Navigation() {
                 ))}
               </div>
             ))}
-            <div className="mobile-menu__theme">
-              <ThemeToggle />
-            </div>
           </motion.nav>
         )}
       </AnimatePresence>
