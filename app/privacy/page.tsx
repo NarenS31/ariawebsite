@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { SitePage } from "@/src/AriaExperience";
+import "@/src/system/content-linear.css";
 
 export const metadata: Metadata = {title: "Privacy and Data | ARIA", description: "What this ARIA website collects and what still needs verification before classroom use."};
 
 export default function PrivacyPage() {
-  return <SitePage><div className="methodology-page outreach-page privacy-page">
+  return <SitePage theme="dark"><div className="clin clin--doc methodology-page outreach-page privacy-page">
     <article className="methodology-note">
       <header className="methodology-hero"><p className="kicker">Privacy and data · December 2026</p><h1>Your information, explained.</h1></header>
       <section className="methodology-section"><h2>This website</h2><p>The <a href="/join">Join ARIA form</a> saves what you enter (first and last name, school or organization, email, optional role, a short note on your interest, and your consent) to a Neon Postgres database. We use it only to contact you about ARIA, keep it until you ask us to delete it, and do not sell or share it. The database provider processes it on our behalf. The educator form prepares an email containing your name, school, grade band, and email address. It does not submit or save those details to the database. You decide whether to send the email through your email provider. The student feedback page only downloads your selections to your device; it does not upload them.</p><p>No analytics trackers or advertising cookies are included in the website code. The hosting provider may process ordinary request logs, such as IP addresses. Links to external sites and your email provider have their own privacy policies.</p></section>
