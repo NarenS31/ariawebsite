@@ -78,7 +78,6 @@ html[data-pref="light"] [data-theme="dark"] .team-page .person { box-shadow: 0 1
 html[data-pref="light"] [data-theme="dark"] .team-page .person.sys-lit::before { background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 30%), rgb(0 0 0 / 0.03), transparent 65%); }
 html[data-pref="light"] [data-theme="dark"] .start__shot img { box-shadow: 0 32px 80px -40px rgb(0 0 0 / 0.25); }
 html[data-pref="light"] [data-theme="dark"] .home-shot img { box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.2); }
-html[data-pref="light"] [data-theme="dark"] .v2 .home-steps__shot { background: #f2f2ef; }
 html[data-pref="light"] [data-theme="dark"] .nav-menus__btn:focus-visible { outline-color: #1b5fd6; }
 
 /* Spotlight ring: the darker light used on light pages. */
@@ -118,8 +117,6 @@ html[data-pref="light"] .home-lin .start__shot img { background: #f2f2ef; box-sh
 html[data-pref="light"] .home-lin .trust__row li::before { background: rgb(0 0 0 / 0.25); }
 html[data-pref="light"] .home-lin :is(.v2 .home-steps li, .v2 .home-cards a, .pscene) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04) !important; }
 html[data-pref="light"] .home-lin .v2 .home-cards a:hover { border-color: rgb(0 0 0 / 0.18) !important; }
-html[data-pref="light"] .home-lin .v2 .home-steps__shot { background: #f2f2ef !important; }
-html[data-pref="light"] .home-lin .v2 .home-steps__n { background: rgb(0 0 0 / 0.04); }
 html[data-pref="light"] .home-lin .home-shot img { background: #f2f2ef; }
 
 /* Hero demo: the white practice window sits in a soft grey frame. */
