@@ -45,7 +45,8 @@ export default function HomePage() {
       <div className="v2">
         {/* Live ARIA-Pace scene. Every word is existing copy: the heading is /pace's h1, the caption is the "stall" session's
             title and blurb from src/sandbox/transcripts.ts, with "the gate" changed to "the tutor" (humanizer review, approved 2026-12-16), the link text is the research card's below. */}
-        <section className="band home-scene" aria-labelledby="scene-h">
+        <section className="band home-scene home-scene--pin" aria-labelledby="scene-h">
+          <div className="home-scene__stick">
           <div className="wrap home-scene__grid">
             <Reveal className="sechead">
               <p className="eyebrow">ARIA-Pace</p>
@@ -57,6 +58,7 @@ export default function HomePage() {
               </a>
             </Reveal>
             <PaceScene label="Flailing, then a real stall. Repeated wrong first tries. Watch the tutor hold back, then step in once risk crosses the bar." />
+          </div>
           </div>
         </section>
         <section className="band band--warm home-how" id="how-it-works" aria-labelledby="how-h">

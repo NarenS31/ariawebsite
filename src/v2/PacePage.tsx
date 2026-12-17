@@ -1,5 +1,6 @@
 import { LetterIn } from "../system/LetterIn";
 import { Odometer } from "../system/Odometer";
+import { Pace3D } from "../system/Pace3D";
 import { SitePage } from "../AriaExperience";
 import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
@@ -43,12 +44,12 @@ const bibtex = `@misc{malireddy2027hinttiming,
   note         = {Non-archival workshop; peer-reviewed. Offline replay of logged data, not a classroom study.}
 }`;
 
-function Fig({ n, title, children, caption, source }: { n: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
+function Fig({ n, title, children, caption, source }: { n?: number; title: string; children: React.ReactNode; caption: React.ReactNode; source: string }) {
   return (
     <Reveal as="figure" className="figure">
       <div className="figure__plot">{children}</div>
       <figcaption>
-        <b>Figure {n}.</b> <strong>{title}</strong> {caption}
+        {n ? <><b>Figure {n}.</b> </> : null}<strong>{title}</strong> {caption}
         <span className="figure__src">Source: {source}</span>
       </figcaption>
     </Reveal>
@@ -229,6 +230,21 @@ export default function PacePage() {
                       Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the step check. That check is evaluated separately: the summit demo (October 2026) used SymPy, and /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.
                     </p>
                   </Reveal>
+                {/* Interactive 3D view of the model's decision on one session. Values from src/pace/policy.ts (parity-tested)
+                    on the "stall" session in src/sandbox/transcripts.ts; thresholds from src/pace/frozen.ts. */}
+                <Fig
+                  title="The stall session, in 3D."
+                  caption={
+                    <>
+                      Stuck risk at each of the eight first tries in the research sandbox&rsquo;s &ldquo;stall&rdquo; session (blue ridge), computed by
+                      the frozen policy, against the three settings&rsquo; thresholds (Quiet in gold). Gold points are where Quiet steps in; red points
+                      are wrong tries it holds. Drag, or use the arrow keys, to turn it.
+                    </>
+                  }
+                  source="src/sandbox/transcripts.ts run through src/pace/policy.ts; thresholds from src/pace/frozen.ts (aria_pace/results/frozen_val.json)"
+                >
+                  <Pace3D label="The stall session in 3D: stuck risk rises from 0.28 to 1.00 over eight tries. Quiet holds the wrong tries at 0.34 and 0.55, below its threshold of 0.57, and steps in at the first try and at 0.66, 0.84 and 1.00." />
+                </Fig>
                 </div>
               </section>
 

@@ -8,6 +8,8 @@ import { FROZEN } from "../pace/frozen";
  *  Every risk value and every hold/hint below comes from the real, parity-tested policy port; nothing is drawn by hand. */
 const STALL = [0, 1, 0, 0, 1, 0, 0, 0];
 const STEP_MS = 900;
+/** Must match the media query that pins .home-scene--pin in src/system/dark.css. */
+const PIN_QUERY = "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
 const REST_MS = 2600;
 
 const W = 560;
@@ -34,6 +36,26 @@ export function PaceScene({ label }: { label: string }) {
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Scroll-pinned mode (home page, wide and tall screens): the section holds on screen and the reader's own scroll
+    // plays the session, one try per stretch of scroll, forwards and backwards. Nothing runs on a timer.
+    const pin = el.closest<HTMLElement>(".home-scene--pin");
+    if (pin && window.matchMedia(PIN_QUERY).matches) {
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const r = pin.getBoundingClientRect();
+        const span = Math.max(1, r.height - window.innerHeight);
+        const p = Math.min(1, Math.max(0, -r.top / span));
+        setShown(Math.max(1, Math.min(STALL.length, 1 + Math.floor(p * STALL.length))));
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
+    }
+
     let timer = 0;
     let visible = false;
     let step = 0;

@@ -230,7 +230,7 @@
    Each runs over the element's own entry into view, so it plays forward on the way down and never blocks reading. */
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .v2 .figure__plot) {
+    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .v2 .figure__plot:not(:has(.pace3d))) {
       animation: sys-pic-open linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 280px;
@@ -280,3 +280,32 @@
 [data-theme="dark"] .team-page .person .textlink { margin-top: var(--s-2); font-size: var(--t-small); }
 [data-theme="dark"] .team-page .team-join { margin-block: var(--s-4) var(--s-8); }
 @media (max-width: 40rem) { [data-theme="dark"] .team-page .person__photo { aspect-ratio: 1 / 1; } }
+
+/* ---------- Home: scroll-pinned ARIA-Pace story (wide, tall screens; full motion only) ----------
+   The section is tall; its content sticks under the header while the reader scrolls through the eight tries.
+   The query must match PIN_QUERY in src/system/PaceScene.tsx. Elsewhere it is an ordinary section. */
+@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  [data-theme="dark"] .v2 .home-scene--pin { height: calc(100vh + 8 * 22vh); padding-block: 0; }
+  .home-scene--pin .home-scene__stick {
+    position: sticky; top: var(--banner-height, 4rem);
+    height: calc(100vh - var(--banner-height, 4rem));
+    display: grid; align-content: center;
+  }
+}
+
+/* ---------- Pace: 3D risk landscape (src/system/Pace3D.tsx) ---------- */
+.pace3d { display: grid; gap: var(--s-2); }
+.pace3d__stage { position: relative; aspect-ratio: 4 / 3; width: 100%; border-radius: var(--radius-md); cursor: grab; touch-action: pan-y; outline-offset: 4px;
+  background: radial-gradient(80% 70% at 50% 60%, color-mix(in oklab, var(--brand-blue) 10%, transparent), transparent 70%); }
+.pace3d__stage.is-grabbing { cursor: grabbing; }
+.pace3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.pace3d__key { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin: 0; padding: 0; list-style: none; font: 500 var(--t-label)/1.4 var(--font-mono); color: var(--fg-2); }
+.pace3d__key li { display: inline-flex; align-items: center; gap: 0.5em; }
+.pace3d__key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.pace3d__key .k-ridge { background: var(--brand-blue); }
+.pace3d__key .k-quiet { background: color-mix(in oklab, var(--brand-gold) 45%, transparent); outline: 1px solid var(--brand-gold); }
+.pace3d__key .k-plane { background: color-mix(in oklab, var(--brand-paper) 10%, transparent); outline: 1px solid color-mix(in oklab, var(--brand-paper) 30%, transparent); }
+.pace3d__key .k-hint { background: var(--brand-gold); border-radius: 50%; }
+.pace3d__key .k-held { background: var(--brand-red); border-radius: 50%; }
+.pace3d__key .k-right { background: var(--brand-paper); border-radius: 50%; }
+@media (min-width: 64rem) { .pace3d__stage { aspect-ratio: 16 / 10; } }
