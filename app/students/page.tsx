@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { SitePage } from "@/src/AriaExperience";
+import "@/src/system/forms-linear.css";
 import StudentSurvey from "../../src/StudentSurvey";
 
 export const metadata: Metadata = {title: "Student Experience | ARIA", description: "Three optional questions about what math help you would use."};
 
 export default function StudentsPage() {
-  return <SitePage><div className="methodology-page outreach-page">
+  return <SitePage theme="dark"><div className="methodology-page outreach-page forms-lin">
     <article className="methodology-note">
       <header className="methodology-hero"><p className="kicker">Student experience</p><h1>What math help would you actually use?</h1><p>Answer three optional questions about your preferences. You can keep or download your responses; nothing is sent to ARIA.</p></header>
       <section className="methodology-section"><StudentSurvey /></section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Join, PageIntro, Researchers, SitePage } from "@/src/AriaExperience";
 import { CommonQuestions } from "@/src/HomeSections";
 import EducatorIntake from "@/src/EducatorIntake";
+import "@/src/system/forms-linear.css";
 
 export const metadata: Metadata = {
   title: "Collaborate | ARIA Research Initiative",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
 
 export default function CollaboratePage() {
   return (
-    <SitePage>
+    <SitePage theme="dark">
+      <div className="forms-lin forms-lin--sections">
       <PageIntro kicker="Collaborate" title="Who is doing the work, and what we need.">
         ARIA is run by two student researchers and is looking for a teacher or researcher to
         advise on the study design. The most useful help right now is criticism of the methods
@@ -21,6 +23,7 @@ export default function CollaboratePage() {
       <Join />
       <EducatorIntake />
       <CommonQuestions />
+      </div>
     </SitePage>
   );
 }
