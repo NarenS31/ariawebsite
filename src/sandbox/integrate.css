@@ -1,0 +1,199 @@
+/* /research/api (src/sandbox/IntegrateSection.tsx): a developer-docs layout in the research pages' Linear register.
+   Explanation and the key card on the left, a code window on the right (stacked on phones). Colours come from the
+   variables below so a lighter theme only has to redefine them. */
+.api {
+  --a-fg: var(--l-fg, #f7f8f8);
+  --a-fg-2: var(--l-fg-2, #8a8f98);
+  --a-fg-3: #6f747d;
+  --a-line: var(--l-line, rgb(255 255 255 / 0.08));
+  --a-line-2: rgb(255 255 255 / 0.14);
+  --a-card: rgb(255 255 255 / 0.02);
+  --a-panel: #0c0d0e;
+  --a-bar: #111213;
+  --a-raise: rgb(255 255 255 / 0.06);
+  --a-code: #d0d6e0;
+  --a-focus: #7aa2ff;
+  --a-ok: #6fd3a0;
+  --a-err: #ff8f87;
+  --tk-com: #7d828c;
+  --tk-str: #9fd5a4;
+  --tk-kw: #c3a6ff;
+  --tk-num: #f1c27d;
+  --tk-fn: #82b1ff;
+  --tk-arg: #f0a6a0;
+  --tk-flag: #c3a6ff;
+  --tk-url: #7fd4e6;
+  --tk-punc: #8a8f98;
+  color: var(--a-fg-2);
+}
+
+.api__wrap {
+  width: min(100% - 2 * var(--s-3, 1.5rem), 76rem); margin-inline: auto;
+  display: grid; gap: var(--s-4, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "panel" "key" "fine";
+}
+@media (min-width: 60rem) {
+  .api__wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--s-8, 4rem); row-gap: var(--s-4, 2rem);
+    grid-template-areas: "head panel" "key panel" "fine panel";
+    grid-template-rows: auto auto 1fr;
+  }
+  .rpage .api .api__panel { position: sticky; top: calc(var(--banner-height, 4rem) + 52px + var(--s-3, 1.5rem)); align-self: start; }
+}
+.api__head { grid-area: head; }
+.api__panel { grid-area: panel; }
+.api__key { grid-area: key; align-self: start; }
+.api__disclaim { grid-area: fine; align-self: start; }
+
+/* ---------- Heading block ---------- */
+.rpage .api .sbx__eyebrow { margin: 0 0 var(--s-2, 1rem); display: inline-flex; align-items: center; gap: 0.625rem; }
+.rpage .api .sbx__eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--a-ok);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--a-ok) 18%, transparent);
+}
+.rpage .api h1 { margin: 0 0 var(--s-2, 1rem); max-width: 18ch; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.2; letter-spacing: -0.016em; }
+.rpage .api .api__lede { margin: 0; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); line-height: 1.5; font-weight: 450; color: var(--a-fg-2); }
+
+/* ---------- Buttons ---------- */
+.rpage .api .api__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; flex: none;
+  min-height: 2.25rem; padding: 0 0.875rem; border-radius: 8px; border: 1px solid transparent;
+  font: 500 0.8125rem/1 var(--font-body, inherit); letter-spacing: -0.005em; white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out), transform var(--dur-press, 100ms) ease-out;
+  -webkit-tap-highlight-color: transparent; filter: none;
+}
+.rpage .api .api__btn svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rpage .api .api__btn:active:not(:disabled) { transform: scale(0.96); }
+.rpage .api :is(.api__btn, .api__tab, .api__code):focus-visible { outline: 2px solid var(--a-focus); outline-offset: 2px; }
+.rpage .api .api__btn--primary { background: var(--a-fg); color: #08090a; min-width: 12.5rem; }
+.rpage .api .api__btn--primary:hover { background: #ffffff; }
+.rpage .api .api__btn--primary:disabled { opacity: 1; cursor: progress; background: color-mix(in oklab, var(--a-fg) 82%, transparent); pointer-events: none; }
+.rpage .api .api__btn--ghost { background: var(--a-raise); border-color: var(--a-line); color: var(--a-fg); }
+.rpage .api .api__btn--ghost:hover { background: rgb(255 255 255 / 0.1); border-color: var(--a-line-2); }
+.rpage .api .api__btn--ghost[data-done] { color: var(--a-ok); border-color: color-mix(in oklab, var(--a-ok) 35%, transparent); }
+
+/* Copy icon cross-fades to a check after a successful copy. */
+.api__swap { position: relative; display: inline-grid; width: 16px; height: 16px; }
+.api__swap svg { grid-area: 1 / 1; transition: opacity 160ms var(--ease-out), transform 220ms var(--ease-out); }
+.api__swap svg:last-child { opacity: 0; transform: scale(0.6); }
+[data-done] .api__swap svg:first-child { opacity: 0; transform: scale(0.6); }
+[data-done] .api__swap svg:last-child { opacity: 1; transform: none; }
+.api__spin { animation: api-spin 800ms linear infinite; }
+@keyframes api-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Code window ---------- */
+.api__panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "bar copy" "code code";
+  min-width: 0; border-radius: 12px; border: 1px solid var(--a-line); background: var(--a-panel);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  overflow: clip;
+}
+.api__bar { grid-area: bar; display: flex; align-items: center; gap: 0.875rem; min-width: 0; padding: 0.5rem 0 0.5rem 0.875rem; background: var(--a-bar); border-bottom: 1px solid var(--a-line); }
+.rpage .api .api__copy { grid-area: copy; align-self: stretch; margin: 0; min-height: 0; height: auto; border-radius: 0; border: 0; border-bottom: 1px solid var(--a-line); background: var(--a-bar); color: var(--a-fg-2); padding-inline: 0.875rem 1rem; }
+.rpage .api .api__copy:hover { color: var(--a-fg); background: var(--a-bar); }
+.rpage .api .api__copy:focus-visible { outline-offset: -4px; border-radius: 8px; }
+.rpage .api .api__copy[data-done] { color: var(--a-ok); border-color: var(--a-line); }
+.api__dots { display: inline-flex; gap: 6px; flex: none; }
+.api__dots i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+
+.api__tabs { position: relative; display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.api__tabs::-webkit-scrollbar { display: none; }
+.api__pill {
+  position: absolute; left: 0; top: 2px; bottom: 2px; width: 0; border-radius: 7px; pointer-events: none;
+  background: var(--a-raise); box-shadow: inset 0 0 0 1px var(--a-line-2);
+  transition: transform 300ms var(--ease-out), width 300ms var(--ease-out);
+}
+.api__pill.is-instant { transition: none; }
+.rpage .api .api__tab {
+  position: relative; z-index: 1; flex: none; min-height: 2rem; padding: 0 0.75rem; border: 0; border-radius: 7px; background: transparent;
+  font: 500 0.8125rem/1 var(--font-body, inherit); color: var(--a-fg-2); cursor: pointer; white-space: nowrap;
+  transition: color 160ms var(--ease-out), transform var(--dur-press, 100ms) ease-out; filter: none;
+}
+.rpage .api .api__tab:hover, .rpage .api .api__tab[aria-selected="true"] { color: var(--a-fg); }
+.rpage .api .api__tab:active { transform: scale(0.96); }
+.rpage .api .api__tab:focus-visible { outline-offset: -2px; }
+/* Before measuring (or without JS) the selected tab carries its own background. */
+.api__tabs:not(.has-pill) .api__tab[aria-selected="true"] { background: var(--a-raise); box-shadow: inset 0 0 0 1px var(--a-line-2); }
+
+.api__code { grid-area: code; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; border-radius: 0 0 11px 11px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.14) transparent; }
+.rpage .api .api__code pre {
+  margin: 0; padding: 1.125rem 1.25rem 1.25rem 0; min-height: calc(7 * 1.7em + 2.375rem); width: max-content; min-width: 100%;
+  background: transparent !important; border: 0 !important; border-radius: 0;
+  font: 400 0.8125rem/1.7 var(--font-mono); color: var(--a-code); tab-size: 4; counter-reset: ln;
+  animation: api-fade 260ms var(--ease-out) both;
+}
+.rpage .api .api__code code { background: transparent !important; color: inherit; font: inherit; padding: 0; border: 0; }
+.api__ln { counter-increment: ln; }
+.api__ln::before {
+  content: counter(ln); display: inline-block; width: 2.75rem; padding-right: 1.25rem; text-align: right; box-sizing: border-box;
+  color: rgb(255 255 255 / 0.22); user-select: none; -webkit-user-select: none;
+}
+.tk-com { color: var(--tk-com); }
+.tk-str { color: var(--tk-str); }
+.tk-kw { color: var(--tk-kw); }
+.tk-num { color: var(--tk-num); }
+.tk-fn { color: var(--tk-fn); }
+.tk-arg { color: var(--tk-arg); }
+.tk-flag { color: var(--tk-flag); }
+.tk-url { color: var(--tk-url); }
+.tk-punc { color: var(--tk-punc); }
+
+/* ---------- Key card ---------- */
+.api__key {
+  border: 1px solid var(--a-line); border-radius: 12px; padding: var(--s-3, 1.5rem);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.01));
+  display: grid; gap: 0.875rem;
+}
+.api__keyrow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.625rem; }
+.rpage .api .api__keyfield {
+  flex: 1 1 12rem; min-width: 0; display: flex; align-items: center; gap: 0.625rem;
+  min-height: 2.25rem; padding: 0.5rem 0.75rem; border-radius: 8px; box-sizing: border-box;
+  background: rgb(0 0 0 / 0.35) !important; border: 1px solid var(--a-line) !important;
+  font: 400 0.8125rem/1.4 var(--font-mono); color: var(--a-fg);
+}
+.api__keyfield.is-empty { border-style: dashed !important; color: var(--a-fg-3); }
+.api__keyfield.is-empty svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+/* Masked placeholder for the key: a row of dots drawn in CSS (not text). */
+.api__keyfield.is-empty i {
+  flex: 1; height: 6px; max-width: 11rem;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.22) 2.25px, transparent 2.75px) 0 50% / 10px 6px space no-repeat;
+}
+.api__key[data-state="busy"] .api__keyfield.is-empty i { animation: api-shimmer 1.2s linear infinite; }
+@keyframes api-shimmer { 50% { opacity: 0.35; } }
+.rpage .api .api__keyval { word-break: break-all; color: var(--a-fg); animation: api-fade 320ms var(--ease-out) both; border-color: color-mix(in oklab, var(--a-ok) 30%, transparent) !important; }
+.api__key[data-state="done"] { border-color: color-mix(in oklab, var(--a-ok) 22%, var(--a-line)); }
+.api__key[data-state="error"] { border-color: color-mix(in oklab, var(--a-err) 26%, var(--a-line)); }
+
+.rpage .api .api__fine { margin: 0; font-size: 0.8125rem; line-height: 1.55; color: var(--a-fg-2); max-width: 42rem; }
+.rpage .api .api__note code { white-space: nowrap; font: 400 0.75rem/1 var(--font-mono); padding: 0.125rem 0.375rem; border-radius: 5px; border: 1px solid var(--a-line); }
+.rpage .api .api__err {
+  display: flex; align-items: flex-start; gap: 0.5rem; padding: 0.625rem 0.75rem; border-radius: 8px;
+  color: var(--a-err); background: color-mix(in oklab, var(--a-err) 8%, transparent); border: 1px solid color-mix(in oklab, var(--a-err) 22%, transparent);
+  animation: api-fade 260ms var(--ease-out) both;
+}
+.api__err svg { width: 16px; height: 16px; flex: none; margin-top: 0.05rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.rpage .api .api__nosign { padding-top: 0.875rem; border-top: 1px solid var(--a-line); color: var(--a-fg-2); }
+.rpage .api .api__disclaim { color: var(--a-fg-2); max-width: 30rem; }
+
+/* ---------- Motion: critically damped (ease-out, no overshoot); still under reduced motion ---------- */
+.api__rise { animation: api-rise 640ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes api-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes api-fade { from { opacity: 0; } }
+
+@media (max-width: 30rem) {
+  .api__dots { display: none; }
+  .api__bar { padding-left: 0.375rem; }
+  .rpage .api .api__tab { padding: 0 0.625rem; }
+  .rpage .api .api__copy { padding-inline: 0.625rem 0.75rem; }
+  .api__key { padding: var(--s-2, 1rem); }
+  .rpage .api .api__keyrow .api__btn { flex: 1 1 100%; }
+  .api__ln::before { width: 2.25rem; padding-right: 0.875rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api__rise, .rpage .api .api__code pre, .rpage .api .api__keyval, .rpage .api .api__err, .api__key .api__keyfield i { animation: none !important; }
+  .api__spin { animation: none; }
+  .api__pill, .api__swap svg, .rpage .api :is(.api__btn, .api__tab) { transition: none; }
+  .rpage .api :is(.api__btn, .api__tab):active { transform: none; }
+}
