@@ -8,7 +8,7 @@ import { Navigation, Reveal, ScrollProgress, SummitFollowUp, ThoughtPlayground }
 
 export { Navigation, SummitFollowUp };
 import MathPreview from "./MathPreview";
-import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, StudentValue } from "./HomeSections";
+import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, MaybeMore, StudentValue } from "./HomeSections";
 import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
 
 const summitTicketsUrl =
@@ -410,7 +410,7 @@ function CharacterMark({ small = false }: { small?: boolean }) {
 }
 
 
-export function LanguageSignals() {
+export function LanguageSignals({ collapsible = false }: { collapsible?: boolean }) {
   return (
     <section className="section reasoning-examples" id="language-signals">
       <div className="shell">
@@ -426,6 +426,7 @@ export function LanguageSignals() {
             have been given, and whether the student pressed &ldquo;I&rsquo;m Actually Stuck&rdquo;.
           </p>
         </div>
+        <MaybeMore on={collapsible} label="More on language signals: how the summit demo used the student’s words">
         <div className="section-intro" id="language-signals-summit">
           <p className="kicker">Summit demo (October 2026)</p>
           <h3>How the summit demo used the student&rsquo;s words</h3>
@@ -436,6 +437,7 @@ export function LanguageSignals() {
           </p>
         </div>
         <ThoughtPlayground />
+        </MaybeMore>
       </div>
     </section>
   );
@@ -576,7 +578,7 @@ export function WhyMath() {
   );
 }
 
-export function HelpModel() {
+export function HelpModel({ collapsible = false }: { collapsible?: boolean }) {
   return (
     <section className="help-model section" id="help-model">
       <div className="shell">
@@ -595,6 +597,7 @@ export function HelpModel() {
             <a href="/research/background#ideas">Ideas this builds on</a>.
           </p>
         </div>
+        <MaybeMore on={collapsible} label="More on the four-stage ladder">
         <ol className="level-list">
           {helpLevels.map((item) => (
             <li className={`level-card level-card--${item.tone}`} key={item.level}>
@@ -611,12 +614,13 @@ export function HelpModel() {
             </li>
           ))}
         </ol>
+        </MaybeMore>
       </div>
     </section>
   );
 }
 
-export function WatchedStates() {
+export function WatchedStates({ collapsible = false }: { collapsible?: boolean }) {
   return (
     <section className="watched section" id="states">
       <div className="shell">
@@ -631,6 +635,7 @@ export function WatchedStates() {
             situations the <a href="/practice">/practice</a>{" "}tutor distinguishes today.
           </p>
         </div>
+        <MaybeMore on={collapsible} label="More on the intervention policy: the situations, privacy, and the summit demo">
         <div className="watched-grid">
           {practiceStates.map((state, index) => (
             <Reveal key={state.name} delay={index * 0.04}>
@@ -695,6 +700,7 @@ export function WatchedStates() {
             should be a preference the student chooses, not a condition of getting help.
           </p>
         </Reveal>
+        </MaybeMore>
       </div>
     </section>
   );
@@ -985,7 +991,7 @@ function WorkflowVisual({ index }: { index: number }) {
   );
 }
 
-export function Workflow() {
+export function Workflow({ collapsible = false }: { collapsible?: boolean }) {
   return (
     <section className="workflow section" id="workflow-details">
       <div className="shell">
@@ -998,6 +1004,7 @@ export function Workflow() {
             to say anything, and ends with a replay of how much help the problem took.
           </p>
         </div>
+        <MaybeMore on={collapsible} label="More on the method: the four stages">
         <ol className="workflow-flow">
           {workflow.map((stage, index) => (
             <li className={`workflow-card workflow-card--${stage.tone}`} key={stage.number}>
@@ -1026,6 +1033,7 @@ export function Workflow() {
           <span>Step 3 right, then replay</span>
           <strong>Self-corrections, no hint: 1</strong>
         </div>
+        </MaybeMore>
       </div>
     </section>
   );

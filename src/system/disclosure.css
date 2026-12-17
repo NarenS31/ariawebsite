@@ -1,0 +1,76 @@
+/* <More> (src/system/More.tsx): progressive disclosure on the long pages (/pace, /method, /methodology).
+   Linear register: a hairline row with a 12px radius and a chevron that turns over when open. Motion is critically
+   damped (no overshoot) and only where the browser can animate <details> natively; reduced motion is static.
+   Colours re-point under the light preference (html[data-pref="light"]). */
+.more {
+  --more-line: rgb(255 255 255 / 0.08);
+  --more-line-2: rgb(255 255 255 / 0.16);
+  --more-hover: rgb(255 255 255 / 0.04);
+  --more-ink: #8a8f98;
+  --more-ink-2: #f7f8f8;
+  --more-focus: #8cb6f7;
+  margin-block: 1.25rem 0;
+}
+html[data-pref="light"] .more {
+  --more-line: rgb(0 0 0 / 0.09);
+  --more-line-2: rgb(0 0 0 / 0.2);
+  --more-hover: rgb(0 0 0 / 0.035);
+  --more-ink: #55585e;
+  --more-ink-2: #1b1c19;
+  --more-focus: #1b5fd6;
+}
+.more__sum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  border: 1px solid var(--more-line);
+  border-radius: 12px;
+  color: var(--more-ink);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.more__sum::-webkit-details-marker { display: none; }
+.more__sum::marker { content: ""; }
+.more__sum:hover { background: var(--more-hover); border-color: var(--more-line-2); color: var(--more-ink-2); }
+.more__sum:focus-visible { outline: 2px solid var(--more-focus); outline-offset: 3px; }
+.more__chev { display: inline-flex; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
+.more[open] > .more__sum .more__chev { transform: rotate(180deg); }
+.more__body { padding-block-start: 1.5rem; }
+.more__body > :first-child { margin-block-start: 0; }
+.more [id] { scroll-margin-top: 6rem; }
+
+/* Native open/close animation where supported (height to auto). Elsewhere it simply opens. */
+@supports (interpolate-size: allow-keywords) {
+  .more { interpolate-size: allow-keywords; }
+  .more::details-content {
+    block-size: 0;
+    overflow: clip;
+    overflow-clip-margin: 8px;
+    transition: block-size 360ms cubic-bezier(0.16, 1, 0.3, 1), content-visibility 360ms allow-discrete;
+  }
+  .more[open]::details-content { block-size: auto; }
+}
+.more.more--instant::details-content { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .more__sum, .more__chev { transition: none; }
+  .more::details-content { transition: none; }
+}
+
+/* /pace: the figures and two-column splits now sit inside the disclosure, so it gets their wider measure; on phones
+   the sections are tighter so the collapsed page reads in a few screens. */
+.v2 .docsec > .more { max-width: 66rem; }
+.v2 .docsec .more__body > .split:first-child { margin-top: 0; }
+@media (max-width: 47.99rem) {
+  .v2 .docsec { padding-block: 2.25rem; }
+}
+
+/* /methodology: keep the layout rules that targeted direct children of a section for the parts now inside <More>. */
+.sys-page .clin .methodology-section .more__body > p:not(.kicker) { margin: 0 0 var(--s-2); }
+.sys-page .clin .methodology-section .more__body > p:last-child { margin-bottom: 0; }
+@media (min-width: 64rem) {
+  .sys-page .clin--methodology .methodology-limitations > .more { grid-row: 1 / span 30; }
+}

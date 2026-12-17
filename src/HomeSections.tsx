@@ -1,6 +1,13 @@
+import type { ReactNode } from "react";
 import { metrics } from "./data";
+import { More } from "./system/More";
 
-export function StudentValue() {
+/** On /method the detail of each long section sits behind a <More> row; elsewhere it renders as before. */
+export function MaybeMore({ on, label, children }: { on: boolean; label: string; children: ReactNode }) {
+  return on ? <More label={label}>{children}</More> : <>{children}</>;
+}
+
+export function StudentValue({ collapsible = false }: { collapsible?: boolean }) {
   return (
     <section className="student-value section" id="how-it-works">
       <div className="shell">
@@ -9,11 +16,13 @@ export function StudentValue() {
           <h2>A next step that is still yours.</h2>
           <p>ARIA supports mathematical thinking by giving students room to plan, check their work, and try again.</p>
         </div>
+        <MaybeMore on={collapsible} label="More for the learner: three ways ARIA leaves the work to the student">
         <div className="value-rows">
           <article><span className="value-number">01</span><div><h3>Space to keep going.</h3><p>A valid step does not need another question. When the math is progressing, ARIA stays quiet.</p></div><p className="value-example"><span>Valid step</span>3x − 3 = 9<strong>ARIA watches without interrupting.</strong></p></article>
           <article><span className="value-number">02</span><div><h3>A small hint when it matters.</h3><p>A wrong step or a request for help can trigger one guiding question, never the answer.</p></div>{/* Verbatim from the scripted Rule cue fallback (FALLBACKS[2][0] in src/practice/core.ts), which route.ts returns when the AI reply is missing or fails the output check. */}<p className="value-example"><span>Rule cue in /practice (scripted)</span>“Which rule or property applies to the kind of expression in your last step?”</p></article>
           {/* Card 03 describes only what /practice records: the Thinking Replay tiles in src/practice/ReplayCard.tsx (statuses and timing, no step text). */}<article><span className="value-number">03</span><div><h3>Keep the thinking yours.</h3><p>Notice an error, fix it, and choose your next move. When you finish, the Thinking Replay shows how it went: your thinking time, the mistakes you fixed without a hint, the hints ARIA held back, and where help first came in. It keeps statuses and timing only, not what you wrote.</p></div><p className="value-example"><span>Thinking Replay in /practice</span>Thinking time · Self-corrections, no hint · Hints held by ARIA-Pace · First intervention</p></article>
         </div>
+        </MaybeMore>
       </div>
     </section>
   );
