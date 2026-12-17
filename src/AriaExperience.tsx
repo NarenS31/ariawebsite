@@ -1701,12 +1701,6 @@ export function Footer() {
           ))}
         </div>
 
-        {/* Footnotes: the site-wide qualifiers, word for word from the home page and /research, as one compact line. */}
-        <p className="sitefoot__notes">
-          <span><sup>1</sup> Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).</span>{" "}
-          <span><sup>2</sup> The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students has been run.</span>{" "}
-          <span><sup>3</sup> AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has been shown to improve learning.</span>
-        </p>
 
         <div className="sitefoot__legal">
           <p className="sitefoot__copy">Copyright © {SITE_UPDATED.slice(0, 4)} ARIA Research Initiative. All rights reserved.</p>

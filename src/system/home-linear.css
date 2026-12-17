@@ -1,0 +1,59 @@
+/* Home page in the Linear register (measured from linear.app, 2026-12-17), matching the research pages:
+   flat near-black, no glows, 590-weight headings with two-tone section titles, grey body, mono labels,
+   flat hairline cards, hairlines between sections, and a stacked hero with a wide product window.
+   Scoped to .home-lin; wording unchanged. */
+.sys-page:has(.home-lin) { --bg: #08090a; --bg-2: #0f1011; background: #08090a; }
+.sys-page:has(.home-lin) .sys-glow { display: none; }
+.sys-page:has(.home-lin) .site-header .site-nav { background: color-mix(in oklab, #08090a 92%, transparent); border-block-end-color: rgb(255 255 255 / 0.08); }
+.sys-page:has(.home-lin) .site-header .site-nav::after { display: none; }
+
+.home-lin { --l-fg: #f7f8f8; --l-fg-2: #8a8f98; --l-line: rgb(255 255 255 / 0.08); --l-card: rgb(255 255 255 / 0.02); --l-card-hover: rgb(255 255 255 / 0.04); }
+
+/* ---- Hero: stacked, left-aligned copy; the product window below, full width. ---- */
+.home-lin .start { padding-bottom: var(--s-8); }
+.home-lin .start__wrap { grid-template-columns: minmax(0, 1fr) !important; gap: var(--s-8); }
+.home-lin .start__copy { max-width: 46rem; }
+.home-lin .start h1 { font-size: clamp(2.75rem, 1.8rem + 3vw, 4rem); font-weight: 590; line-height: 1.04; letter-spacing: -0.022em; max-width: 18ch; color: var(--l-fg); }
+.home-lin .start .start__label { color: var(--l-fg-2); letter-spacing: 0.08em; }
+.home-lin .start .start__sub { color: var(--l-fg-2); font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); max-width: 40rem; }
+.home-lin .start .start__research { color: var(--l-fg-2); }
+.home-lin .start__research a { color: var(--l-fg) !important; text-decoration-color: rgb(255 255 255 / 0.3); }
+.home-lin .start__stage { width: 100%; max-width: 60rem; } /* the screenshot reads at its natural size, not blown up */
+.home-lin .start__shot img {
+  width: 100%; padding: 10px; border-radius: 16px; background: #0f1011; border: 1px solid var(--l-line);
+  box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.9);
+}
+/* 3D mark: smaller, resting on the window's top-right corner. */
+.home-lin .hero3d { width: 24%; top: -20%; right: -6%; }
+
+/* ---- Sections: hairline between them, generous space, transparent ground. ---- */
+.home-lin .trust { border-block: 1px solid var(--l-line); }
+.home-lin .trust__row li { color: var(--l-fg-2); font-weight: 450; }
+.home-lin .trust__row li::before { background: rgb(255 255 255 / 0.25); }
+.home-lin .v2 .band { border-top: 1px solid var(--l-line); padding-block: var(--s-12); }
+.home-lin .v2 .band:first-child { border-top: 0; }
+
+/* Type: 590 headings; the paragraph under a section heading is its grey second line. */
+.home-lin .v2 :is(h2, h3) { color: var(--l-fg); font-weight: 590; }
+.home-lin .v2 h2 { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.2; letter-spacing: -0.014em; }
+.home-lin .v2 .sechead > p:not(.eyebrow):not(.home-scene__title), .home-lin .v2 .sechead h2 + p { color: var(--l-fg-2); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem); }
+.home-lin .v2 :is(p, li, dd) { color: var(--l-fg-2); }
+.home-lin .v2 :is(strong, dt, h3) { color: var(--l-fg); }
+.home-lin .v2 .eyebrow { color: var(--l-fg-2) !important; letter-spacing: 0.08em; }
+.home-lin .home-scene__title { color: var(--l-fg) !important; }
+
+/* Links: light and underlined, not blue. */
+.home-lin a.textlink, .home-lin .v2 p a, .home-lin .home-cards__go { color: var(--l-fg) !important; text-decoration-color: rgb(255 255 255 / 0.3); }
+.home-lin a.textlink:hover { text-decoration-color: var(--l-fg); }
+
+/* Cards: flat, hairline border, 12px radius, no glass or glow. */
+.home-lin :is(.v2 .home-steps li, .v2 .home-cards a, .pscene) {
+  background: var(--l-card) !important; border: 1px solid var(--l-line) !important; border-radius: 12px !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+.home-lin .v2 .home-cards a:hover { background: var(--l-card-hover) !important; border-color: rgb(255 255 255 / 0.16) !important; }
+.home-lin .v2 .home-steps__shot { background: #0f1011 !important; border-bottom: 1px solid var(--l-line) !important; }
+.home-lin .v2 .home-steps__shot img { border-radius: 8px; }
+.home-lin .v2 .home-steps__n { background: rgb(255 255 255 / 0.06); color: var(--l-fg); border: 1px solid var(--l-line); font-weight: 500; }
+.home-lin .home-shot img { border-radius: 12px; border-color: var(--l-line); background: #0f1011; padding: 8px; }
+.home-lin .pscene__step { border-color: var(--l-line); }

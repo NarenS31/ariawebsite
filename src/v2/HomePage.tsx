@@ -4,6 +4,7 @@ import { Reveal } from "./motion";
 import StartHero from "../practice/StartHero";
 import { Preloader } from "../system/Preloader";
 import { PaceScene } from "../system/PaceScene";
+import "../system/home-linear.css";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [
@@ -30,6 +31,7 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 export default function HomePage() {
   return (
     <SitePage theme="dark">
+      <div className="home-lin">
       <Preloader />
       <StartHero dark />
       {/* Each fact restates existing copy: no account (StartHero, /practice), the hint stages (ladder.ts), who checks a step
@@ -194,6 +196,7 @@ export default function HomePage() {
             </ul>
           </div>
         </section>
+      </div>
       </div>
     </SitePage>
   );
