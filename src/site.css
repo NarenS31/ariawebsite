@@ -47,10 +47,8 @@
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 /* secondary */
-.start__btn,
-.v2 .btn2--line { color: var(--ink); background: #fff; border: 1.5px solid var(--ink); }
-.start__btn:hover,
-.v2 .btn2--line:hover { background: #f7f5ef; }
+.start__btn { color: var(--ink); background: #fff; border: 1.5px solid var(--ink); }
+.start__btn:hover { background: #f7f5ef; }
 /* primary */
 .start__btn--primary,
 .btn,
@@ -68,13 +66,6 @@
 .trust__row li::before { content: ""; position: absolute; inset-inline-start: 0; top: .45em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); }
 @media (max-width: 64rem) { .trust__row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 35rem) { .trust__row { grid-template-columns: minmax(0, 1fr); } }
-
-/* ---------------------------------------------------------------- 4. how it works: three columns, same-size product images */
-.v2 .home-steps li { display: flex; flex-direction: column; padding: 0 0 1.5rem; overflow: hidden; }
-.v2 .home-steps li > :not(figure) { margin-inline: 1.3rem; }
-.v2 .home-steps__shot { position: relative; margin: 0 0 1.25rem; aspect-ratio: 16 / 10; overflow: hidden; background: #fbfaf6; border-bottom: 1px solid var(--rule); }
-.v2 .home-steps__shot img { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; }
-.v2 .home-steps__n { width: 1.9rem; height: 1.9rem; margin-bottom: .75rem; font-size: .9rem; }
 
 /* ---------------------------------------------------------------- 5. two-column product sections (tutors) and framed screenshots */
 .v2 .home-split { align-items: center; }
@@ -100,22 +91,11 @@
 
 /* ---------------------------------------------------------------- 7. footer: wordmark and credit on the left, three link groups on the right */
 footer { background: #f7f5ef; border-top: 1px solid var(--rule); }
-footer .footer-meta.footer-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: start; gap: 2rem clamp(2rem, 6vw, 5rem); max-width: var(--shell); margin-inline: auto; padding: clamp(2.5rem, 5vw, 3.5rem) var(--page-gutter); min-height: 0; }
 footer .footer-wordmark { grid-column: 1; grid-row: 1; }
-footer .footer-about { grid-column: 1; grid-row: 2; max-width: 34ch; }
-footer .footer-about p { margin: 0 0 .5rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
-footer .footer-meta > .footer-groups { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(3, minmax(9rem, max-content)); gap: 1.5rem clamp(2rem, 4vw, 3.5rem); }
 footer .footer-group { gap: .55rem; }
-footer .footer-meta .footer-group__h { margin: 0 0 .25rem; color: var(--ink); font-family: inherit; font-size: var(--fs-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 footer .footer-group a { color: var(--ink-2); font-size: .9375rem; font-weight: 400; text-decoration: none; }
 footer .footer-group a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 footer .footer-group a:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
-@media (max-width: 64rem) {
-  footer .footer-meta.footer-meta { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  footer .footer-about { grid-row: 2; }
-  footer .footer-meta > .footer-groups { grid-column: 1; grid-row: 3; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 35rem) { footer .footer-meta > .footer-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- 8. site-wide cleanup */
 /* One heading style on /about, /method, /research, /pace, /methodology (and the homepage): display size for page titles,
@@ -160,8 +140,7 @@ body { font-size: var(--fs-body); }
 .sbx__table th { color: var(--ink); }
 .methodology-next .kicker { color: #d9d4c2; }
 /* Monospace is for code, BibTeX and math steps only; every label-type element uses the body family. */
-.state, .status__list li b, .v2 .sidenav__title, .v2 .table thead th, .v2 .miniphases li span:first-child, .pill, .tl__phase,
-.paper-meta dt, .methodology-status span, .methodology-status small { font-family: var(--font-body); }
+.state, .v2 .sidenav__title, .v2 .table thead th, .v2 .miniphases li span:first-child, .pill, .tl__phase, .paper-meta dt, .methodology-status span, .methodology-status small { font-family: var(--font-body); }
 .methodology-hero > .kicker { font-size: var(--fs-label); }
 /* /about mission statement and /pace headline numbers: same weight as every other heading */
 .v2 .mission { max-width: 30ch; font-size: var(--fs-heading); font-weight: 700; line-height: 1.2; letter-spacing: -.015em; }
