@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BlurIn } from "@/src/system/BlurIn";
 import { PointerLight } from "@/src/system/PointerLight";
+import { pixelFontScope } from "@/src/fonts/pixel";
 
 // Internal preview of the 2026-12 design system. Not linked from the site and not indexed.
 export const metadata: Metadata = { title: "Design system | ARIA", robots: { index: false, follow: false } };
@@ -46,7 +47,7 @@ function Kit({ dark }: { dark: boolean }) {
 
 export default function SystemPage() {
   return (
-    <main>
+    <main className={pixelFontScope}>
       <section data-theme="dark" style={{ padding: "var(--s-6) 0" }}>
         <div className="sys-wrap" style={{ display: "grid", gap: "var(--s-2)", gridTemplateColumns: "repeat(auto-fit, minmax(10rem, 1fr))" }}>
           {SWATCHES.map(([name, hex, use]) => (

@@ -6,6 +6,7 @@ import { Preloader } from "../system/Preloader";
 import { PaceScene } from "../system/PaceScene";
 import { HowShowcase } from "../system/HowShowcase";
 import "../system/home-linear.css";
+import { pixelFontScope } from "../fonts/pixel";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [
@@ -32,7 +33,7 @@ export function JoinCards({ compact = false }: { compact?: boolean }) {
 export default function HomePage() {
   return (
     <SitePage theme="dark">
-      <div className="home-lin">
+      <div className={`home-lin ${pixelFontScope}`}>
       <Preloader />
       <StartHero dark />
       {/* Each fact restates existing copy: no account (StartHero, /practice), the hint stages (ladder.ts), who checks a step
