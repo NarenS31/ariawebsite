@@ -45,6 +45,7 @@ const navGroups: { id: string; label: string; columns: { title: string; links: N
     { title: "Project", links: [
       { label: "About ARIA", href: "/about", note: "A student-led research initiative." },
       { label: "Team", href: "/team", note: "Naren Saravanan and Karthik Malireddy." },
+      { label: "Updates", href: "/updates", note: "What has changed, newest first." },
     ] },
     { title: "Get involved", links: [
       { label: "Join ARIA", href: "/join" },
@@ -73,6 +74,7 @@ const footerGroups = [
   { label: "Project", links: [
     { label: "About", href: "/about" },
     { label: "Team", href: "/team" },
+    { label: "Updates", href: "/updates" },
     { label: "Teacher activity", href: "/activity" },
     { label: "For educators", href: "/participate" },
     { label: "For students", href: "/students" },
