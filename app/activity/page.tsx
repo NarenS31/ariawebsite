@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import "@/src/system/content-linear.css";
 import TeacherActivity from "../../src/TeacherActivity";
 
-export const metadata: Metadata = {title: "Would You Step In? | ARIA", description: "Preview eight scripted math tutoring moments and compare your judgment with ARIA's logged decisions."};
+export const metadata: Metadata = shareMeta("/activity", "Would You Step In? | ARIA", "Preview eight scripted math tutoring moments and compare your judgment with ARIA's logged decisions.");
 
 export default function ActivityPage() {
   return <SitePage theme="dark"><div className="clin clin--activity methodology-page outreach-page">

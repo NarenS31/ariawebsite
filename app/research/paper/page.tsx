@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { ResearchShell, ResearchNext } from "@/src/research/ResearchShell";
 
-export const metadata: Metadata = {
-  title: "Paper | ARIA Research Initiative",
-  description:
-    "The ARIA-Pace paper: Evaluating Hint Timing from Logs, CALE-AI 2027 (AAAI-27 workshop, non-archival).",
-};
+export const metadata: Metadata = shareMeta("/research/paper", "Paper | ARIA Research Initiative", "The ARIA-Pace paper: Evaluating Hint Timing from Logs, CALE-AI 2027 (AAAI-27 workshop, non-archival).");
 
 // Drop the PDF at public/papers/aria-cale-aaai.pdf and the download link appears on the next build.
 const PAPER_PDF = "/papers/aria-cale-aaai.pdf";

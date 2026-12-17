@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { PageIntro, Research } from "@/src/AriaExperience";
 import { LegacyHash } from "@/src/research/LegacyHash";
 import { ResearchShell, ResearchNext } from "@/src/research/ResearchShell";
 
-export const metadata: Metadata = {
-  title: "Research | ARIA Research Initiative",
-  description:
-    "ARIA's evidence to date, in short: what has been measured, the paper, the limitations, and where to try the policy.",
-};
+export const metadata: Metadata = shareMeta("/research", "Research | ARIA Research Initiative", "ARIA's evidence to date, in short: what has been measured, the paper, the limitations, and where to try the policy.");
 
 export default function Page() {
   return (

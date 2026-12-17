@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import "@/src/system/content-linear.css";
 
-export const metadata: Metadata = {title: "Privacy and Data | ARIA", description: "What this ARIA website collects and what still needs verification before classroom use."};
+export const metadata: Metadata = shareMeta("/privacy", "Privacy and Data | ARIA", "What this ARIA website collects and what still needs verification before classroom use.");
 
 export default function PrivacyPage() {
   return <SitePage theme="dark"><div className="clin clin--doc methodology-page outreach-page privacy-page">

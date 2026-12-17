@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import "@/src/system/content-linear.css";
 import ResearchBenchmark from "../../src/ResearchBenchmark";
 
-export const metadata: Metadata = {title: "For Researchers | ARIA", description: "ARIA's offline replay, classifier benchmarks, limitations, and specific collaboration needs."};
+export const metadata: Metadata = shareMeta("/researchers", "For Researchers | ARIA", "ARIA's offline replay, classifier benchmarks, limitations, and specific collaboration needs.");
 
 export default function ResearchersPage() {
   return <SitePage theme="dark"><div className="clin clin--doc methodology-page outreach-page">

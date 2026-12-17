@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
 import "@/src/system/forms-linear.css";
 import ParticipationForm from "../../src/ParticipationForm";
 
-export const metadata: Metadata = {title: "For Educators | ARIA", description: "Help plan a reviewed classroom evaluation of ARIA."};
+export const metadata: Metadata = shareMeta("/participate", "For Educators | ARIA", "Help plan a reviewed classroom evaluation of ARIA.");
 
 export default function ParticipatePage() {
   return <SitePage theme="dark"><div className="methodology-page outreach-page forms-lin">
