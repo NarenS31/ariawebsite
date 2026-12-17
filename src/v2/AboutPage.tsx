@@ -61,7 +61,7 @@ export default function AboutPage() {
               <section className="docsec docsec--white" id="mission">
                 <Reveal>
                   <p className="eyebrow">Mission</p>
-                  <p className="mission">ARIA studies when a math tutor should speak up, and when it should stay quiet.</p>
+                  <h2 className="mission">ARIA studies when a math tutor should speak up, and when it should stay quiet.</h2>
                   <p className="lede lede--narrow">
                     A student-led research initiative at Marvin Ridge High School. We measure the timing decision on public data first, build the tutor around it, and talk to teachers before anything reaches a classroom.
                   </p>

@@ -29,7 +29,8 @@
 /* ---------- Type ---------- */
 .forms-lin.forms-lin :is(h1, h2, h3, legend, strong) { color: var(--l-fg); }
 .forms-lin :is(h1, h2, h3) { font-weight: 590; text-wrap: balance; }
-.forms-lin.forms-lin :is(p, li, small) { color: var(--l-fg-2); }
+.forms-lin.forms-lin :is(p, li) { color: var(--l-fg-body, var(--l-fg-2)); }
+.forms-lin.forms-lin small { color: var(--l-fg-2); }
 .forms-lin.forms-lin .kicker {
   font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--l-fg-2);
@@ -49,7 +50,7 @@
   max-width: 22ch; margin: var(--s-1) 0 var(--s-2);
   font-size: clamp(2rem, 1.45rem + 1.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em;
 }
-.forms-lin.outreach-page .methodology-hero > p:not(.kicker) { max-width: 40rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-2); }
+.forms-lin.outreach-page .methodology-hero > p:not(.kicker) { max-width: 40rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-body, var(--l-fg-2)); }
 
 /* Status note: a small hairline card under the lede. */
 .forms-lin.outreach-page .methodology-status {
@@ -69,7 +70,7 @@
   max-width: 30ch; margin: 0 0 var(--s-2);
   font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); line-height: 1.2; letter-spacing: -0.012em;
 }
-.forms-lin.outreach-page .methodology-section > p:not(.kicker) { max-width: 40rem; font-size: 1rem; line-height: 1.65; color: var(--l-fg-2); }
+.forms-lin.outreach-page .methodology-section > p:not(.kicker) { max-width: 40rem; font-size: 1rem; line-height: 1.65; color: var(--l-fg-body, var(--l-fg-2)); }
 .forms-lin .methodology-section > ul { margin: 0 0 var(--s-2); padding-inline-start: 1.25rem; }
 .forms-lin .methodology-section > ul li { margin-block: var(--s-1); line-height: 1.6; }
 .forms-lin .methodology-section > ul li::marker { color: var(--l-fg-2); }
@@ -87,7 +88,7 @@
 .forms-lin--sections .page-intro h1 {
   max-width: 20ch; font-size: clamp(2rem, 1.45rem + 1.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em;
 }
-.forms-lin--sections .page-intro .shell > p:not(.kicker) { max-width: 40rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-2); }
+.forms-lin--sections .page-intro .shell > p:not(.kicker) { max-width: 40rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-body, var(--l-fg-2)); }
 .forms-lin--sections > section h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); line-height: 1.2; letter-spacing: -0.012em; }
 .forms-lin--sections .team-list { border-block-start: 1px solid var(--l-line); }
 .forms-lin--sections :is(.team-person, .join-paths, .join-paths > *, .updates-panel, .team-context) { border-color: var(--l-line) !important; }
@@ -149,13 +150,13 @@
 /* Role checkboxes (collaborate): one row per choice, hairline between. */
 .forms-lin .intake-roles { margin: var(--s-4) 0 0; padding: 0; border: 0; }
 .forms-lin .intake-roles legend { margin-block-end: var(--s-1); padding: 0; font-size: 0.9375rem; font-weight: 500; }
-.forms-lin .consent-check { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding-block: 12px; border-top: 1px solid var(--l-line); line-height: 1.55; color: var(--l-fg-2); cursor: pointer; }
+.forms-lin .consent-check { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding-block: 12px; border-top: 1px solid var(--l-line); line-height: 1.55; color: var(--l-fg-body, var(--l-fg-2)); cursor: pointer; }
 .forms-lin .consent-check:last-of-type { border-bottom: 1px solid var(--l-line); }
 .forms-lin .consent-check input { flex: none; }
 .forms-lin .consent-check strong { font-weight: 590; }
 
 /* Notes between fields and the button. */
-.forms-lin .participation-form > p:not([role]), .forms-lin .participation-form form > p:not([role]) { margin-block: var(--s-3); font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-2); }
+.forms-lin .participation-form > p:not([role]), .forms-lin .participation-form form > p:not([role]) { margin-block: var(--s-3); font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 
 /* Field and form messages. */
 .forms-lin .participation-form label > small[role="alert"] { font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--l-err); }

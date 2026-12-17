@@ -13,3 +13,8 @@ html[data-pref="light"] [data-theme="dark"] { --l-fg-body: #34373c; }
   .sechead > p, .c-6 > p, .start__sub, .howsc__more p, .home-tutor__see dd, .trust__row li, .home-cards a p
 ),
 [data-theme="dark"] :is(.updates__body p, .team-head .lede) { color: var(--l-fg-body); }
+
+/* /about: the mission line is now an h2 (for heading order); keep the look it had as a paragraph. */
+.v2 .docsec h2.mission { margin: 0; max-width: 30ch; font-weight: 700; }
+/* /research/results: the metric tile titles are now h2 (for heading order); keep the h3 look they had. */
+.rpage .metric-tile .metric-tile__h { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }

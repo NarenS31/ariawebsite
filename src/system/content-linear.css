@@ -40,7 +40,7 @@ html[data-pref="light"] .sys-page:has(.clin) .site-header .site-nav { background
 .sys-page .clin h1 { font-size: clamp(2rem, 1.45rem + 1.9vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em; }
 .sys-page .clin h2 { line-height: 1.25; letter-spacing: -0.012em; }
 .sys-page .clin h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.005em; }
-.sys-page .clin :is(p, li, dd, td, blockquote) { color: var(--l-fg-2); }
+.sys-page .clin :is(p, li, dd, td, blockquote) { color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin :is(strong, b, th) { color: var(--l-fg); font-weight: 590; }
 .sys-page .clin .kicker {
   display: block; margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500;
@@ -79,7 +79,7 @@ html[data-pref="light"] .sys-page:has(.clin) .site-header .site-nav { background
 .sys-page .clin .methodology-hero { display: block; padding: 0 0 var(--s-8); }
 .sys-page .clin .methodology-hero h1 { max-width: 20ch; margin: 0; font-size: clamp(2rem, 1.45rem + 1.9vw, 2.75rem); letter-spacing: -0.022em; }
 .sys-page .clin .methodology-hero > p:not(.kicker) {
-  max-width: 44rem; margin: var(--s-2) 0 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-2);
+  max-width: 44rem; margin: var(--s-2) 0 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-body, var(--l-fg-2));
 }
 .sys-page .clin .methodology-section { padding-block: var(--s-6); border-block-start: 1px solid var(--l-line); }
 .sys-page .clin .methodology-section > h2 { max-width: 30ch; margin: 0 0 var(--s-2); font-size: 1.375rem; }
@@ -187,7 +187,7 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin .methodology-table-wr
   min-height: 40px; min-width: 14rem; max-width: 100%; padding: 0 2rem 0 0.75rem; border: 1px solid var(--l-line-2); border-radius: 8px;
   font: inherit; font-weight: 400; color: var(--l-fg); background-color: var(--l-bg); color-scheme: inherit;
 }
-.sys-page .clin .activity-share .consent-check { display: flex; align-items: flex-start; gap: 0.625rem; margin: 0; font-weight: 400; color: var(--l-fg-2); }
+.sys-page .clin .activity-share .consent-check { display: flex; align-items: flex-start; gap: 0.625rem; margin: 0; font-weight: 400; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin .activity-share .consent-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--l-fg); }
 .sys-page .clin [role="alert"] { color: #ff8f87; }
 html[data-pref="light"] .sys-page .clin [role="alert"] { color: #b42318; }
@@ -197,12 +197,12 @@ html[data-pref="light"] .sys-page .clin [role="alert"] { color: #b42318; }
 .sys-page .clin--method > section.page-intro { margin-block-start: 0; padding-block: calc(var(--banner-height, 4rem) + var(--s-10)) var(--s-8); border-block-start: 0; }
 .sys-page .clin--method .shell { width: min(100% - 2 * var(--s-3), 76rem); }
 .sys-page .clin--method .page-intro h1 { max-width: 20ch; margin: 0 0 var(--s-2); }
-.sys-page .clin--method .page-intro .hero-lede { max-width: 46rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method .page-intro .hero-lede { max-width: 46rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin--method :is(.section-intro, .value-heading) { max-width: 46rem; margin: 0 0 var(--s-6); }
 .sys-page .clin--method .section-intro--split { max-width: none; }
 .sys-page .clin--method :is(.section-intro, .value-heading) h2 { max-width: 24ch; margin: 0 0 var(--s-2); font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); }
 .sys-page .clin--method :is(.section-intro, .value-heading) h3 { margin: 0 0 var(--s-1); font-size: 1.25rem; }
-.sys-page .clin--method :is(.section-intro, .value-heading) > p:not(.kicker) { max-width: 46rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method :is(.section-intro, .value-heading) > p:not(.kicker) { max-width: 46rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin--method .section-intro--split > p { align-self: end; padding: 0; border: 0; }
 .sys-page .clin--method .help-model .section-intro { max-width: 52rem; }
 .sys-page .clin--method .help-model .section-intro h2 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); }
@@ -228,7 +228,7 @@ html[data-pref="light"] .sys-page .clin [role="alert"] { color: #b42318; }
 .sys-page .clin--method .workflow-card__number { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--l-fg); }
 .sys-page .clin--method .workflow-card__verb { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
 .sys-page .clin--method .workflow-card h3 { margin: 0 0 var(--s-1); font-size: 1.0625rem; color: var(--l-fg); }
-.sys-page .clin--method .workflow-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method .workflow-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin--method .workflow-card small {
   margin-top: var(--s-2); padding-top: var(--s-2); border-block-start: 1px solid var(--l-line); font-family: var(--font-mono);
   font-size: var(--t-label); line-height: 1.55; color: var(--l-fg-2);
@@ -248,7 +248,7 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .workflow-thr
 .sys-page .clin--method .level-card__mark span { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
 .sys-page .clin--method .level-card__mark strong { font-family: var(--font-display); font-size: 1.75rem; font-weight: 590; letter-spacing: -0.02em; color: var(--l-fg); }
 .sys-page .clin--method .level-card__body h3 { margin: 0 0 var(--s-1); font-size: 1.125rem; }
-.sys-page .clin--method .level-card__body p { max-width: 52rem; font-size: 0.9375rem; line-height: 1.65; color: var(--l-fg-2); }
+.sys-page .clin--method .level-card__body p { max-width: 52rem; font-size: 0.9375rem; line-height: 1.65; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin--method .level-card__body blockquote {
   max-width: 52rem; margin: var(--s-2) 0; padding: 0 0 0 var(--s-2); background: transparent; border: 0; border-inline-start: 2px solid var(--l-line-2);
   border-radius: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--l-fg);
@@ -260,14 +260,14 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .workflow-thr
 .sys-page .clin--method .watched-card { padding: var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-2); }
 .sys-page .clin--method .watched-card h3 { margin: 0 0 var(--s-1); font-size: 1rem; color: var(--l-fg); }
 .sys-page .clin--method .watched-grid > * .watched-card h3::before { background: var(--l-fg-2); box-shadow: none; }
-.sys-page .clin--method .watched-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method .watched-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 .sys-page .clin--method .watched-card__response { margin-top: var(--s-2); padding-top: var(--s-2); border-block-start: 1px solid var(--l-line); color: var(--l-fg); }
 .sys-page .clin--method .watched-card__response span { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
 .sys-page .clin--method .privacy-note {
-  margin-top: var(--s-4); padding: var(--s-4); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-2);
+  margin-top: var(--s-4); padding: var(--s-4); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-body, var(--l-fg-2));
 }
 .sys-page .clin--method .privacy-note h3 { margin: 0; font-size: 1.125rem; color: var(--l-fg); }
-.sys-page .clin--method .privacy-note p { font-size: 0.9375rem; line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method .privacy-note p { font-size: 0.9375rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .privacy-note .kicker { color: var(--l-fg-2); }
 .sys-page .clin--method #states-summit { max-width: none; margin-top: var(--s-10) !important; padding-top: var(--s-8); border-block-start: 1px solid var(--l-line); }
 .sys-page .clin--method #states-summit > * { max-width: 46rem; }
@@ -293,7 +293,7 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .privacy-note
 .sys-page .clin--method :is(.student-bubble, .aria-bubble) p { color: var(--l-fg); }
 .sys-page .clin--method .signal-line { border-color: var(--l-line); color: var(--l-fg-2); }
 .sys-page .clin--method .signal-line span { font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
-.sys-page .clin--method .playground-note { border-top: 1px solid var(--l-line); font-size: 0.8125rem; line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin--method .playground-note { border-top: 1px solid var(--l-line); font-size: 0.8125rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
 
 /* ---------- Phones ---------- */
 /* Narrow phones hide the logo's sub-label; in the dark tone the only image with alt text is hidden too, which leaves the
