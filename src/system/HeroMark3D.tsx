@@ -101,6 +101,33 @@ export function HeroMark3D() {
       };
       window.addEventListener("pointermove", onMove, { passive: true });
 
+      // Grab and spin: the mark follows the drag 1:1, keeps the release velocity as it decays (no snap), then eases
+      // back to its resting angle (critically damped). While held, it stops following the page pointer.
+      let spin = 0, spinV = 0, tilt = 0, held = false, lastX = 0, lastY = 0, lastT = 0, prevT = performance.now();
+      const onDown = (e: PointerEvent) => {
+        held = true; spinV = 0; lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp;
+        el.setPointerCapture(e.pointerId);
+        el.classList.add("is-grabbing");
+      };
+      const onDrag = (e: PointerEvent) => {
+        if (!held) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY, dtm = Math.max(1, e.timeStamp - lastT);
+        const d = (dx / el.clientWidth) * Math.PI * 1.6;
+        spin += d;
+        spinV = (d / dtm) * 1000;
+        tilt = Math.max(-0.5, Math.min(0.5, tilt + (dy / el.clientHeight) * 1.2));
+        lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp;
+      };
+      const onUp = (e: PointerEvent) => {
+        held = false;
+        if (e.timeStamp - lastT > 80) spinV = 0; // paused before letting go: no throw
+        el.classList.remove("is-grabbing");
+      };
+      el.addEventListener("pointerdown", onDown);
+      el.addEventListener("pointermove", onDrag);
+      el.addEventListener("pointerup", onUp);
+      el.addEventListener("pointercancel", onUp);
+
       // The crossbar grows in once the preloader has handed over.
       let barIn = 0;
       let running = true, raf = 0;
@@ -111,10 +138,22 @@ export function HeroMark3D() {
         const e = 1 - Math.pow(1 - barIn, 3);
         bar.scale.set(1, Math.max(0.001, e), 1); // capsule's long axis is local Y
         glow.material.opacity = e;
-        rx += (tx - rx) * 0.06;
-        ry += (ty - ry) * 0.06;
+        const dt = Math.min(0.05, (t - prevT) / 1000);
+        prevT = t;
+        if (!held) {
+          rx += (tx - rx) * 0.06;
+          ry += (ty - ry) * 0.06;
+          if (Math.abs(spinV) > 0.01) { spin += spinV * dt; spinV *= Math.pow(0.02, dt); } // momentum, decaying
+          else {
+            // Ease back to rest the short way round (critically damped).
+            const rest = Math.round(spin / (Math.PI * 2)) * Math.PI * 2;
+            const k = 1 - Math.exp(-dt / 0.18);
+            spin += (rest - spin) * k;
+            tilt += (0 - tilt) * k;
+          }
+        }
         // No idle bobbing (slow looping motion is a vestibular trigger); the mark moves only in answer to the pointer.
-        mark.rotation.set(rx, ry - 0.35, 0);
+        mark.rotation.set(rx + tilt, ry - 0.35 + spin, 0);
         renderer.render(scene, camera);
         raf = requestAnimationFrame(frame);
       };
@@ -134,6 +173,10 @@ export function HeroMark3D() {
         ro.disconnect();
         document.removeEventListener("visibilitychange", onVis);
         window.removeEventListener("pointermove", onMove);
+        el.removeEventListener("pointerdown", onDown);
+        el.removeEventListener("pointermove", onDrag);
+        el.removeEventListener("pointerup", onUp);
+        el.removeEventListener("pointercancel", onUp);
         scene.traverse((o) => {
           const m = o as T.Mesh;
           m.geometry?.dispose();

@@ -221,7 +221,7 @@
 
 /* ---------- Round 2: 3D mark behind the hero screenshot ---------- */
 .start__stage { position: relative; min-width: 0; isolation: isolate; }
-.hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--ease-out); }
+.hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; touch-action: none; opacity: 0; transition: opacity 1200ms var(--ease-out); }
 .hero3d.is-live { opacity: 1; }
 .hero3d canvas { display: block; width: 100%; height: 100%; }
 
@@ -230,7 +230,7 @@
    Each runs over the element's own entry into view, so it plays forward on the way down and never blocks reading. */
 @supports (animation-timeline: view()) {
   @media screen and (prefers-reduced-motion: no-preference) {
-    [data-theme="dark"] :is(.home-steps__shot, .home-shot, .v2 .figure__plot:not(:has(.pace3d))) {
+    [data-theme="dark"] :is(.home-steps__shot, .home-shot) {
       animation: sys-pic-open linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 280px;
@@ -309,3 +309,35 @@
 .pace3d__key .k-held { background: var(--brand-red); border-radius: 50%; }
 .pace3d__key .k-right { background: var(--brand-paper); border-radius: 50%; }
 @media (min-width: 64rem) { .pace3d__stage { aspect-ratio: 16 / 10; } }
+
+
+/* ---------- Pace charts draw themselves as they scroll in (CSS scroll-driven; static elsewhere) ----------
+   Axes, grid and ticks stay put so the chart is never empty; curves and whiskers trace in, points appear,
+   then labels fade up. Driven by each figure's own position on screen, so it reverses if you scroll back. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-theme="dark"] .v2 .figure__plot { view-timeline-name: --fig; }
+    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve--risk, .fig__whisker, .fig__leader) {
+      stroke-dasharray: 2400; animation: sys-fig-draw linear both; animation-timeline: --fig; animation-range: entry 10% entry 520px;
+    }
+    [data-theme="dark"] .v2 .figure__plot .fig__pt {
+      transform-box: fill-box; transform-origin: center;
+      animation: sys-fig-pop linear both; animation-timeline: --fig; animation-range: entry 160px entry 560px;
+    }
+    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve:not(.fig__curve--risk), .fig__thr, .fig__pt-label, .fig__pt-sub, .fig__note, .fig__chip-text, .fig__better, .fig__later, .fig__wait) {
+      animation: sys-fig-fade linear both; animation-timeline: --fig; animation-range: entry 320px entry 640px;
+    }
+  }
+}
+@keyframes sys-fig-draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
+@keyframes sys-fig-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
+@keyframes sys-fig-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Team cards lean toward the pointer (HeroTilt) with a soft light following it (.sys-lit). */
+.team-page .people__item { list-style: none; min-width: 0; perspective: 1400px; }
+[data-theme="dark"] .team-page .person.sys-lit::before { z-index: 1; border-radius: inherit;
+  background: radial-gradient(18rem circle at var(--mx, 50%) var(--my, 30%), color-mix(in oklab, var(--brand-paper) 10%, transparent), transparent 65%); }
+
+/* The 3D mark can be grabbed once it is live (desktop with WebGL only); before that it never blocks clicks. */
+.hero3d.is-live { pointer-events: auto; cursor: grab; }
+.hero3d.is-grabbing { cursor: grabbing; }

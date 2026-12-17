@@ -1,5 +1,6 @@
 import { SitePage } from "../AriaExperience";
 import { Reveal } from "./motion";
+import { HeroTilt } from "../system/HeroTilt";
 
 // TODO(team): confirm role titles and add the bios (set `bio`; the bio block stays hidden until then).
 const people = [
@@ -37,7 +38,8 @@ export default function TeamPage() {
           <div className="wrap">
             <ul className="people">
               {people.map((p, i) => (
-                <Reveal as="li" className="person" key={p.name} delay={i * 80}>
+                <Reveal as="li" className="people__item" key={p.name} delay={i * 80}>
+                  <HeroTilt className="person" strength={0.55} light>
                   <div className="person__photo">
                     {/* TODO(team): replace with the final portrait; alt text should describe the photo */}
                     <img src={p.photo} alt={p.name} width={320} height={320} loading="lazy" style={{ objectPosition: p.photoPosition }} />
@@ -54,6 +56,7 @@ export default function TeamPage() {
                       {p.email}
                     </a>
                   </div>
+                  </HeroTilt>
                 </Reveal>
               ))}
             </ul>
