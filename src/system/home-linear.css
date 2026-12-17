@@ -36,7 +36,7 @@
 /* Type: 590 headings; the paragraph under a section heading is its grey second line. */
 .home-lin .v2 :is(h2, h3) { color: var(--l-fg); font-weight: 590; }
 .home-lin .v2 h2 { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.25rem); line-height: 1.2; letter-spacing: -0.014em; }
-.home-lin .v2 .sechead > p:not(.eyebrow):not(.home-scene__title), .home-lin .v2 .sechead h2 + p { color: var(--l-fg-2); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem); }
+.home-lin .v2 .sechead > p:not(.eyebrow):not(.home-scene__title), .home-lin .v2 .sechead h2 + p { color: var(--l-fg-body, var(--l-fg-2)); font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem); }
 .home-lin .v2 :is(p, li, dd) { color: var(--l-fg-2); }
 .home-lin .v2 :is(strong, dt, h3) { color: var(--l-fg); }
 .home-lin .v2 .eyebrow { color: var(--l-fg-2) !important; letter-spacing: 0.08em; }

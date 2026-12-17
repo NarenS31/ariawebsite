@@ -1,0 +1,327 @@
+/* Older content pages (/privacy, /researchers, /activity, /method) in the same Linear-like register as /research and
+   /updates: flat near-black, no glows, 590-weight headings, grey body copy, Geist Mono labels, hairline cards with a
+   12px radius and hairlines between sections. Everything is scoped to .clin (added on each page's wrapper), and every
+   colour comes from the --l-* tokens below, so the light preference (html[data-pref="light"]) only re-points tokens
+   plus a few rules from light-pref.css that would otherwise win. Imported by the four page files only. */
+
+/* ---------- Tokens and ground ---------- */
+.clin {
+  --l-bg: #08090a;
+  --l-fg: #f7f8f8;
+  --l-fg-2: #8a8f98;
+  --l-line: rgb(255 255 255 / 0.08);
+  --l-line-2: rgb(255 255 255 / 0.16);
+  --l-card: rgb(255 255 255 / 0.02);
+  --l-card-hover: rgb(255 255 255 / 0.05);
+  --l-code: rgb(255 255 255 / 0.05);
+  --l-focus: #8cb6f7;
+  color: var(--l-fg-2);
+}
+html[data-pref="light"] .clin {
+  --l-bg: #fbfbfa;
+  --l-fg: #1b1c19;
+  --l-fg-2: #55585e;
+  --l-line: rgb(0 0 0 / 0.09);
+  --l-line-2: rgb(0 0 0 / 0.2);
+  --l-card: #ffffff;
+  --l-card-hover: #f4f4f2;
+  --l-code: rgb(0 0 0 / 0.045);
+  --l-focus: #1b5fd6;
+}
+.sys-page:has(.clin) { --bg: #08090a; --bg-2: #0f1011; background: #08090a; }
+.sys-page:has(.clin) .sys-glow { display: none; }
+.sys-page:has(.clin) .site-header .site-nav { background: color-mix(in oklab, #08090a 92%, transparent); border-block-end-color: rgb(255 255 255 / 0.08); }
+.sys-page:has(.clin) .site-header .site-nav::after { display: none; }
+html[data-pref="light"] .sys-page:has(.clin) { --bg: #fbfbfa; --bg-2: #f2f2ef; background: #fbfbfa; }
+html[data-pref="light"] .sys-page:has(.clin) .site-header .site-nav { background: color-mix(in oklab, #fbfbfa 92%, transparent); border-block-end-color: rgb(0 0 0 / 0.08); }
+
+/* ---------- Shared type ---------- */
+.sys-page .clin :is(h1, h2, h3) { color: var(--l-fg); font-family: var(--font-display); font-weight: 590; text-wrap: balance; }
+.sys-page .clin h1 { font-size: clamp(2rem, 1.45rem + 1.9vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em; }
+.sys-page .clin h2 { line-height: 1.25; letter-spacing: -0.012em; }
+.sys-page .clin h3 { font-size: 1.0625rem; line-height: 1.4; letter-spacing: -0.005em; }
+.sys-page .clin :is(p, li, dd, td, blockquote) { color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin :is(strong, b, th) { color: var(--l-fg); font-weight: 590; }
+.sys-page .clin .kicker {
+  display: block; margin: 0 0 var(--s-2); font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-fg-2);
+}
+.sys-page .clin .kicker::before { display: none; }
+.sys-page .clin a:not(.btn) {
+  color: var(--l-fg); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--l-fg) 32%, transparent);
+  text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color var(--dur-quick) var(--ease-out);
+}
+.sys-page .clin a:not(.btn):hover { text-decoration-color: var(--l-fg); }
+.sys-page .clin :is(a, button, select, input):focus-visible { outline: 2px solid var(--l-focus); outline-offset: 2px; border-radius: 4px; }
+.sys-page .clin code {
+  padding: 0.1em 0.35em; border-radius: 4px; font-family: var(--font-mono); font-size: 0.875em; color: var(--l-fg); background: var(--l-code);
+}
+
+/* Buttons: a light pill for the primary action (as the header's Practice button), a hairline pill otherwise. */
+.sys-page .clin .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em; min-height: 40px; padding: 0 var(--s-3);
+  border: 1px solid var(--l-line-2); border-radius: var(--radius-pill); background: transparent; box-shadow: none;
+  font-family: var(--font-body); font-size: 0.9375rem; font-weight: 550; letter-spacing: -0.005em; color: var(--l-fg); text-decoration: none;
+  cursor: pointer; transform: none;
+  transition: background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out), transform var(--dur-press) ease-out;
+}
+.sys-page .clin .btn:hover { background: var(--l-card-hover); border-color: var(--l-line-2); transform: none; }
+.sys-page .clin .btn:active { transform: scale(0.96); }
+.sys-page .clin :is(.btn--ink, .btn--pear) { color: var(--l-bg); background: var(--l-fg); border-color: var(--l-fg); }
+.sys-page .clin :is(.btn--ink, .btn--pear):hover { background: color-mix(in oklab, var(--l-fg) 88%, var(--l-bg)); border-color: transparent; }
+.sys-page .clin .btn span { color: inherit; transform: none; }
+.sys-page .clin .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.sys-page .clin .btn:focus-visible { outline: 2px solid var(--l-focus); outline-offset: 2px; border-radius: var(--radius-pill); }
+
+/* ---------- Document pages: /privacy, /researchers, /activity ---------- */
+.sys-page .clin.methodology-page { min-height: 0; padding: calc(var(--banner-height, 4rem) + var(--s-10)) 0 var(--s-10); background: transparent; }
+.sys-page .clin .methodology-note { width: min(100% - 2 * var(--s-3), 76rem); max-width: none; margin-inline: auto; }
+.sys-page .clin .methodology-hero { display: block; padding: 0 0 var(--s-8); }
+.sys-page .clin .methodology-hero h1 { max-width: 20ch; margin: 0; font-size: clamp(2rem, 1.45rem + 1.9vw, 2.75rem); letter-spacing: -0.022em; }
+.sys-page .clin .methodology-hero > p:not(.kicker) {
+  max-width: 44rem; margin: var(--s-2) 0 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-body, var(--l-fg-2));
+}
+.sys-page .clin .methodology-section { padding-block: var(--s-6); border-block-start: 1px solid var(--l-line); }
+.sys-page .clin .methodology-section > h2 { max-width: 30ch; margin: 0 0 var(--s-2); font-size: 1.375rem; }
+.sys-page .clin .methodology-section h3 { margin: var(--s-3) 0 var(--s-1); font-size: 1.0625rem; }
+.sys-page .clin .methodology-section :is(p:not(.kicker), li) { max-width: 44rem; font-size: 1rem; line-height: 1.65; }
+.sys-page .clin .methodology-section > p:not(.kicker) { margin: 0 0 var(--s-2); }
+.sys-page .clin .methodology-section > p:last-child { margin-bottom: 0; }
+.sys-page .clin .methodology-section ul { margin: 0 0 var(--s-2); padding-inline-start: 1.25rem; }
+.sys-page .clin .methodology-section li { margin-block: 0.375rem; }
+.sys-page .clin .methodology-section li::marker { color: var(--l-fg-2); }
+.sys-page .clin .methodology-section > .btn { margin-top: var(--s-1); }
+.sys-page .clin .methodology-section > .btn + p { margin-top: var(--s-3); }
+
+/* Doc layout (privacy, researchers): heading in a left column, text on the right, as the /updates changelog. */
+@media (min-width: 64rem) {
+  .sys-page .clin--doc .methodology-section { display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: var(--s-6); align-items: start; }
+  .sys-page .clin--doc .methodology-section > * { grid-column: 2; }
+  .sys-page .clin--doc .methodology-section > :is(h2, .kicker) { grid-column: 1; }
+  .sys-page .clin--doc .methodology-section > h2 { grid-row: 1 / span 30; margin: 0; font-size: 1.25rem; }
+  .sys-page .clin--doc .methodology-section > .kicker + h2 { padding-top: 2rem; }
+  .sys-page .clin--doc .methodology-section > .kicker { grid-row: 1; align-self: start; position: relative; z-index: 1; margin: 0; }
+  .sys-page .clin--doc .methodology-section > .btn { justify-self: start; }
+}
+
+/* Table (researchers benchmark). */
+.sys-page .clin .methodology-table-wrap {
+  margin: var(--s-3) 0 0; overflow-x: auto; background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-2);
+}
+.sys-page .clin .methodology-table-wrap table { width: 100%; min-width: 34rem; border-collapse: collapse; background: transparent; color: inherit; }
+.sys-page .clin .methodology-table-wrap :is(th, td) {
+  padding: 0.875rem 1rem; text-align: left; vertical-align: top; font-size: 0.9375rem; line-height: 1.5; background: transparent;
+  border: 0; border-block-start: 1px solid var(--l-line);
+}
+.sys-page .clin .methodology-table-wrap thead th {
+  border-block-start: 0; padding-block: 0.75rem; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-fg-2);
+}
+.sys-page .clin .methodology-table-wrap tbody th { font-weight: 550; color: var(--l-fg); }
+.sys-page .clin .methodology-table-wrap td:nth-child(2) { color: var(--l-fg); font-variant-numeric: tabular-nums; white-space: nowrap; }
+html[data-pref="light"] .sys-page[data-theme="dark"] .clin .methodology-table-wrap thead th { color: var(--l-fg-2); }
+
+/* Footer links. */
+.sys-page .clin .methodology-footer {
+  display: flex; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-1) var(--s-4); margin: 0; padding: var(--s-4) 0 0;
+  border-block-start: 1px solid var(--l-line); font-size: var(--t-small);
+}
+.sys-page .clin .methodology-footer a { display: inline-flex; align-items: center; min-height: 32px; color: var(--l-fg-2); text-decoration: none; font-weight: 500; }
+.sys-page .clin .methodology-footer a:hover { color: var(--l-fg); }
+
+/* ---------- Teacher activity ---------- */
+.sys-page .clin--activity .methodology-section > :is(p, h2, h3, ol, .activity-choices, .activity-reveals, .activity-share, .activity-join, progress, .activity-progress) { max-width: 46rem; }
+.sys-page .clin .activity-workspace h2 { margin: 0 0 var(--s-3); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); overflow-wrap: anywhere; }
+.sys-page .clin .activity-progress { margin: 0 0 var(--s-1); font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.04em; color: var(--l-fg-2); }
+.sys-page .clin .activity-workspace progress {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 4px; margin: 0 0 var(--s-5); border: 0; border-radius: 2px;
+  background: var(--l-line); color: var(--l-fg); overflow: hidden;
+}
+.sys-page .clin .activity-workspace progress::-webkit-progress-bar { background: var(--l-line); border-radius: 2px; }
+.sys-page .clin .activity-workspace progress::-webkit-progress-value { background: var(--l-fg); border-radius: 2px; transition: width var(--dur-base) var(--ease-out); }
+.sys-page .clin .activity-workspace progress::-moz-progress-bar { background: var(--l-fg); border-radius: 2px; }
+.sys-page .clin .activity-workspace .kicker { margin-bottom: var(--s-1); }
+.sys-page .clin .activity-turns {
+  margin: 0 0 var(--s-4); padding: var(--s-1) var(--s-3) var(--s-1) calc(var(--s-3) + 1.25rem); list-style: decimal;
+  background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px;
+}
+.sys-page .clin .activity-turns li {
+  margin: 0; padding: 0.75rem 0 0.75rem 0.25rem; border-block-start: 1px solid var(--l-line);
+  font-family: var(--font-mono); font-size: 0.9375rem; line-height: 1.55; color: var(--l-fg); overflow-wrap: anywhere;
+}
+.sys-page .clin .activity-turns li:first-child { border-block-start: 0; }
+.sys-page .clin .activity-turns li::marker { color: var(--l-fg-2); font-size: 0.8125rem; }
+.sys-page .clin .activity-workspace h3 { margin: 0 0 var(--s-2); font-size: 1.0625rem; }
+
+/* Choice buttons: equal tiles, clear hover, press and keyboard focus. */
+.sys-page .clin .activity-choices { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-3); }
+.sys-page .clin .activity-workspace .activity-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sys-page .clin .activity-workspace .activity-choices .btn {
+  min-height: 48px; padding: 0 var(--s-2); border-radius: 10px; border-color: var(--l-line-2); background: var(--l-card); font-size: 0.9375rem;
+}
+.sys-page .clin .activity-workspace .activity-choices .btn:hover { background: var(--l-card-hover); border-color: var(--l-fg-2); }
+.sys-page .clin .activity-workspace .activity-choices .btn:focus-visible { border-radius: 10px; }
+.sys-page .clin .activity-workspace .activity-choices .btn:active { transform: scale(0.96); background: var(--l-card-hover); border-color: var(--l-fg); }
+@media (max-width: 40rem) { .sys-page .clin .activity-workspace .activity-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Results. */
+.sys-page .clin .activity-reveals { display: grid; gap: var(--s-1); margin: 0 0 var(--s-3); }
+.sys-page .clin .activity-reveals article { padding: var(--s-2) var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; }
+.sys-page .clin .activity-reveals h3 { margin: 0 0 var(--s-1); font-size: 1rem; overflow-wrap: anywhere; }
+.sys-page .clin .activity-reveals p { margin: 0.25rem 0; font-size: 0.9375rem; }
+.sys-page .clin .activity-reveals blockquote {
+  margin: var(--s-1) 0; padding: 0 0 0 var(--s-2); border-inline-start: 2px solid var(--l-line-2); font-size: 0.9375rem; line-height: 1.55; color: var(--l-fg);
+}
+.sys-page .clin .activity-reveals small { display: block; font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.6; color: var(--l-fg-2); }
+.sys-page .clin :is(.activity-share, .activity-join) {
+  margin: var(--s-3) 0; padding: var(--s-4); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px;
+}
+.sys-page .clin :is(.activity-share, .activity-join) h3 { margin: 0 0 var(--s-1); font-size: 1.125rem; }
+.sys-page .clin :is(.activity-share, .activity-join) p { margin: 0 0 var(--s-2); font-size: 0.9375rem; }
+.sys-page .clin :is(.activity-share, .activity-join) > :last-child { margin-bottom: 0; }
+.sys-page .clin .activity-share form { display: grid; gap: var(--s-2); justify-items: start; }
+.sys-page .clin .activity-share form > p:last-child { margin: 0; }
+.sys-page .clin .activity-share small { font-size: 0.8125rem; color: var(--l-fg-2); }
+.sys-page .clin .activity-share label { display: grid; gap: 0.375rem; font-size: 0.9375rem; font-weight: 500; color: var(--l-fg); }
+.sys-page .clin .activity-share select {
+  min-height: 40px; min-width: 14rem; max-width: 100%; padding: 0 2rem 0 0.75rem; border: 1px solid var(--l-line-2); border-radius: 8px;
+  font: inherit; font-weight: 400; color: var(--l-fg); background-color: var(--l-bg); color-scheme: inherit;
+}
+.sys-page .clin .activity-share .consent-check { display: flex; align-items: flex-start; gap: 0.625rem; margin: 0; font-weight: 400; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin .activity-share .consent-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--l-fg); }
+.sys-page .clin [role="alert"] { color: #ff8f87; }
+html[data-pref="light"] .sys-page .clin [role="alert"] { color: #b42318; }
+
+/* ---------- /method: the older homepage sections in the same register ---------- */
+.sys-page .clin--method > section { position: relative; padding-block: var(--s-10); background: transparent; border-block-start: 1px solid var(--l-line); }
+.sys-page .clin--method > section.page-intro { margin-block-start: 0; padding-block: calc(var(--banner-height, 4rem) + var(--s-10)) var(--s-8); border-block-start: 0; }
+.sys-page .clin--method .shell { width: min(100% - 2 * var(--s-3), 76rem); }
+.sys-page .clin--method .page-intro h1 { max-width: 20ch; margin: 0 0 var(--s-2); }
+.sys-page .clin--method .page-intro .hero-lede { max-width: 46rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin--method :is(.section-intro, .value-heading) { max-width: 46rem; margin: 0 0 var(--s-6); }
+.sys-page .clin--method .section-intro--split { max-width: none; }
+.sys-page .clin--method :is(.section-intro, .value-heading) h2 { max-width: 24ch; margin: 0 0 var(--s-2); font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); }
+.sys-page .clin--method :is(.section-intro, .value-heading) h3 { margin: 0 0 var(--s-1); font-size: 1.25rem; }
+.sys-page .clin--method :is(.section-intro, .value-heading) > p:not(.kicker) { max-width: 46rem; margin: 0; font-size: 1.0625rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin--method .section-intro--split > p { align-self: end; padding: 0; border: 0; }
+.sys-page .clin--method .help-model .section-intro { max-width: 52rem; }
+.sys-page .clin--method .help-model .section-intro h2 { font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem); }
+
+/* For the learner: hairline rows. */
+.sys-page .clin--method .value-rows article { gap: var(--s-4); padding-block: var(--s-4); border-block-start: 1px solid var(--l-line); }
+.sys-page .clin--method .value-number { padding-top: 3px; font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
+.sys-page .clin--method .value-rows h3 { margin: 0 0 var(--s-1); font-size: 1.125rem; }
+.sys-page .clin--method .value-rows article > div p { font-size: 0.9375rem; line-height: 1.6; }
+.sys-page .clin--method .value-example {
+  margin: 0; padding: var(--s-2) var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px;
+  font-size: 1.0625rem; line-height: 1.5; color: var(--l-fg);
+}
+.sys-page .clin--method .value-example > span { margin: 0 0 var(--s-1); font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
+.sys-page .clin--method .value-example > strong { margin-top: var(--s-1); font-size: 0.8125rem; font-weight: 500; color: var(--l-fg-2); }
+
+/* Workflow: four hairline cards, one restrained tone. */
+.sys-page .clin--method .workflow-flow { gap: var(--s-2); }
+.sys-page .clin--method .workflow-card {
+  padding: var(--s-3); color: var(--l-fg-2); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none;
+}
+.sys-page .clin--method .workflow-card__top { margin-bottom: var(--s-3); }
+.sys-page .clin--method .workflow-card__number { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--l-fg); }
+.sys-page .clin--method .workflow-card__verb { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
+.sys-page .clin--method .workflow-card h3 { margin: 0 0 var(--s-1); font-size: 1.0625rem; color: var(--l-fg); }
+.sys-page .clin--method .workflow-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin--method .workflow-card small {
+  margin-top: var(--s-2); padding-top: var(--s-2); border-block-start: 1px solid var(--l-line); font-family: var(--font-mono);
+  font-size: var(--t-label); line-height: 1.55; color: var(--l-fg-2);
+}
+.sys-page .clin--method .workflow-card__arrow { color: var(--l-fg-2); background: var(--l-bg); border-color: var(--l-line); }
+.sys-page .clin--method .workflow-throughline {
+  margin-top: var(--s-2); padding: var(--s-2) var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; color: var(--l-fg);
+}
+.sys-page .clin--method .workflow-throughline span { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: 0.04em; color: var(--l-fg-2); }
+.sys-page .clin--method .workflow-throughline strong { font-size: 0.9375rem; font-weight: 550; color: var(--l-fg); }
+.sys-page .clin--method .workflow-throughline i { font-style: normal; color: var(--l-fg-2); }
+html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .workflow-throughline i { color: var(--l-fg-2); }
+
+/* Four-stage ladder: hairline rows, numbers in the heading colour. */
+.sys-page .clin--method .help-model { background: transparent; }
+.sys-page .clin--method .level-card { gap: var(--s-4); padding-block: var(--s-4); background: transparent; border: 0; border-block-start: 1px solid var(--l-line); border-radius: 0; box-shadow: none; }
+.sys-page .clin--method .level-card__mark span { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
+.sys-page .clin--method .level-card__mark strong { font-family: var(--font-display); font-size: 1.75rem; font-weight: 590; letter-spacing: -0.02em; color: var(--l-fg); }
+.sys-page .clin--method .level-card__body h3 { margin: 0 0 var(--s-1); font-size: 1.125rem; }
+.sys-page .clin--method .level-card__body p { max-width: 52rem; font-size: 0.9375rem; line-height: 1.65; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin--method .level-card__body blockquote {
+  max-width: 52rem; margin: var(--s-2) 0; padding: 0 0 0 var(--s-2); background: transparent; border: 0; border-inline-start: 2px solid var(--l-line-2);
+  border-radius: 0; font-size: 1.0625rem; line-height: 1.5; color: var(--l-fg);
+}
+.sys-page .clin--method .level-card__body small { font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
+
+/* Situations: hairline cards, neutral markers. */
+.sys-page .clin--method .watched-grid { gap: var(--s-2); }
+.sys-page .clin--method .watched-card { padding: var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-2); }
+.sys-page .clin--method .watched-card h3 { margin: 0 0 var(--s-1); font-size: 1rem; color: var(--l-fg); }
+.sys-page .clin--method .watched-grid > * .watched-card h3::before { background: var(--l-fg-2); box-shadow: none; }
+.sys-page .clin--method .watched-card p { font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+.sys-page .clin--method .watched-card__response { margin-top: var(--s-2); padding-top: var(--s-2); border-block-start: 1px solid var(--l-line); color: var(--l-fg); }
+.sys-page .clin--method .watched-card__response span { font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; color: var(--l-fg-2); }
+.sys-page .clin--method .privacy-note {
+  margin-top: var(--s-4); padding: var(--s-4); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-body, var(--l-fg-2));
+}
+.sys-page .clin--method .privacy-note h3 { margin: 0; font-size: 1.125rem; color: var(--l-fg); }
+.sys-page .clin--method .privacy-note p { font-size: 0.9375rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+html[data-pref="light"] .sys-page[data-theme="dark"] .clin--method .privacy-note .kicker { color: var(--l-fg-2); }
+.sys-page .clin--method #states-summit { max-width: none; margin-top: var(--s-10) !important; padding-top: var(--s-8); border-block-start: 1px solid var(--l-line); }
+.sys-page .clin--method #states-summit > * { max-width: 46rem; }
+
+/* Summit playground. */
+.sys-page .clin--method .reasoning-examples :is(.section-intro, .thought-playground) { max-width: 46rem; margin-inline: 0; }
+.sys-page .clin--method #language-signals-summit { margin-top: var(--s-8); }
+.sys-page .clin--method .thought-playground { padding: var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none; color: var(--l-fg-2); }
+.sys-page .clin--method .playground-top { border-bottom: 1px solid var(--l-line); color: var(--l-fg-2); }
+.sys-page .clin--method .playground-top > span { font-size: 0.8125rem; color: var(--l-fg-2); }
+.sys-page .clin--method .live-label { font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg); }
+.sys-page .clin--method .live-label::before { background: var(--l-fg-2); box-shadow: none; }
+.sys-page .clin--method .state-tabs button {
+  min-height: 36px; padding: 0 var(--s-2); border: 1px solid var(--l-line-2); border-radius: var(--radius-pill); background: transparent;
+  font-size: 0.875rem; font-weight: 500; color: var(--l-fg-2); box-shadow: none;
+  transition: background-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out), transform var(--dur-press) ease-out;
+}
+.sys-page .clin--method .state-tabs button:hover { color: var(--l-fg); background: var(--l-card-hover); }
+.sys-page .clin--method .state-tabs button:active { transform: scale(0.96); }
+.sys-page .clin--method .state-tabs button[aria-selected="true"] { color: var(--l-bg); background: var(--l-fg); border-color: var(--l-fg); }
+.sys-page .clin--method :is(.student-bubble, .aria-bubble) { background: var(--l-card); border: 1px solid var(--l-line); border-radius: 10px; box-shadow: none; color: var(--l-fg); }
+.sys-page .clin--method :is(.student-bubble, .aria-bubble) span { font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
+.sys-page .clin--method :is(.student-bubble, .aria-bubble) p { color: var(--l-fg); }
+.sys-page .clin--method .signal-line { border-color: var(--l-line); color: var(--l-fg-2); }
+.sys-page .clin--method .signal-line span { font-family: var(--font-mono); font-size: var(--t-label); color: var(--l-fg-2); }
+.sys-page .clin--method .playground-note { border-top: 1px solid var(--l-line); font-size: 0.8125rem; line-height: 1.6; color: var(--l-fg-body, var(--l-fg-2)); }
+
+/* ---------- Phones ---------- */
+/* Narrow phones hide the logo's sub-label; in the dark tone the only image with alt text is hidden too, which leaves the
+   home link without a name. Keep the label for screen readers only (root fix belongs in AriaLogo / light-pref.css). */
+@media (max-width: 27rem) {
+  .sys-page:has(.clin) .site-nav .aria-logo__sub {
+    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+}
+@media (max-width: 40rem) {
+  .sys-page .clin .methodology-table-wrap table { min-width: 0; }
+  .sys-page .clin .methodology-table-wrap :is(th, td) { padding: 0.75rem 0.625rem; font-size: 0.875rem; }
+  .sys-page .clin .methodology-table-wrap td:nth-child(2) { white-space: normal; }
+  .sys-page .clin.methodology-page { padding-top: calc(var(--banner-height, 4rem) + var(--s-6)); }
+  .sys-page .clin .methodology-hero { padding-bottom: var(--s-5); }
+  .sys-page .clin .methodology-section { padding-block: var(--s-5); }
+  .sys-page .clin .methodology-section > h2 { font-size: 1.25rem; }
+  .sys-page .clin .activity-turns { padding-inline: calc(var(--s-2) + 1.25rem) var(--s-2); }
+  .sys-page .clin :is(.activity-share, .activity-join) { padding: var(--s-3); }
+  .sys-page .clin .activity-share select { min-width: 0; width: 100%; }
+  .sys-page .clin .activity-share form { justify-items: stretch; }
+  .sys-page .clin--method > section { padding-block: var(--s-8); }
+  .sys-page .clin--method > section.page-intro { padding-block: calc(var(--banner-height, 4rem) + var(--s-6)) var(--s-6); }
+  .sys-page .clin--method .value-rows article { gap: var(--s-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sys-page .clin :is(.btn, .state-tabs button, a) { transition: none; }
+  .sys-page .clin :is(.btn, .state-tabs button):active { transform: none; }
+  .sys-page .clin .activity-workspace progress::-webkit-progress-value { transition: none; }
+}

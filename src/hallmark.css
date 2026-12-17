@@ -1541,7 +1541,7 @@ section {
   line-height: 0.9;
 }
 
-.metric-tile h3 {
+.metric-tile h3, .metric-tile .metric-tile__h {
   max-width: 24ch;
   margin-block-end: var(--space-sm);
   font-size: var(--text-md);

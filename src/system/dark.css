@@ -4,7 +4,7 @@
 [data-theme="dark"] {
   /* v2.css */
   --v2-ink: var(--brand-paper);
-  --v2-ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --v2-ink-2: color-mix(in oklab, var(--brand-paper) 86%, transparent);
   --v2-muted: color-mix(in oklab, var(--brand-paper) 60%, transparent);
   --v2-white: transparent;
   --v2-warm: transparent;
@@ -14,12 +14,12 @@
   --v2-focus: var(--brand-gold);
   /* site.css */
   --ink: var(--brand-paper);
-  --ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --ink-2: color-mix(in oklab, var(--brand-paper) 86%, transparent);
   --muted: color-mix(in oklab, var(--brand-paper) 60%, transparent);
   --rule: color-mix(in oklab, var(--brand-paper) 14%, transparent);
   /* hallmark.css / editorial.css */
   --color-ink: var(--brand-paper);
-  --color-ink-2: color-mix(in oklab, var(--brand-paper) 76%, transparent);
+  --color-ink-2: color-mix(in oklab, var(--brand-paper) 86%, transparent);
   --color-paper: var(--brand-night);
   --color-paper-2: var(--brand-night-2);
   --color-rule: color-mix(in oklab, var(--brand-paper) 14%, transparent);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HelpModel, LanguageSignals, PageIntro, SitePage, WatchedStates, Workflow } from "@/src/AriaExperience";
 import { StudentValue } from "@/src/HomeSections";
+import "@/src/system/content-linear.css";
 
 export const metadata: Metadata = {
   title: "Method | ARIA Research Initiative",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function MethodPage() {
   return (
     <SitePage theme="dark">
+      <div className="clin clin--method">
       <PageIntro kicker="Method" title="How the tutor decides what to do.">
         A policy that treats staying quiet as a decision, and a four-stage ladder for when it
         does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example
@@ -24,6 +26,7 @@ export default function MethodPage() {
       <HelpModel />
       <WatchedStates />
       <LanguageSignals />
+      </div>
     </SitePage>
   );
 }

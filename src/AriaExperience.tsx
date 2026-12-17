@@ -1356,7 +1356,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
         <div className="section-intro section-intro--split">
           <div>
             <p className="kicker">Results to date</p>
-            <h2>What we have measured so far.</h2>
+            <h1>What we have measured so far.</h1>
           </div>
           <p>
             Software checks on synthetic text test whether the system behaves as designed. An
@@ -1374,7 +1374,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
             >
               <span>{metric.eyebrow}</span>
               <strong>{metric.value}</strong>
-              <h3>{metric.label}</h3>
+              <h2 className="metric-tile__h">{metric.label}</h2>
               <p>{metric.description}</p>
             </Reveal>
           ))}
@@ -1400,7 +1400,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
             </div>
             <p>This benchmark uses synthetic examples without independent human labels. The ARIA-Pace gate does not depend on this classifier.</p>
           </div>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0}>
             <table>
               <thead>
                 <tr>
