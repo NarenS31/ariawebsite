@@ -20,7 +20,7 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
           </div>
           <p className="start__research">
             Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).{" "}
-            <a href="/research#paper">See the research →</a>
+            <a href="/research/paper">See the research →</a>
           </p>
         </div>
         <div className="start__stage">

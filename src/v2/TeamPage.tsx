@@ -47,9 +47,9 @@ export default function TeamPage() {
                   <div className="person__body">
                     <h2>{p.name}</h2>
                     <p className="person__role">{p.role}</p>
-                    {/* Authorship as listed on /research#paper. */}
+                    {/* Authorship as listed on /research/paper. */}
                     <p className="person__paper">
-                      Co-author, <a href="/research#paper">Evaluating Hint Timing from Logs</a> (CALE-AI 2027)
+                      Co-author, <a href="/research/paper">Evaluating Hint Timing from Logs</a> (CALE-AI 2027)
                     </p>
                     {p.bio && <p className="person__bio">{p.bio}</p>}
                     <a className="textlink" href={`mailto:${p.email}`}>

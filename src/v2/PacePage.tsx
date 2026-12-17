@@ -34,7 +34,7 @@ const toc = [
 ];
 
 // Workshop presentation, not a proceedings paper: CALE-AI 2027 is non-archival, so no publisher, booktitle or pages.
-// Authors in paper order, matching /research#paper.
+// Authors in paper order, matching /research/paper.
 const bibtex = `@misc{malireddy2027hinttiming,
   author       = {Malireddy, Karthikeya and Saravanan, Naren},
   title        = {Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay},

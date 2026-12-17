@@ -1,82 +1,46 @@
 import type { Metadata } from "next";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import {
-  IdeasBuildOn,
-  Inspiration,
-  Limitations,
-  PageIntro,
-  Research,
-  SitePage,
-  TestingNext,
-} from "@/src/AriaExperience";
-import Sandbox from "@/src/sandbox/Sandbox";
-import IntegrateSection from "@/src/sandbox/IntegrateSection";
+import { PageIntro, Research } from "@/src/AriaExperience";
+import { LegacyHash } from "@/src/research/LegacyHash";
+import { ResearchShell, ResearchNext } from "@/src/research/ResearchShell";
 
 export const metadata: Metadata = {
   title: "Research | ARIA Research Initiative",
   description:
-    "ARIA's evidence to date: software checks on synthetic text, an offline replay of real student logs, the limitations of each, and the open questions.",
+    "ARIA's evidence to date, in short: what has been measured, the paper, the limitations, and where to try the policy.",
 };
 
-// Drop the PDF at public/papers/aria-cale-aaai.pdf and the download link appears on the next build.
-const PAPER_PDF = "/papers/aria-cale-aaai.pdf";
-
-export default function ResearchPage() {
-  const hasPdf = existsSync(join(process.cwd(), "public", PAPER_PDF));
+export default function Page() {
   return (
-    <SitePage theme="dark">
+    <ResearchShell active="">
+      <LegacyHash />
       <PageIntro kicker="Research" title="What the evidence shows, and what it does not.">
         Two kinds of result exist so far: development checks on synthetic text, and an offline
-        replay of real student logs. Neither is a learning result. Each number below says which
-        kind it is, and the limitations section says why each claim is phrased the way it is.
+        replay of real student logs. Neither is a learning result. Each number says which kind it is, and the limitations page says why each claim is phrased the way it is.
       </PageIntro>
       <aside className="research-product" aria-labelledby="research-product-h">
         <h2 id="research-product-h">The product this research is for</h2>
         <p>
           ARIA&rsquo;s free practice tutor lives at <a href="/practice">/practice</a>. A student pastes or types a math problem, works it one step at a
-          time, and gets hints in stages instead of the answer. Tutors can share a room link from <a href="/tutor">/tutor</a>. The research below is
+          time, and gets hints in stages instead of the answer. Tutors can share a room link from <a href="/tutor">/tutor</a>. The research on these pages is
           about the timing rule inside that tutor: when to hold a hint back and when to offer one.
         </p>
         <p>
           <a href="/practice">Paste a problem and practice →</a>
         </p>
       </aside>
-      <section id="paper" style={{ maxWidth: "46rem", margin: "0 auto", padding: "0 1.25rem 2rem" }} aria-labelledby="paper-h">
-        <h2 id="paper-h">Paper</h2>
-        {/* TODO before deploy: add the PDF at public/papers/aria-cale-aaai.pdf. This page is static, so the file is
-              checked at build time: the download link replaces "PDF coming soon" on the next build. */}
-        <dl className="paper-meta">
-          <div>
-            <dt>Title</dt>
-            <dd>Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay</dd>
-          </div>
-          <div>
-            <dt>Authors</dt>
-            {/* Paper order, as confirmed by the authors on 2026-12-16. */}
-            <dd>Karthikeya Malireddy and Naren Saravanan</dd>
-          </div>
-          <div>
-            <dt>Venue</dt>
-            <dd>CALE-AI 2027, a workshop at AAAI-27, Montréal, February 23, 2027 (non-archival)</dd>
-          </div>
-        </dl>
-        <p>
-          Our paper on ARIA-Pace was accepted at the AAAI CALE-AI Workshop. Acceptance means reviewers judged the work
-          suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
-          synthetic checks described below, and nothing on this site has been shown to improve learning.
-        </p>
-        <p>Camera-ready version in preparation.</p>
-        <p>{hasPdf ? <a href={PAPER_PDF}>Download the paper (PDF)</a> : "PDF coming soon."}</p>
+      <Research compact />
+      <section className="rcards" aria-labelledby="rcards-h">
+        <h2 id="rcards-h" className="sys-sr">Research pages</h2>
+        <ul>
+          <li><a href="/research/paper"><span className="sys-label">Paper</span><strong>Evaluating Hint Timing from Logs</strong><span>CALE-AI 2027, a workshop at AAAI-27. Title, authors, venue and what acceptance means.</span></a></li>
+          <li><a href="/research/results"><span className="sys-label">Results</span><strong>What we have measured so far.</strong><span>The timing model on held-out students, the problem bank, the language classifier, and the evidence gates.</span></a></li>
+          <li><a href="/research/limitations"><span className="sys-label">Limitations</span><strong>What the current evidence does not show.</strong><span>Why each claim is phrased the way it is, and the questions only students and teachers can answer.</span></a></li>
+          <li><a href="/research/try"><span className="sys-label">Try it</span><strong>Replay three sessions.</strong><span>Watch the ARIA-Pace gate and a speak-on-every-wrong-step tutor decide on the same answers.</span></a></li>
+          <li><a href="/research/api"><span className="sys-label">API</span><strong>Three lines to gate your own tutor.</strong><span>The Python package and the free endpoint that run the same frozen policy.</span></a></li>
+          <li><a href="/research/background"><span className="sys-label">Background</span><strong>Ideas this builds on.</strong><span>The learning-sciences research behind the question, and what ARIA does not test.</span></a></li>
+        </ul>
       </section>
-      <Research />
-      <Limitations />
-      {/* Moved from the homepage: the policy replay (with its profile table and the simulated-student audit figure) and the API. */}
-      <Sandbox />
-      <IntegrateSection />
-      <TestingNext />
-      <IdeasBuildOn />
-      <Inspiration />
-    </SitePage>
+
+    </ResearchShell>
   );
 }
