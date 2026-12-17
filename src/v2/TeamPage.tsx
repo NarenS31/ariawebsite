@@ -8,7 +8,7 @@ const people = [
     name: "Naren Saravanan",
     role: "Co-founder & researcher", // TODO: confirm role text with Naren and Karthik
     email: "11narensara11@gmail.com",
-    photo: "/naren-saravanan.jpg",
+    photo: "/naren-saravanan.webp",
     photoPosition: "center 25%",
     bio: "", // TODO: Naren writes a 2–3 sentence bio
   },
@@ -16,7 +16,7 @@ const people = [
     name: "Karthik Malireddy",
     role: "Co-founder & researcher", // TODO: confirm role text with Naren and Karthik
     email: "malireddykarthikeya@gmail.com",
-    photo: "/karthik-malireddy.jpg",
+    photo: "/karthik-malireddy.webp",
     photoPosition: "center 0%",
     bio: "", // TODO: Karthik writes a 2–3 sentence bio
   },
