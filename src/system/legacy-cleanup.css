@@ -33,3 +33,7 @@
 /* /pace headline numbers: a gold hairline above each, matching the other hairlines. */
 [data-theme="dark"] .bignums > div { border-top-width: 1px !important; }
 [data-theme="dark"] .joincard:not(.joincard--yellow) a { text-decoration-color: currentColor; }
+
+/* Skip link on the dark pages: --color-ink is swapped to cream there and links are light blue, which left light blue
+   on cream (about 2:1) when it slides in on Tab. Dark text on cream, as on the light pages. */
+[data-theme="dark"] a.skip-link, [data-theme="dark"] a.skip-link:visited { color: #08090a; background: #f3f1ea; text-decoration-color: currentColor; }
