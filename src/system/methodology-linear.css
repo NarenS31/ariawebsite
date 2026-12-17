@@ -1,0 +1,139 @@
+/* /methodology in the Linear-like register of the other content pages (/privacy, /researchers): it uses the .clin
+   wrapper and the .clin--doc layout from content-linear.css, and this file only adds the pieces that page alone has
+   (status card, five-gate list, result cards, glossary, limitations, closing note, wide ledger tables). Every colour is
+   a --l-* token, so the light preference only re-points tokens. Imported by app/methodology/page.tsx only. */
+
+/* ---------- Hero ---------- */
+.sys-page .clin--methodology .methodology-hero { display: block; }
+.sys-page .clin--methodology .methodology-hero > .kicker { margin-bottom: var(--s-2); }
+.sys-page .clin--methodology .methodology-hero > p:not(.kicker) { max-width: 44rem; margin-top: var(--s-3); }
+
+/* Current status: one hairline card under the lede, label / value / note. */
+.sys-page .clin--methodology .methodology-status {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.25rem var(--s-3);
+  max-width: 44rem; min-height: 0; margin: var(--s-5) 0 0; padding: var(--s-2) var(--s-3);
+  color: var(--l-fg-2); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none;
+}
+.sys-page .clin--methodology .methodology-status span {
+  grid-row: 1 / span 2; margin: 0; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-fg-2);
+}
+.sys-page .clin--methodology .methodology-status strong {
+  margin: 0; font-family: var(--font-body); font-size: 1rem; font-weight: 590; line-height: 1.4; letter-spacing: -0.005em; color: var(--l-fg);
+}
+.sys-page .clin--methodology .methodology-status small {
+  grid-column: 2; font-family: var(--font-body); font-size: 0.875rem; line-height: 1.5; color: var(--l-fg-2);
+}
+html[data-pref="light"] .sys-page[data-theme="dark"] .clin--methodology .methodology-status span { color: var(--l-fg-2); }
+
+/* ---------- Sections ---------- */
+/* Limitations and the closing note sit between hairlines like every other section (they were coloured panels). */
+.sys-page .clin--methodology :is(.methodology-limitations, .methodology-next) {
+  margin: 0; padding: var(--s-6) 0; color: var(--l-fg-2); background: transparent; border: 0;
+  border-block-start: 1px solid var(--l-line); border-radius: 0; box-shadow: none;
+}
+.sys-page .clin--methodology :is(.methodology-section, .methodology-limitations, .methodology-next) h2 {
+  max-width: 30ch; margin: 0 0 var(--s-2); font-size: 1.375rem; color: var(--l-fg);
+}
+.sys-page .clin--methodology .methodology-section > h3 { margin: var(--s-3) 0 var(--s-1); }
+
+/* Five gates: hairline rows, mono number in a narrow column. */
+.sys-page .clin--methodology .methodology-process {
+  display: grid; max-width: 44rem; margin: var(--s-3) 0 0; padding: 0; list-style: none;
+  border: 0; border-block-start: 1px solid var(--l-line) !important;
+}
+.sys-page .clin--methodology .methodology-process li {
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--s-2); max-width: none; margin: 0; padding: var(--s-3) 0;
+  border: 0; border-block-end: 1px solid var(--l-line);
+}
+.sys-page .clin--methodology .methodology-process li > span {
+  padding-top: 0.1875rem; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.04em; color: var(--l-fg-2);
+}
+.sys-page .clin--methodology .methodology-process h3 { margin: 0 0 0.375rem; font-size: 1.0625rem; }
+.sys-page .clin--methodology .methodology-process p { max-width: none; margin: 0; font-size: 0.9375rem; line-height: 1.6; }
+
+/* Evidence ledger: three hairline cards with the figure in the heading colour. */
+.sys-page .clin--methodology .methodology-result-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); margin: 0 0 var(--s-2);
+}
+.sys-page .clin--methodology .methodology-result-grid article {
+  display: flex; flex-direction: column; padding: var(--s-3); color: var(--l-fg-2);
+  background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none;
+}
+.sys-page .clin--methodology .methodology-result-grid strong {
+  display: block; margin: 0 0 var(--s-2); font-family: var(--font-display); font-size: 2.25rem; font-weight: 590;
+  line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--l-fg);
+}
+.sys-page .clin--methodology .methodology-result-grid h3 { margin: 0 0 var(--s-1); font-size: 1rem; }
+.sys-page .clin--methodology .methodology-result-grid p { max-width: none; margin: 0; font-size: 0.875rem; line-height: 1.6; }
+
+/* Ledger tables: long status text wraps (content-linear keeps column 2 on one line for short figures). */
+.sys-page .clin--methodology .methodology-table-wrap { margin-top: var(--s-2); }
+.sys-page .clin--methodology .methodology-table-wrap table { min-width: 40rem; }
+.sys-page .clin--methodology .methodology-table-wrap td:nth-child(2) { white-space: normal; }
+.sys-page .clin--methodology .methodology-table-wrap tbody th { width: 9rem; }
+@media (min-width: 48rem) {
+  .sys-page .clin--methodology .methodology-table-wrap td:is(:nth-child(2), :nth-child(3)) { width: 24%; }
+}
+.sys-page .clin--methodology .methodology-table-wrap:focus-visible { outline: 2px solid var(--l-focus); outline-offset: 2px; }
+
+/* Glossary and sources: two columns of hairline cards. */
+.sys-page .clin--methodology .methodology-glossary {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); margin: var(--s-2) 0 0;
+}
+.sys-page .clin--methodology .methodology-glossary > div {
+  padding: var(--s-3); background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; box-shadow: none;
+}
+.sys-page .clin--methodology .methodology-glossary dt { margin: 0 0 0.375rem; font-size: 1rem; font-weight: 590; line-height: 1.4; color: var(--l-fg); }
+.sys-page .clin--methodology .methodology-glossary dd { margin: 0; font-size: 0.9375rem; line-height: 1.6; }
+
+/* Limitations: a plain list in the reading measure. */
+.sys-page .clin--methodology .methodology-limitations ul {
+  display: block; max-width: 44rem; margin: 0; padding-inline-start: 1.25rem;
+}
+.sys-page .clin--methodology .methodology-limitations li { margin-block: 0.5rem; padding: 0; font-size: 1rem; line-height: 1.65; }
+.sys-page .clin--methodology .methodology-limitations li::marker { color: var(--l-fg-2); }
+
+/* Closing note. */
+.sys-page .clin--methodology .methodology-next { gap: var(--s-2) var(--s-6); }
+.sys-page .clin--methodology .methodology-next > div > .kicker { margin-bottom: var(--s-2); }
+.sys-page .clin--methodology .methodology-next > p { max-width: 44rem; margin: 0; font-size: 1rem; line-height: 1.65; color: var(--l-fg-body, var(--l-fg-2)); }
+
+/* Footer: byline in small grey, contact link beside it. */
+.sys-page .clin--methodology .methodology-footer { align-items: center; justify-content: space-between; }
+.sys-page .clin--methodology .methodology-footer p { margin: 0; font-size: var(--t-small); color: var(--l-fg-2); }
+.sys-page .clin--methodology .methodology-footer a span { margin-inline-start: 0.25em; }
+
+/* ---------- Desktop: heading in the left column, as /privacy and /researchers ---------- */
+@media (min-width: 64rem) {
+  .sys-page .clin--methodology :is(.methodology-limitations, .methodology-next) {
+    display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: var(--s-6); align-items: start;
+  }
+  .sys-page .clin--methodology .methodology-limitations > * { grid-column: 2; }
+  .sys-page .clin--methodology .methodology-limitations > :is(h2, .kicker) { grid-column: 1; }
+  .sys-page .clin--methodology .methodology-limitations > .kicker { grid-row: 1; margin: 0; position: relative; z-index: 1; }
+  .sys-page .clin--methodology .methodology-limitations > h2 { grid-row: 1 / span 30; margin: 0; padding-top: 2rem; font-size: 1.25rem; }
+  .sys-page .clin--methodology .methodology-limitations > ul { grid-row: 1 / span 30; }
+  .sys-page .clin--methodology .methodology-next > div > h2 { margin: 0; font-size: 1.25rem; }
+  .sys-page .clin--methodology .methodology-next > p { align-self: start; }
+}
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 52rem) {
+  .sys-page .clin--methodology .methodology-result-grid { grid-template-columns: minmax(0, 1fr); }
+  .sys-page .clin--methodology .methodology-result-grid article { display: grid; grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--s-2); }
+  .sys-page .clin--methodology .methodology-result-grid strong { grid-row: 1 / span 2; margin: 0; font-size: 2rem; }
+  .sys-page .clin--methodology .methodology-glossary { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .sys-page .clin--methodology :is(.methodology-limitations, .methodology-next) { padding-block: var(--s-5); }
+  .sys-page .clin--methodology :is(.methodology-section, .methodology-limitations, .methodology-next) h2 { font-size: 1.25rem; }
+  .sys-page .clin--methodology .methodology-status { grid-template-columns: minmax(0, 1fr); padding: var(--s-2); }
+  .sys-page .clin--methodology .methodology-status span { grid-row: auto; margin-bottom: 0.25rem; }
+  .sys-page .clin--methodology .methodology-status small { grid-column: 1; }
+  .sys-page .clin--methodology .methodology-process li { grid-template-columns: 2rem minmax(0, 1fr); gap: var(--s-1); }
+  .sys-page .clin--methodology .methodology-result-grid article,
+  .sys-page .clin--methodology .methodology-glossary > div { padding: var(--s-2); }
+  .sys-page .clin--methodology .methodology-table-wrap table { min-width: 0; }
+  .sys-page .clin--methodology .methodology-footer { flex-direction: column; align-items: flex-start; }
+}
