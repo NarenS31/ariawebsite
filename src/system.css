@@ -313,3 +313,23 @@ footer.sitefoot .sitefoot__links a:hover { color: var(--sf-fg); text-decoration:
   [data-theme="dark"] .site-header .site-nav { background: var(--brand-night); }
   .sys-glow { display: none; }
 }
+
+/* ---------- Forms (join, participate, students, collaborate): labels outside .field-grid had no styles ---------- */
+.participation-form form > label { display: flex; flex-direction: column; gap: var(--s-1); margin-block: var(--s-3); font-weight: 600; }
+.participation-form textarea {
+  width: 100%; min-height: 7rem; resize: vertical; padding: 0.75rem 0.85rem; font: inherit; font-weight: 400; line-height: 1.5;
+  color: inherit; background: #fff; border: 1px solid var(--color-rule-dark, #8a877b); border-radius: 8px;
+}
+.participation-form textarea:focus-visible { outline: 2px solid var(--color-focus, #1b5fd6); outline-offset: 3px; }
+/* Consent: checkbox first, text wrapping beside it. */
+.participation-form form > label:has(> input[type="checkbox"]) { flex-direction: row; align-items: flex-start; gap: var(--s-1); font-weight: 400; line-height: 1.5; }
+.participation-form input[type="checkbox"] { flex: none; width: 20px; height: 20px; margin: 0.15em 0 0; accent-color: #20211d; }
+/* Consent line on phones: one flowing sentence (checkbox hangs in the margin), not separate flex columns. */
+.participation-form form > label:has(> input[type="checkbox"]) { display: block; position: relative; padding-left: 32px; }
+.participation-form form > label:has(> input[type="checkbox"]) > input[type="checkbox"] { position: absolute; left: 0; top: 0.15em; margin: 0; }
+
+/* In-page "next links" footers (join, participate, students, privacy, activity, researchers, methodology): a quiet
+   row of links on a hairline, not the beige box the old global footer rule gave them. */
+footer.methodology-footer { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); margin-top: var(--s-6); padding: var(--s-3) 0 0;
+  background: transparent; border: 0; border-top: 1px solid var(--rule, #e2dfd4); min-height: 0; }
+footer.methodology-footer a { font-weight: 600; }

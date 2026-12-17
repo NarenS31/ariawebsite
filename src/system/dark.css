@@ -341,3 +341,7 @@
 /* The 3D mark can be grabbed once it is live (desktop with WebGL only); before that it never blocks clicks. */
 .hero3d.is-live { pointer-events: auto; cursor: grab; }
 .hero3d.is-grabbing { cursor: grabbing; }
+@media (max-width: 63.99rem) { .hero3d { display: none; } }
+.notfound { min-height: 70vh; display: grid; align-content: center; gap: var(--s-3); padding-block: calc(var(--banner-height, 4rem) + var(--s-8)) var(--s-8); }
+.notfound .sys-label { color: var(--brand-gold); }
+.notfound__go { display: flex; flex-wrap: wrap; gap: var(--s-2); }

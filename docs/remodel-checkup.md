@@ -23,3 +23,15 @@ Known and left for later:
 - About 150 KB of CSS (uncompressed) still loads on every page, most of it from the four older stylesheets. Folding them into `src/system.css` would cut it, but it touches every page, so it should be its own change.
 - About 710 KB of JavaScript (uncompressed) on the home page; this predates the remodel (Framer Motion, KaTeX and the sandbox code).
 - `/study` was not changed, on purpose, while the study runs.
+
+## Final pass (2026-12-17)
+
+Run on the full branch: 18 pages, including the new 404.
+
+- axe (WCAG 2.0/2.1 A and AA): 0 violations on all 18 pages. No horizontal overflow at 375 px.
+- No console errors on any page. Every image has alt text. All 17 internal links resolve.
+- Fixed in this pass:
+  - The interest box and consent checkbox on the join, participate, students and collaborate forms had no styles (this predates the remodel). They now match the other fields, and the consent sentence wraps beside its checkbox.
+  - The in-page "next links" footers were shown as beige boxes by an old global rule. They're now a quiet row of links on a hairline.
+  - The 3D mark's empty container is hidden on screens where it never runs.
+  - Next.js's default 404 is replaced with a branded page linking home, to practice and to research.
