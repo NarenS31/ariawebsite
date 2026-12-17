@@ -106,6 +106,7 @@ html[data-pref="light"] .rpage a:not(.sys-btn):not(.btn):not(.btn2):hover { text
 html[data-pref="light"] .rpage :is(.rcards a, .rnext a):hover { border-color: rgb(0 0 0 / 0.18) !important; }
 html[data-pref="light"] .rpage :is(pre, code, .code, .sbx__keyval) { background: rgb(0 0 0 / 0.035) !important; }
 html[data-pref="light"] .rpage .sbx .sbx__audit.sbx__audit { border-color: var(--l-line) !important; }
+html[data-pref="light"] .rpage .sbx__a .ok { color: #165a2a; } html[data-pref="light"] .rpage .sbx__a .bad { color: #8a2419; }
 
 /* ---------- Home (home-linear.css) ---------- */
 html[data-pref="light"] .sys-page:has(.home-lin) { --bg: #fbfbfa; --bg-2: #f2f2ef; background: #fbfbfa; }

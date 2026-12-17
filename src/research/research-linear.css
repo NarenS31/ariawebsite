@@ -52,6 +52,7 @@
   background: var(--l-card) !important; border: 1px solid var(--l-line) !important; border-radius: 12px !important;
   box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
+.rpage .sbx__a .ok { color: #5cc98a; } .rpage .sbx__a .bad { color: #ff9a8c; } /* right/wrong verdicts: at least 7:1 on the dark panes */
 .rpage .sbx .sbx__audit.sbx__audit { background: #fff !important; } /* the audit chart is a light image, so its panel stays white */
 .rpage :is(.rcards a, .rnext a):hover { background: var(--l-card-hover) !important; border-color: rgb(255 255 255 / 0.16) !important; }
 .rpage .research-product { width: min(100% - 2 * var(--s-3), 76rem); margin: 0 auto var(--s-8); padding: var(--s-3); }
