@@ -2,7 +2,7 @@
 
 Review only; the site is unchanged. I read every visible sentence on /about (≈600 words), /pace (≈1,300) and /research (≈2,200) against the humanizer rules. Numbers, citations, hedges and limitations are kept exactly unless an item says otherwise.
 
-**Status (2026-12-16):** style edits 1–14 accepted and applied. Accuracy flags A1–A3 are still waiting for the team to confirm the facts.
+**Status (2026-12-16):** style edits 1–14 accepted and applied. Accuracy flags A1–A3 fixed 2026-12-17: A1 and A3 as suggested; A2 explained on the card (4,217 in the public dataset, 4,163 in the splits, per docs/website-copy-sources.md and src/v2/paceData.ts).
 
 **Verdict:** these pages are careful and mostly plain. The main style problems are label-colon fragments ("Summit demo (October 2026): SymPy."), long sentences joined by semicolons and parentheses, and file paths inside running text. Reading them side by side also turned up **3 accuracy flags**, where research and Pace disagree. Those matter more than style, so they come first.
 

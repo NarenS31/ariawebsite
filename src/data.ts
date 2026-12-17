@@ -20,14 +20,14 @@ export const metrics: Metric[] = [
     value: "52%",
     label: "Fewer interruptions",
     description:
-      "Under the quiet cost setting and the 3-correct-in-a-row mastery definition, ARIA-Pace intervened 52% less often than helping after every wrong step, and missed 3.7% of students who went on to get stuck (95% CI 2.2–5.3).",
+      "Under the quiet cost setting and the 3-correct-in-a-row mastery definition, ARIA-Pace hinted 52% fewer skill sequences than helping after every wrong step, and missed help in 3.7% of stuck sequences (19 of 518; 95% CI 2.2–5.3%).",
   },
   {
     eyebrow: "Real students in the data",
     value: "4,163",
-    label: "Students whose logs trained and tested the model",
+    label: "Students in the training, validation and test splits",
     description:
-      "We trained and tested the model using public, de-identified student logs. We did not collect any student data ourselves. We also ran a cross-dataset test, but its results will remain unpublished until the dataset terms are confirmed.",
+      "The public dataset has 4,217 students; 4,163 of them are in the splits used to train and test the model. The logs are public and de-identified. We did not collect any student data ourselves. We also ran a cross-dataset test, but its results will remain unpublished until the dataset terms are confirmed.",
   },
   {
     // Export version: no export log or manifest records which ~/aria commit src/study/problems.json came from.

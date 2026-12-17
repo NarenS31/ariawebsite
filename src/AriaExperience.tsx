@@ -52,7 +52,7 @@ const overviewCards = [
     href: "/pace",
     kicker: "The timing model",
     title: "ARIA-Pace",
-    body: "ARIA-Pace combines a knowledge-tracing model fitted on logs from 4,163 students with a rule for when to offer help. Under a high interruption cost and the three-correct-in-a-row mastery definition, it intervened 52% less often than always helping after a wrong step and missed 3.7% of students who went on to get stuck.",
+    body: "ARIA-Pace combines a knowledge-tracing model fitted on logs from 4,163 students with a rule for when to offer help. Under a high interruption cost and the three-correct-in-a-row mastery definition, it hinted 52% fewer skill sequences than always helping after a wrong step and missed help in 3.7% of stuck sequences.",
     cta: "Results and protocol",
   },
   {
@@ -312,7 +312,7 @@ const limitations = [
   },
   {
     heading: "The timing model was fitted on general math logs, not on calculus.",
-    body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the pre-registered bar.",
+    body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the bar set in the specification before testing.",
   },
   {
     heading: "The interaction design is not yet validated.",
