@@ -1,136 +1,276 @@
-.prac { max-width: 44rem; margin-inline: auto; padding: calc(var(--banner-height, 6rem) + clamp(1.25rem, 4vw, 3rem)) 1.1rem 4rem; color: #20211d; font-size: 1rem; line-height: 1.55; }
-.prac h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); line-height: 1.15; margin: .2rem 0 1rem; }
-.prac h2 { font-size: 1.1rem; margin: 1.6rem 0 .5rem; }
-.prac__eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #8a6700; margin: 0; }
-.prac label { display: block; margin: .8rem 0 .35rem; font-size: .92rem; }
-.prac textarea, .prac input[readonly] { width: 100%; box-sizing: border-box; font: inherit; padding: .65rem .75rem; border: 1px solid #20211d; border-radius: 8px; background: #fff; color: inherit; }
-.prac button { font: inherit; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid #20211d; border-radius: 999px; background: #fff; color: inherit; cursor: pointer; }
-.prac button.prac__primary, .prac button[aria-pressed="true"] { background: #20211d; color: #f7f5ef; }
-.prac button:disabled { opacity: .45; cursor: default; }
-.prac button:focus-visible, .prac textarea:focus-visible, .prac input:focus-visible, .prac a:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
-.prac__row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .7rem 0; }
-.prac__primary { margin-top: .7rem; }
-.prac__row .prac__primary { margin-top: 0; }
-.prac__list { list-style: none; padding: 0; display: grid; gap: .5rem; }
-.prac .prac__list button { width: 100%; text-align: left; border-radius: 10px; border-color: #d9d5c6; white-space: pre-wrap; overflow-wrap: anywhere; }
-.prac__problem { font-size: 1.3rem; background: #f7f5ef; border-radius: 10px; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.prac__log { list-style: none; padding: 0; }
-.prac__entry { border-top: 1px solid #e8e5da; padding: .6rem 0; }
-.prac__entry p { margin: .2rem 0; }
-.prac__entry--held, .prac__entry--question, .prac__entry--asked { background: #fdf3cc; border-radius: 8px; padding-inline: .75rem; margin-bottom: .4rem; }
-.prac__you { font-family: ui-monospace, monospace; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.prac__q { font-weight: 600; }
-.prac__q .prac__src, .prac__small { font-weight: 400; font-size: .75rem; color: #62635a; }
-.prac .prac__link { border: 0; background: none; padding-inline: 0; margin-top: .8rem; }
-.prac__check input { margin-right: .4rem; }
-.prac__receipt { border: 1px solid #d9d5c6; border-radius: 10px; padding: .9rem 1rem; margin-top: 1.5rem; }
-.prac__receipt pre { white-space: pre-wrap; background: #f3f3ee; padding: .75rem; border-radius: 8px; font-size: .82rem; }
-.prac__err { color: #a32a1f; }
-.prac__fine { margin-top: 2rem; font-size: .82rem; color: #62635a; }
+/* /practice and /tutor: the free tutor. Light on purpose, in the Linear-like register of the marketing pages
+   (src/system/forms-linear.css): hairline borders, 12px cards and 8px fields, mono uppercase labels, restrained colour
+   (gold marks the main action and held hints; green, red and blue only for status), clear focus rings, press feedback.
+   8-point rhythm, nothing under 12px, no overshooting easing. */
 
-/* multimodal workspace */
+.prac {
+  --ink: #1b1c19;
+  --fg-2: #55585e;              /* 7:1 on white */
+  --line: rgb(0 0 0 / 0.09);    /* hairline for cards and dividers */
+  --line-2: rgb(0 0 0 / 0.16);  /* hairline for buttons */
+  --edge: #8a877b;              /* 3.6:1 on white: field borders stay visible (WCAG 1.4.11) */
+  --surface: #ffffff;
+  --paper: #f7f7f5;
+  --hover: rgb(0 0 0 / 0.035);
+  --focus: #1b5fd6;
+  --gold: #fdf3cc; --gold-ink: #6b5000; --gold-edge: color-mix(in oklab, var(--brand-gold, #efb928) 55%, #1b1c19);
+  --blue: #eef3fd; --blue-ink: #20326b; --blue-edge: #c9d8f5;
+  --violet: #f4f0fd; --violet-ink: #3f2a80; --violet-edge: #dcd1f5;
+  --green: #ecf6ee; --green-ink: #1f5e22; --green-dot: #2f7d32;
+  --red: #fdeeeb; --red-ink: #8c1c15; --red-dot: #b3261e;
+  --amber-dot: #8a6700;
+  --press: 100ms;
+  --quick: 150ms;
+  max-width: 44rem; margin-inline: auto;
+  padding: calc(var(--banner-height, 4rem) + clamp(1.5rem, 4vw, 3rem)) 1rem 4rem;
+  color: var(--ink); font-size: 1rem; line-height: 1.55; letter-spacing: 0.002em;
+}
 .prac--split { max-width: 68rem; }
-.prac__grid { display: grid; gap: 1.2rem; grid-template-columns: 1fr; margin-top: .5rem; }
-@media (min-width: 52rem) { .prac__grid { grid-template-columns: minmax(16rem, 5fr) 7fr; align-items: start; } .prac__side { position: sticky; top: calc(var(--banner-height, 6rem) + .5rem); } }
+@media (min-width: 40rem) { .prac { padding-inline: 1.5rem; } }
+
+/* ---------- Type ---------- */
+.prac h1 { margin: 0.5rem 0 1.5rem; max-width: 22ch; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.1; font-weight: 590; letter-spacing: -0.022em; text-wrap: balance; }
+.prac h2 { margin: 2.5rem 0 0.75rem; font-size: 1.0625rem; line-height: 1.4; font-weight: 590; letter-spacing: -0.008em; }
+.prac h1 + p { max-width: 40rem; margin: 0 0 1.5rem; color: var(--fg-2); font-size: 1.0625rem; line-height: 1.6; }
+.prac .prac__eyebrow, .prac__hudlabel, .prac__stage, .prac__tiles dt {
+  margin: 0; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2);
+}
+.prac__small, .prac__q .prac__src { font-size: 0.8125rem; font-weight: 400; line-height: 1.5; color: var(--fg-2); }
+p.prac__small { margin: 0.5rem 0 0; }
+.prac__you, .prac kbd, .prac pre { font-family: var(--font-mono); }
+.prac__you { font-size: 0.9375rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prac kbd { font-size: max(0.8em, 12px); font-weight: 500; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 0.3em; background: var(--surface); color: var(--ink); }
+.prac a { color: var(--ink); text-decoration: underline; text-decoration-color: rgb(0 0 0 / 0.3); text-underline-offset: 3px; }
+.prac a:hover { text-decoration-color: var(--ink); }
+
+/* Focus: one clear ring everywhere. */
+.prac :is(button, a, textarea, input):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.prac :is(textarea, input):focus-visible { outline-offset: 1px; border-color: var(--focus); }
+
+/* Research badge: a quiet hairline pill with a gold dot. */
+.prac .prac__badge {
+  display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; margin: 0 0 1.25rem; padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem; font-weight: 500; line-height: 1.4; color: var(--ink); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px;
+  transition: border-color var(--quick) var(--ease-out), background-color var(--quick) var(--ease-out);
+}
+.prac .prac__badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-gold, #efb928); }
+.prac .prac__badge:hover { background: var(--paper); border-color: var(--edge); }
+
+/* ---------- Fields ---------- */
+.prac label { display: block; margin: 1.5rem 0 0.5rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.prac textarea, .prac input[readonly] {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; margin: 0; padding: 10px 12px;
+  font: 400 16px/1.5 var(--font-body); color: var(--ink);   /* 16px so iOS does not zoom in */
+  background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition: border-color var(--quick) var(--ease-out), box-shadow var(--quick) var(--ease-out);
+}
+.prac textarea { min-height: 6rem; resize: vertical; }
+.prac textarea:hover, .prac input[readonly]:hover { border-color: var(--ink); }
+.prac textarea::placeholder { color: #6e7178; opacity: 1; }
+.prac__check { display: flex !important; align-items: flex-start; gap: 0.75rem; font-weight: 400 !important; cursor: pointer; }
+.prac__check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); cursor: pointer; }
+
+/* ---------- Buttons: flat pills, hairline secondary, gold primary, press feedback ---------- */
+.prac button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; margin: 0; padding: 0.5rem 1.25rem;
+  font: 500 0.9375rem/1.3 var(--font-body); color: var(--ink); text-align: center; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition: transform var(--press) ease-out, background-color var(--quick) var(--ease-out), border-color var(--quick) var(--ease-out), color var(--quick) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.prac button:not(:disabled):hover { background: var(--paper); border-color: var(--edge); }
+.prac button:not(:disabled):active { transform: scale(0.96); }
+.prac button:disabled { cursor: not-allowed; color: #7c7f86; background: var(--paper); border-color: var(--line); box-shadow: none; }
+.prac button.prac__primary { font-weight: 600; color: #1a1608; background: var(--brand-gold, #efb928); border-color: var(--brand-gold, #efb928); box-shadow: 0 1px 2px rgb(120 90 0 / 0.15); }
+.prac button.prac__primary:not(:disabled):hover { background: #e5ac17; border-color: #e5ac17; }
+.prac button.prac__primary:disabled { color: #7c7f86; background: var(--paper); border-color: var(--line); box-shadow: none; }
+.prac .prac__link, .prac .prac__link:not(:disabled):hover { min-height: 44px; padding-inline: 0; color: var(--fg-2); background: none; border: 0; box-shadow: none; }
+.prac .prac__link:not(:disabled):hover { color: var(--ink); }
+.prac__row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 1rem 0 0; }
+.prac > section > .prac__primary, .prac > .prac__primary { margin-top: 1rem; }
+
+/* Topic chips: compact segmented choices; the chosen one is filled. */
+.prac button[aria-pressed] { min-height: 40px; padding: 0.375rem 1rem; font-size: 0.875rem; }
+.prac button[aria-pressed="true"], .prac button[aria-pressed="true"]:not(:disabled):hover { color: #fbfbfa; background: var(--ink); border-color: var(--ink); }
+
+/* Links styled as a secondary button (/tutor "Open the room"). */
+.prac__row > a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.25rem; font-weight: 500; }
+
+/* ---------- Upload / paste area ---------- */
+.prac__drop {
+  display: grid; justify-items: center; gap: 0.75rem; padding: 1.5rem 1rem; text-align: center;
+  background: var(--paper); border: 1px dashed var(--edge); border-radius: 12px;
+  transition: background-color var(--quick) var(--ease-out), border-color var(--quick) var(--ease-out);
+}
+.prac__drop--over { background: var(--gold); border-color: var(--gold-edge); border-style: solid; }
+.prac__drop > p { max-width: 34rem; margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--fg-2); }
+.prac__drop .prac__row { justify-content: center; margin: 0; }
+.prac__thumb { margin: 0.5rem 0; display: grid; justify-items: center; gap: 0.5rem; }
+.prac__thumb img { display: block; max-width: 100%; height: auto; max-height: 18rem; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.prac .prac__thumb button { min-height: 36px; padding: 0.25rem 0.875rem; font-size: 0.875rem; }
+
+/* ---------- Problem picker: one hairline list, rows divided ---------- */
+.prac__list { list-style: none; margin: 1rem 0 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); }
+.prac__list li + li { border-top: 1px solid var(--line); }
+.prac .prac__list button {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; width: 100%; min-height: 52px; padding: 0.75rem 1rem;
+  font-size: 1rem; font-weight: 400; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.prac .prac__list button::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--fg-2); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: 0.55;
+  transition: opacity var(--quick) var(--ease-out);
+}
+.prac .prac__list button:not(:disabled):hover { background: var(--hover); }
+.prac .prac__list button:not(:disabled):hover::after { opacity: 1; }
+.prac .prac__list button:not(:disabled):active { transform: none; background: rgb(0 0 0 / 0.06); }
+.prac .prac__list button:focus-visible { outline-offset: -2px; border-radius: 12px; }
+.prac__row + .prac__list { margin-top: 1rem; }
+
+/* ---------- Session workspace ---------- */
+.prac__grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); margin-top: 0.5rem; }
+@media (min-width: 52rem) {
+  .prac__grid { grid-template-columns: minmax(16rem, 5fr) 7fr; gap: 2rem; align-items: start; }
+  .prac__side { position: sticky; top: calc(var(--banner-height, 4rem) + 1rem); }
+}
 .prac__side, .prac__main { min-width: 0; }
-.prac__side > button { margin-top: .6rem; }
-.prac__hud { border: 1px solid #20211d; border-radius: 10px; padding: .6rem .8rem; margin: .8rem 0 0; background: #fff; }
-.prac__hud--held { background: #fdf3cc; } .prac__hud--question, .prac__hud--asked { background: #e6efff; } .prac__hud--right { background: #e5f4e6; }
-.prac__hud p { margin: .1rem 0; }
-.prac__hudname { font-weight: 700; }
-.prac__drop { border: 2px dashed #20211d; border-radius: 12px; padding: 1rem; background: #fbfaf5; text-align: center; }
-.prac__drop--over { background: #fdf3cc; border-style: solid; }
-.prac__drop p { margin: 0 0 .5rem; }
-.prac__drop .prac__row { justify-content: center; }
-.prac__thumb { margin: .4rem 0; } .prac__thumb img { display: block; max-width: 100%; max-height: 18rem; border: 1px solid #d9d5c6; border-radius: 8px; margin-inline: auto; background: #fff; }
-.prac__thumb button { margin-top: .4rem; min-height: 2.25rem; }
-.prac kbd { font: inherit; font-size: .85em; border: 1px solid #b9b5a6; border-bottom-width: 2px; border-radius: 4px; padding: 0 .3em; background: #fff; }
-.prac__badge { display: inline-block; margin: 0 0 .7rem; padding: .3rem .8rem; border: 1px solid #20211d; border-radius: 999px; background: #fdf3cc; color: #20211d; font-size: .82rem; font-weight: 600; text-decoration: none; }
-.prac__badge:hover { background: #f8e69a; }
-.prac__badge:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
+.prac__side { display: grid; gap: 0.75rem; }
+.prac__side > * { margin: 0; }
+.prac__side > button:not(.prac__link) { width: 100%; }
+.prac__side > .prac__small { margin-top: -0.25rem; }
+.prac__side > .prac__link { justify-self: start; }
 
-/* derivation ledger, HUD, replay */
-.prac { --ink: #20211d; --paper: #f7f5ef; --line: #d9d5c6; --gold: #fdf3cc; --blue: #e6efff; --green: #e5f4e6; --red: #fde8e4; }
-.prac__ledgerh { margin-top: 0; }
-.prac__ledger { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .75rem; }
-.prac__line { border: 1px solid var(--line); border-left-width: 5px; border-radius: 10px; padding: .65rem .85rem; background: #fff; min-width: 0; }
-.prac__line--valid { border-left-color: #2f7d32; } .prac__line--check { border-left-color: #b3261e; } .prac__line--next, .prac__line--hint { border-left-color: #8a6700; }
-.prac__linehead { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
-.prac__badge2 { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .1rem .6rem; border: 1px solid currentColor; }
-.prac__badge2--valid { color: #1f5e22; background: var(--green); } .prac__badge2--check { color: #8c1c15; background: var(--red); } .prac__badge2--next { color: #6b5000; background: var(--gold); }
-.prac__stepmath { display: block; font-size: 1.15rem; margin: .35rem 0; overflow-x: auto; overflow-wrap: anywhere; }
-.prac__preview { margin: .3rem 0; padding: .4rem .6rem; background: var(--paper); border-radius: 8px; font-size: 1.05rem; overflow-x: auto; }
-.prac__problem { display: block; }
-.prac__tex .katex { font-size: 1.08em; } .prac__tex { white-space: nowrap; }
-.prac__reply p { margin: .3rem 0; }
-.prac__pill { display: inline-block; font-weight: 600; background: var(--gold); border: 1px solid #8a6700; border-radius: 999px; padding: .15rem .75rem; }
-.prac__card { border-radius: 10px; padding: .6rem .8rem; background: var(--blue); }
-.prac__card--s4 { background: #efe8ff; }
-.prac__stage { margin: 0; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; color: #20326b; }
-.prac__twin { border: 1px dashed var(--ink); border-radius: 8px; padding: .5rem .7rem; margin: .5rem 0; background: #fff; }
-.prac__twinbody { display: block; white-space: pre-line; }
-.prac__hud { border: 1px solid var(--ink); border-radius: 12px; padding: .7rem .85rem; margin: .8rem 0 0; background: #fff; }
-.prac__hud--s1 { background: var(--gold); } .prac__hud--s2, .prac__hud--s3 { background: var(--blue); } .prac__hud--s4 { background: #efe8ff; }
-.prac__hudlabel { margin: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: #4b4c44; }
-.prac__hudname { font-weight: 700; min-height: 1.6em; }
-.prac__ladder { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .3rem; padding: 0; margin: .5rem 0; text-align: center; }
-.prac__ladder li { display: grid; gap: .1rem; justify-items: center; font-size: .7rem; color: #4b4c44; }
-.prac__ladder li span { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; font-weight: 700; font-size: .85rem; }
-.prac__ladder li.is-on span { background: var(--ink); color: #fff; } .prac__ladder li.is-past span { background: #cfcbbb; }
-.prac__ladder small { font-size: .68rem; }
-.prac__meter { margin-top: .3rem; } .prac__track { position: relative; height: .55rem; background: #e8e5da; border-radius: 99px; overflow: visible; }
-.prac__fill { height: 100%; background: #2f7d32; border-radius: 99px; } .prac__fill.is-over { background: #b3261e; }
-.prac__tau { position: absolute; top: -.25rem; width: 2px; height: 1.05rem; background: var(--ink); }
-.prac__replay { border: 2px solid var(--ink); border-radius: 14px; padding: 1rem 1.1rem; margin: 1rem 0; background: #fff; }
-.prac__replay h2 { margin-top: 0; }
-.prac__tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; margin: 0 0 1rem; }
-.prac__tiles div { background: var(--paper); border-radius: 10px; padding: .55rem .7rem; }
-.prac__tiles dt { font-size: .75rem; color: #4b4c44; } .prac__tiles dd { margin: 0; font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.prac__timeline { list-style: none; margin: 0 0 .8rem; padding: 0 0 0 .3rem; border-left: 3px solid var(--line); display: grid; gap: .5rem; }
-.prac__node { position: relative; padding-left: .9rem; display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; }
-.prac__node::before { content: ""; position: absolute; left: -.6rem; top: .45rem; width: .8rem; height: .8rem; border-radius: 50%; background: #8a6700; border: 2px solid #fff; }
-.prac__node--valid::before { background: #2f7d32; } .prac__node--check::before { background: #b3261e; }
-.prac__node em { flex-basis: 100%; font-size: .8rem; color: #20326b; font-style: normal; font-weight: 700; }
-.prac__chip { font-size: .72rem; border: 1px solid var(--ink); border-radius: 99px; padding: 0 .5rem; background: var(--gold); }
-@media (min-width: 40rem) { .prac__tiles { grid-template-columns: repeat(4, 1fr); } }
-@media (prefers-reduced-motion: reduce) { .prac * { transition: none !important; animation: none !important; } }
-.prac__q { font-size: 1.05rem; margin: .4rem 0 .2rem; }
-.prac__receipt pre { overflow-wrap: anywhere; }
-.prac__challenge { border: 2px solid var(--ink); border-radius: 12px; padding: .8rem 1rem; background: var(--gold); margin: 1rem 0; } .prac__challenge p { margin: .3rem 0; }
+.prac__problem {
+  display: block; padding: 1rem 1.125rem; font-size: 1.25rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.prac__problem .katex-display, .prac__problem .prac__tex { max-width: 100%; }
 
-/* ---------- Remodel 2026-12 (phase 4): same light, fast tool; new type, press feedback, softer edges, 12px minimum ---------- */
-.prac { --edge: #8a877b; /* 3.6:1 on white: input borders stay visible (WCAG 1.4.11) */ --soft: #e2dfd4; letter-spacing: 0.005em; }
-.prac h1 { font-weight: 650; letter-spacing: -0.02em; text-wrap: balance; }
-.prac h2 { font-weight: 650; letter-spacing: -0.01em; }
-.prac__eyebrow, .prac__hudlabel, .prac__stage { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.1em; font-size: 0.75rem; }
-.prac__you, .prac kbd { font-family: var(--font-mono); }
+/* Pacing readout (ARIA-Pace). The stage tints the card; the label and ladder carry the meaning. */
+.prac__hud { padding: 0.875rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+.prac__hud--s1 { background: var(--gold); border-color: color-mix(in oklab, var(--gold-edge) 35%, white); }
+.prac__hud--s2, .prac__hud--s3 { background: var(--blue); border-color: var(--blue-edge); }
+.prac__hud--s4 { background: var(--violet); border-color: var(--violet-edge); }
+.prac__hud p { margin: 0; }
+.prac__hudname { margin-top: 0.25rem; min-height: 1.6em; font-size: 1.0625rem; font-weight: 590; letter-spacing: -0.005em; }
+.prac__ladder { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; margin: 0.75rem 0 0.5rem; padding: 0; text-align: center; }
+.prac__ladder li { position: relative; display: grid; gap: 0.25rem; justify-items: center; font-size: 0.75rem; line-height: 1.3; color: var(--fg-2); }
+.prac__ladder li + li::before { content: ""; position: absolute; top: 13px; right: calc(50% + 18px); width: calc(100% - 36px + 0.25rem); height: 1px; background: var(--line-2); }
+.prac__ladder li span { display: grid; place-items: center; width: 26px; height: 26px; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--fg-2); background: var(--surface); border: 1px solid var(--line-2); border-radius: 50%; }
+.prac__ladder li.is-on span { color: #fbfbfa; background: var(--ink); border-color: var(--ink); }
+.prac__ladder li.is-on { color: var(--ink); font-weight: 600; }
+.prac__ladder li.is-past span { color: var(--ink); background: rgb(0 0 0 / 0.08); border-color: transparent; }
+.prac__ladder small { font-size: 0.75rem; }
+.prac__meter { margin-top: 0.5rem; }
+.prac__track { position: relative; height: 6px; background: rgb(0 0 0 / 0.08); border-radius: 99px; }
+.prac__fill { height: 100%; background: var(--green-dot); border-radius: 99px; }
+.prac__fill.is-over { background: var(--red-dot); }
+.prac__tau { position: absolute; top: -4px; width: 2px; height: 14px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.prac__hud .prac__small { margin-top: 0.375rem; font-variant-numeric: tabular-nums; }
 
-/* Buttons: the press shows on pointer-down (apple-design), no bounce. Gold marks the main action, as on the rest of the site. */
-.prac button { transition: transform 100ms ease-out, background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); border-color: var(--edge); }
-.prac button:not(:disabled):hover { background-color: #f7f5ef; border-color: #20211d; }
-.prac button:not(:disabled):active { transform: scale(0.97); }
-.prac button.prac__primary { background: var(--brand-gold); border-color: var(--brand-gold); color: #1a1608; font-weight: 600; }
-.prac button.prac__primary:not(:disabled):hover { background: color-mix(in oklab, var(--brand-gold) 88%, white); border-color: var(--brand-gold); }
-.prac button.prac__primary:disabled { opacity: 0.4; }
-.prac button[aria-pressed="true"], .prac button[aria-pressed="true"]:hover { background: #20211d; border-color: #20211d; color: #f7f5ef; }
-.prac .prac__link, .prac .prac__link:hover { border: 0; background: none; }
-.prac .prac__list button { border-color: var(--soft); border-radius: 12px; padding: 0.75rem 1rem; }
-.prac .prac__list button:not(:disabled):hover { border-color: #20211d; background: #fbfaf6; }
+/* Derivation ledger: one hairline card per step, a thin status bar on the left. */
+.prac .prac__ledgerh { margin: 0 0 1rem; }
+.prac__ledger { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.prac__ledger:not(:empty) { margin-bottom: 1.5rem; }
+.prac__line {
+  position: relative; min-width: 0; padding: 0.875rem 1rem 1rem 1.125rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04); overflow: hidden;
+}
+.prac__line::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--line-2); }
+.prac__line--valid::before { background: var(--green-dot); }
+.prac__line--check::before { background: var(--red-dot); }
+.prac__line--next::before, .prac__line--hint::before { background: var(--amber-dot); }
+.prac__linehead { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
+.prac__linehead b { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-2); }
+.prac__badge2 {
+  display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; line-height: 1.5;
+  border: 1px solid transparent; border-radius: 999px;
+}
+.prac__badge2::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.prac__badge2--valid { color: var(--green-ink); background: var(--green); border-color: color-mix(in oklab, var(--green-dot) 30%, white); }
+.prac__badge2--check { color: var(--red-ink); background: var(--red); border-color: color-mix(in oklab, var(--red-dot) 28%, white); }
+.prac__badge2--next { color: var(--gold-ink); background: var(--gold); border-color: color-mix(in oklab, var(--amber-dot) 30%, white); }
+.prac__stepmath { display: block; margin: 0.5rem 0 0; font-size: 1.15rem; overflow-x: auto; overflow-wrap: anywhere; }
+.prac__tex { white-space: nowrap; }
+.prac__tex .katex { font-size: 1.08em; }
 
-/* Fields and drop zone: lighter edges, ink on focus. */
-.prac textarea, .prac input[readonly] { border-color: var(--edge); border-radius: 12px; transition: border-color 150ms var(--ease-out); }
-.prac textarea:hover { border-color: #20211d; }
-.prac__drop { border: 1.5px dashed var(--edge); border-radius: 16px; background: #fbfaf6; padding: 1.5rem 1rem; transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
-.prac__drop--over { border-color: var(--brand-gold); background: #fdf3cc; }
+/* Tutor reply under a step: held hints in gold, guiding questions in a tinted stage card. */
+.prac__reply { margin-top: 0.75rem; }
+.prac__reply:empty { display: none; }
+.prac__reply p { margin: 0.375rem 0 0; }
+.prac__reply > p:first-child { margin-top: 0; }
+.prac__pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--gold-ink); background: var(--gold); border: 1px solid color-mix(in oklab, var(--gold-edge) 40%, white); border-radius: 999px; }
+.prac__pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-gold, #efb928); }
+.prac__card { padding: 0.75rem 0.875rem; background: var(--blue); border: 1px solid var(--blue-edge); border-radius: 8px; }
+.prac__card--s4 { background: var(--violet); border-color: var(--violet-edge); }
+.prac__card .prac__stage { color: var(--blue-ink); }
+.prac__card--s4 .prac__stage { color: var(--violet-ink); }
+.prac .prac__q { margin: 0.375rem 0 0; font-size: 1.0625rem; font-weight: 590; line-height: 1.5; }
+.prac__q .prac__src { margin-left: 0.25rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; }
+.prac__twin { margin: 0.5rem 0; padding: 0.625rem 0.75rem; background: var(--surface); border: 1px dashed var(--line-2); border-radius: 8px; }
+.prac__twin .prac__small { margin: 0 0 0.25rem; }
+.prac__twinbody { display: block; white-space: pre-line; overflow-x: auto; }
 
-/* Cards: one radius family (12 / 16), soft borders instead of 2px ink. */
-.prac__line, .prac__receipt, .prac__twin { border-radius: 12px; }
-.prac__hud, .prac__replay, .prac__challenge { border-width: 1px; border-color: var(--soft); border-radius: 16px; }
-.prac__hud--s1, .prac__challenge { border-color: color-mix(in oklab, var(--brand-gold) 60%, #20211d); }
-.prac__problem, .prac__tiles div { border-radius: 12px; }
-.prac__tiles dd { font-family: var(--font-mono); font-weight: 600; }
+/* Step input. */
+.prac__main form > label { margin-top: 0; }
+.prac__preview { margin: 0.5rem 0 0; padding: 0.5rem 0.75rem; font-size: 1.05rem; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; }
+.prac__self { padding: 1rem; background: var(--gold); border: 1px solid color-mix(in oklab, var(--gold-edge) 35%, white); border-radius: 12px; }
+.prac__self > p { margin: 0; font-weight: 500; }
 
-/* 12px minimum (these were 10.9–11.5px). */
-.prac__ladder li, .prac__ladder small, .prac__chip, .prac__q .prac__src, .prac__small, .prac__badge2 { font-size: 0.75rem; }
+/* ---------- Replay, receipt, challenge ---------- */
+.prac__replay, .prac__receipt, .prac__challenge {
+  margin: 1.5rem 0 0; padding: 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+.prac__replay { margin: 0 0 1.5rem; }
+.prac .prac__replay h2 { margin: 0 0 1rem; font-size: 1.25rem; letter-spacing: -0.012em; }
+.prac__tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0 0 1.25rem; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.prac__tiles div { min-width: 0; padding: 0.75rem; background: var(--surface); }
+.prac .prac__tiles dt { letter-spacing: 0.06em; }
+.prac__tiles dd { margin: 0.25rem 0 0; font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+@media (min-width: 40rem) { .prac__tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.prac__timeline { list-style: none; display: grid; gap: 0.75rem; margin: 0 0 1rem 0.375rem; padding: 0 0 0 0.25rem; border-left: 1px solid var(--line-2); }
+.prac__node { position: relative; display: flex; flex-wrap: wrap; gap: 0.125rem 0.625rem; align-items: baseline; padding-left: 1rem; font-size: 0.9375rem; }
+.prac__node::before { content: ""; position: absolute; left: -0.6875rem; top: 0.4rem; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--amber-dot); box-shadow: 0 0 0 3px var(--surface); }
+.prac__node--valid::before { background: var(--green-dot); }
+.prac__node--check::before { background: var(--red-dot); }
+.prac__node b { font-weight: 590; }
+.prac__node .prac__small { font-family: var(--font-mono); font-size: 0.75rem; }
+.prac__node em { flex-basis: 100%; font-family: var(--font-mono); font-size: 0.75rem; font-style: normal; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue-ink); }
+.prac__chip { padding: 0 0.5rem; font-size: 0.75rem; font-weight: 500; line-height: 1.6; color: var(--gold-ink); background: var(--gold); border: 1px solid color-mix(in oklab, var(--amber-dot) 30%, white); border-radius: 999px; }
+.prac__replay > .prac__row { margin-top: 1.25rem; }
+.prac__receipt > p:first-child { margin: 0 0 0.75rem; font-variant-numeric: tabular-nums; }
+.prac__receipt .prac__row { margin-top: 0.75rem; }
+.prac__receipt pre { margin: 0.75rem 0 0; padding: 0.75rem; font-size: 0.8125rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+.prac__receipt pre:only-child { margin: 0; }
+.prac__receipt input[readonly] { font-family: var(--font-mono); font-size: 0.875rem; }
+@supports (-webkit-touch-callout: none) { .prac__receipt input[readonly] { font-size: 16px; } }
+.prac__challenge { margin: 0 0 1.5rem; background: var(--gold); border-color: color-mix(in oklab, var(--gold-edge) 35%, white); }
+.prac__challenge > p { margin: 0.5rem 0 0; }
+.prac__challenge .prac__stage { margin: 0; color: var(--gold-ink); }
+.prac__challenge .prac__problem { margin: 0.5rem 0 0; }
 
-@media (prefers-reduced-motion: reduce) { .prac button:not(:disabled):active { transform: none; } }
+/* Messages: errors and confirmations as small tinted boxes. */
+.prac .prac__err { margin: 1rem 0 0; padding: 0.625rem 0.75rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.5; color: #a32a1f; background: var(--red); border: 1px solid color-mix(in oklab, var(--red-dot) 30%, white); border-radius: 8px; }
+.prac :is(.prac__replay, .prac__receipt) > p[role="status"] { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; font-size: 0.9375rem; color: var(--green-ink); background: var(--green); border: 1px solid color-mix(in oklab, var(--green-dot) 30%, white); border-radius: 8px; overflow-wrap: anywhere; }
+.prac__receipt > p:first-child[role="status"] { margin-top: 0; }
+
+/* Fine print: a hairline above, no panel. */
+.prac footer.prac__fine { margin-top: 3rem; padding-top: 1.25rem; background: none; border-top: 1px solid var(--line); font-size: 0.8125rem; line-height: 1.6; color: var(--fg-2); }
+.prac__fine p { max-width: 60ch; margin: 0 0 0.75rem; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 40rem) {
+  .prac h2 { margin-top: 2rem; }
+  .prac__problem { font-size: 1.125rem; padding: 0.875rem 1rem; }
+  .prac__main form .prac__row > button, .prac__self .prac__row > button, .prac__replay .prac__row > button { flex: 1 1 auto; }
+  .prac__main form .prac__row > .prac__primary, .prac__replay .prac__row > .prac__primary { flex-basis: 100%; }
+  .prac > section > .prac__primary, .prac > .prac__primary { width: 100%; }
+  .prac__replay, .prac__receipt, .prac__challenge { padding: 1rem; }
+  .prac__drop { padding: 1.25rem 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prac *, .prac *::before, .prac *::after { transition: none !important; animation: none !important; }
+  .prac button:not(:disabled):active { transform: none; }
+}

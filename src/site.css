@@ -27,8 +27,7 @@
  * Primary = flat gold fill (the only gold CTA). Secondary = ink outline. No offset shadows, no lift on hover. */
 .start__btn,
 .btn,
-.v2 .btn2,
-.prac button.prac__primary.prac__primary {
+.v2 .btn2 {
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
@@ -55,12 +54,10 @@
 /* primary */
 .start__btn--primary,
 .btn,
-.v2 .btn2--ink,
-.prac button.prac__primary.prac__primary { color: var(--ink); background: var(--accent); border: 1.5px solid var(--accent-edge); }
+.v2 .btn2--ink { color: var(--ink); background: var(--accent); border: 1.5px solid var(--accent-edge); }
 .start__btn--primary:hover,
 .btn:hover,
-.v2 .btn2--ink:hover,
-.prac button.prac__primary.prac__primary:hover:not(:disabled) { background: #e5ac17; transform: none; box-shadow: none; }
+.v2 .btn2--ink:hover { background: #e5ac17; transform: none; box-shadow: none; }
 .btn:active, .v2 .btn2:active, .start__btn:active { transform: none; box-shadow: none; }
 .start__btn:focus-visible, .btn:focus-visible, .v2 .btn2:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 3px; }
 
@@ -142,7 +139,7 @@ footer .footer-group a:focus-visible { outline: 3px solid #1b5fd6; outline-offse
 .v2 h3, main .section h3 { font-family: var(--font-body); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
 /* One small-label style: body font, uppercase, AA-contrast muted ink (was monospace or dark gold in places). */
 /* component stylesheets (practice.css, sandbox.css) load after this file, hence the doubled scope on their labels */
-.v2 .eyebrow, .kicker, .sbx .sbx__eyebrow, .prac .prac__eyebrow {
+.v2 .eyebrow, .kicker, .sbx .sbx__eyebrow {
   font-family: var(--font-body);
   font-size: var(--fs-label);
   font-weight: 700;
@@ -158,14 +155,7 @@ body { font-size: var(--fs-body); }
 .joincard, .joincard:hover { transform: none; box-shadow: none; }
 .joincard:hover { border-color: var(--ink); }
 
-/* /practice action buttons share the CTA height, radius and padding. Problem-list rows, topic chips, image-remove
-   buttons and the plain-text "Another problem" link keep their own compact shapes. */
-.prac button:not(.prac__link):not([aria-pressed]):not(.prac__list button):not(.prac__thumb button) {
-  min-height: 3rem;
-  padding: .75rem 1.5rem;
-  border-radius: 999px;
-}
-.prac button:not(.prac__primary):not(.prac__link):not([aria-pressed]):not(.prac__list button) { border-width: 1.5px; }
+/* /practice and /tutor buttons are styled in src/practice/practice.css. */
 /* Contrast fixes found by the AA audit: gold table headers on white (1.5:1) and the muted label on the dark /methodology band. */
 .sbx__table th { color: var(--ink); }
 .methodology-next .kicker { color: #d9d4c2; }

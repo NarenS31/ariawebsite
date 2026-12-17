@@ -265,7 +265,7 @@ export default function PracticeApp() {
               <form onSubmit={(e) => { e.preventDefault(); send("attempt"); }}>
                 <label htmlFor="step">{cur.problemId ? "Your answer" : `Step ${steps + 1}: your next line or answer`}</label>
                 <textarea id="step" rows={3} maxLength={600} value={attempt} placeholder="Type math like x^2 + 3x = 5, sqrt(x), (a+b)/(c)" onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send("attempt"); } }} onChange={(e) => { setAttempt(e.target.value); tick(); }} />
-                {attempt.trim() && <p className="prac__preview" aria-label="Preview"><Tex text={attempt} /></p>}
+                {attempt.trim() && <p className="prac__preview" role="group" aria-label="Preview"><Tex text={attempt} /></p>}
                 {!cur.problemId && (wImg ? <Thumb src={wImg} label="photo of your work" onRemove={() => setWImg(null)} /> : <p className="prac__small">Optional: paste (<kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>V</kbd>) or attach a photo of your handwritten scratch work.</p>)}
                 {imgErr && <p role="alert" className="prac__err">{imgErr}</p>}
                 <div className="prac__row">
