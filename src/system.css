@@ -108,6 +108,9 @@
 .sys-h2 { font-size: var(--t-h2); line-height: 1.08; }
 .sys-h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.015em; }
 .sys-lead { font-size: var(--t-lead); line-height: 1.5; color: var(--fg-2, #4a4b44); max-width: 38rem; text-wrap: pretty; }
+/* The pixel face is declared only on pages that draw it (src/fonts/pixel.ts sets --font-geist-pixel-square on a .sys-pixel
+   wrapper), so --font-pixel is derived again there, where that variable exists. */
+.sys-pixel { --font-pixel: var(--font-geist-pixel-square), var(--font-geist-mono), ui-monospace, monospace; }
 .sys-num { font-family: var(--font-pixel); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 
 /* Word-by-word blur-in (BlurIn component). Static when reduced motion is on. */

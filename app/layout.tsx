@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { GeistMono } from "geist/font/mono";
-import { GeistPixelSquare } from "geist/font/pixel/square";
 import "../src/hallmark.css";
 import "../src/editorial.css";
 import "../src/v2/v2.css";
@@ -14,6 +12,7 @@ import "../src/system/dark.css";
 import "../src/system/light-pref.css";
 import "../src/system/reading-text.css";
 import "../src/system/legacy-cleanup.css";
+import "../src/fonts/fonts-ext.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
 // Upright file only: the site uses italics in a handful of places, where the browser slants it, saving a 29 KB download on every page.
@@ -24,6 +23,18 @@ const jakarta = localFont({
   variable: "--font-jakarta",
   display: "swap",
   fallback: ["Segoe UI", "system-ui", "sans-serif"],
+});
+
+// Geist Mono, as the geist package declares it (same variable, weights and fallbacks), but from a Latin-only file: about half
+// the bytes on every page. Its other glyphs come from the "Ext" face in src/fonts/fonts-ext.css, listed first among the
+// fallbacks, so the browser fetches it only for text that needs it. Geist Pixel Square is declared by the pages that draw it
+// (src/fonts/pixel.ts), so the rest of the site no longer downloads it.
+const geistMono = localFont({
+  src: "../src/fonts/GeistMono-Variable.latin.woff2",
+  variable: "--font-geist-mono",
+  adjustFontFallback: false,
+  fallback: ["ARIA Geist Mono Ext", "ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+  weight: "100 900",
 });
 
 // Homepage (and site default) text. Page, OG and Twitter share these so they cannot drift apart.
@@ -61,7 +72,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${GeistMono.variable} ${GeistPixelSquare.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${jakarta.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
