@@ -17,7 +17,7 @@ export default function Page() {
   return (
     <ResearchShell active="paper">
       <section id="paper" className="rpaper" aria-labelledby="paper-h">
-        <h2 id="paper-h">Paper</h2>
+        <h1 id="paper-h">Paper</h1>
         {/* TODO before deploy: add the PDF at public/papers/aria-cale-aaai.pdf. This page is static, so the file is
               checked at build time: the download link replaces "PDF coming soon" on the next build. */}
         <dl className="paper-meta">
