@@ -1,0 +1,233 @@
+/* Form pages (/join, /participate, /students, /collaborate) in the Linear-like register used by /research and /updates:
+   flat near-black ground, 590-weight headings, grey copy, mono uppercase labels, 12px hairline cards and dark-filled
+   fields. Scoped to .forms-lin (set on each page's wrapper). Colours come from the --l-* tokens below, which the
+   html[data-pref="light"] block at the end re-points, so the light toggle needs only a handful of extra rules. */
+
+.sys-page:has(.forms-lin) { --bg: #08090a; --bg-2: #0f1011; background: #08090a; }
+.sys-page:has(.forms-lin) .sys-glow { display: none; }
+.sys-page:has(.forms-lin) .site-header .site-nav { background: color-mix(in oklab, #08090a 92%, transparent); border-block-end-color: rgb(255 255 255 / 0.08); }
+.sys-page:has(.forms-lin) .site-header .site-nav::after { display: none; }
+
+.forms-lin {
+  --l-fg: #f7f8f8;
+  --l-fg-2: #8a8f98;
+  --l-line: rgb(255 255 255 / 0.08);
+  --l-card: rgb(255 255 255 / 0.02);
+  --l-field: rgb(255 255 255 / 0.03);
+  --l-field-line: rgb(255 255 255 / 0.14);
+  --l-field-hover: rgb(255 255 255 / 0.24);
+  --l-focus: #7aa2ff;
+  --l-err: #ff8f87;
+  --l-ok: #6fd3a0;
+  --l-btn: #f7f8f8;
+  --l-btn-ink: #08090a;
+  --l-btn-hover: #ffffff;
+  --l-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%238a8f98' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  color: var(--l-fg-2);
+}
+
+/* ---------- Type ---------- */
+.forms-lin.forms-lin :is(h1, h2, h3, legend, strong) { color: var(--l-fg); }
+.forms-lin :is(h1, h2, h3) { font-weight: 590; text-wrap: balance; }
+.forms-lin.forms-lin :is(p, li, small) { color: var(--l-fg-2); }
+.forms-lin.forms-lin .kicker {
+  font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--l-fg-2);
+}
+.forms-lin .kicker::before { display: none; }
+
+/* Links: light and underlined, as on the research pages. */
+.forms-lin a:not(.btn):not(.sys-btn) { color: var(--l-fg); text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 3px; }
+.forms-lin a:not(.btn):not(.sys-btn):hover { text-decoration-color: var(--l-fg); }
+.forms-lin a:focus-visible, .forms-lin .btn:focus-visible { outline: 2px solid var(--l-focus); outline-offset: 3px; }
+
+/* ---------- Page header (join, participate, students) ---------- */
+.forms-lin.methodology-page { padding-block-start: calc(var(--banner-height, 4rem) + var(--s-4)); padding-block-end: var(--s-8); }
+.forms-lin .methodology-note { width: min(100% - 2 * var(--s-3), 48rem); }
+.forms-lin.outreach-page .methodology-hero { display: block; padding-block: var(--s-8) var(--s-6); }
+.forms-lin.outreach-page .methodology-hero h1 {
+  max-width: 22ch; margin: var(--s-1) 0 var(--s-2);
+  font-size: clamp(2rem, 1.45rem + 1.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em;
+}
+.forms-lin.outreach-page .methodology-hero > p:not(.kicker) { max-width: 40rem; margin: 0; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-2); }
+
+/* Status note: a small hairline card under the lede. */
+.forms-lin.outreach-page .methodology-status {
+  display: grid; justify-content: start; align-content: start; gap: 4px; margin-block-start: var(--s-4); padding: var(--s-2) var(--s-3);
+  background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; color: var(--l-fg);
+}
+.forms-lin.forms-lin.outreach-page .methodology-status.methodology-status span {
+  margin: 0; font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--l-fg-2);
+}
+.forms-lin.outreach-page .methodology-status strong { display: block; margin: 0; font-family: var(--font-body); font-size: 1.0625rem; font-weight: 590; line-height: 1.4; }
+.forms-lin.outreach-page .methodology-status small { font-family: var(--font-body); font-size: 0.875rem; line-height: 1.5; color: var(--l-fg-2); }
+
+/* Sections: hairline between them, smaller two-tone headings. */
+.forms-lin.outreach-page .methodology-section { padding-block: var(--s-6); border-block-start: 1px solid var(--l-line); }
+.forms-lin.outreach-page .methodology-section > h2 {
+  max-width: 30ch; margin: 0 0 var(--s-2);
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); line-height: 1.2; letter-spacing: -0.012em;
+}
+.forms-lin.outreach-page .methodology-section > p:not(.kicker) { max-width: 40rem; font-size: 1rem; line-height: 1.65; color: var(--l-fg-2); }
+.forms-lin .methodology-section > ul { margin: 0 0 var(--s-2); padding-inline-start: 1.25rem; }
+.forms-lin .methodology-section > ul li { margin-block: var(--s-1); line-height: 1.6; }
+.forms-lin .methodology-section > ul li::marker { color: var(--l-fg-2); }
+.forms-lin .methodology-section > a { display: inline-block; padding-block: 0.25rem; font-weight: 500; }
+
+/* In-page footer links. */
+.forms-lin footer.methodology-footer { margin-top: 0; padding-top: var(--s-3); border-top: 1px solid var(--l-line); border-bottom: 0; }
+.forms-lin footer.methodology-footer a:not(.btn) { font-weight: 500; font-size: 0.9375rem; color: var(--l-fg-2); text-decoration: none; }
+.forms-lin footer.methodology-footer a:not(.btn):hover { color: var(--l-fg); }
+
+/* ---------- Collaborate: older home sections on the same ground ---------- */
+.forms-lin--sections > section { background: transparent !important; border-top: 1px solid var(--l-line); }
+.forms-lin--sections > section:first-child { border-top: 0; }
+.forms-lin--sections .page-intro { margin-block-start: var(--banner-height, 4rem); }
+.forms-lin--sections .page-intro h1 {
+  max-width: 20ch; font-size: clamp(2rem, 1.45rem + 1.8vw, 2.75rem); line-height: 1.1; letter-spacing: -0.022em;
+}
+.forms-lin--sections .page-intro .shell > p:not(.kicker) { max-width: 40rem; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem); line-height: 1.55; color: var(--l-fg-2); }
+.forms-lin--sections > section h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); line-height: 1.2; letter-spacing: -0.012em; }
+.forms-lin--sections .team-list { border-block-start: 1px solid var(--l-line); }
+.forms-lin--sections :is(.team-person, .join-paths, .join-paths > *, .updates-panel, .team-context) { border-color: var(--l-line) !important; }
+.forms-lin--sections .faq-list details { border-block-start: 1px solid var(--l-line); }
+.forms-lin--sections .faq-list details:last-child { border-block-end: 1px solid var(--l-line); }
+.forms-lin--sections .faq-list summary { min-height: 44px; display: list-item; }
+.forms-lin--sections :is(.joincard, .person) {
+  background: var(--l-card) !important; border: 1px solid var(--l-line) !important; border-radius: 12px !important; box-shadow: none !important; color: var(--l-fg-2);
+}
+.forms-lin--sections .joincard :is(h3, p, a) { color: inherit; }
+.forms-lin--sections .joincard h3 { color: var(--l-fg); }
+.forms-lin--sections .faq-list summary { color: var(--l-fg); font-weight: 590; }
+.forms-lin--sections .educator-intake > .shell > p:not(.kicker) { max-width: 40rem; line-height: 1.65; }
+
+/* ---------- The form card ---------- */
+.forms-lin .participation-form {
+  margin-block-start: var(--s-3); padding: var(--s-4);
+  background: var(--l-card); border: 1px solid var(--l-line); border-radius: 12px; color: var(--l-fg-2);
+}
+.forms-lin .educator-intake .participation-form { max-width: 48rem; }
+@media (max-width: 40rem) { .forms-lin .participation-form { padding: var(--s-3) var(--s-2); } }
+.forms-lin .field-grid { gap: var(--s-3); }
+.forms-lin .participation-form :is(.field-grid label, form > label:not(:has(> input[type="checkbox"]))) {
+  display: flex; flex-direction: column; gap: var(--s-1); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; color: var(--l-fg);
+}
+.forms-lin .participation-form form > label:not(:has(> input[type="checkbox"])) { margin-block: var(--s-3) 0; }
+
+/* Fields: dark fill, hairline edge, 8px corners, a clear ring on focus. 16px text so iOS does not zoom in. */
+.forms-lin .participation-form :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 10px 12px;
+  font: 400 16px/1.5 var(--font-body); color: var(--l-fg);
+  background-color: var(--l-field); border: 1px solid var(--l-field-line); border-radius: 8px; box-shadow: none;
+  transition: border-color var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out);
+}
+.forms-lin .participation-form textarea { min-height: 7.5rem; resize: vertical; }
+.forms-lin .participation-form select {
+  appearance: none; -webkit-appearance: none; padding-inline-end: 36px; cursor: pointer;
+  background-image: var(--l-chevron); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 12px;
+}
+.forms-lin .participation-form option { color: var(--l-fg); background: #0f1011; }
+.forms-lin .participation-form :is(input:not([type="checkbox"]), select, textarea):hover { border-color: var(--l-field-hover); }
+.forms-lin .participation-form :is(input:not([type="checkbox"]), select, textarea):focus { outline: none; }
+.forms-lin .participation-form :is(input:not([type="checkbox"]), select, textarea):focus-visible {
+  outline: 2px solid var(--l-focus); outline-offset: 1px; border-color: var(--l-focus);
+}
+.forms-lin .participation-form ::placeholder { color: var(--l-fg-2); opacity: 1; }
+
+/* Checkboxes: 24px, themed with accent-color. */
+.forms-lin .participation-form input[type="checkbox"] {
+  width: 24px !important; height: 24px !important; margin: 0; accent-color: var(--l-focus); cursor: pointer;
+}
+.forms-lin .participation-form input[type="checkbox"]:focus-visible { outline: 2px solid var(--l-focus); outline-offset: 2px; }
+.forms-lin .participation-form form > label:has(> input[type="checkbox"]) {
+  display: block; position: relative; margin-block: var(--s-3) 0; padding-left: 36px; min-height: 24px;
+  font-size: 0.9375rem; font-weight: 400; line-height: 1.6; color: var(--l-fg);
+}
+.forms-lin .participation-form form > label:has(> input[type="checkbox"]) > input[type="checkbox"] { position: absolute; left: 0; top: 0; }
+
+/* Role checkboxes (collaborate): one row per choice, hairline between. */
+.forms-lin .intake-roles { margin: var(--s-4) 0 0; padding: 0; border: 0; }
+.forms-lin .intake-roles legend { margin-block-end: var(--s-1); padding: 0; font-size: 0.9375rem; font-weight: 500; }
+.forms-lin .consent-check { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding-block: 12px; border-top: 1px solid var(--l-line); line-height: 1.55; color: var(--l-fg-2); cursor: pointer; }
+.forms-lin .consent-check:last-of-type { border-bottom: 1px solid var(--l-line); }
+.forms-lin .consent-check input { flex: none; }
+.forms-lin .consent-check strong { font-weight: 590; }
+
+/* Notes between fields and the button. */
+.forms-lin .participation-form > p:not([role]), .forms-lin .participation-form form > p:not([role]) { margin-block: var(--s-3); font-size: 0.875rem; line-height: 1.6; color: var(--l-fg-2); }
+
+/* Field and form messages. */
+.forms-lin .participation-form label > small[role="alert"] { font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: var(--l-err); }
+.forms-lin .participation-form form > label:has(> input[type="checkbox"]) > small[role="alert"] { display: block; margin-top: 4px; }
+.forms-lin .participation-form p[role="alert"] {
+  margin-block: var(--s-3); padding: 10px 12px; font-size: 0.9375rem; font-weight: 500; line-height: 1.5;
+  color: var(--l-err); background: color-mix(in oklab, var(--l-err) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--l-err) 35%, transparent); border-radius: 8px;
+}
+.forms-lin .participation-form > p[role="status"], .forms-lin form.participation-form > p[role="status"] {
+  margin-block: var(--s-3) 0; padding: 10px 12px; font-size: 0.9375rem; line-height: 1.5;
+  color: var(--l-fg); background: color-mix(in oklab, var(--l-ok) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--l-ok) 35%, transparent); border-radius: 8px;
+}
+.forms-lin .email-preview {
+  margin-block-start: var(--s-4); padding: var(--s-3);
+  background: color-mix(in oklab, var(--l-ok) 5%, transparent); border: 1px solid color-mix(in oklab, var(--l-ok) 30%, var(--l-line)); border-radius: 12px;
+}
+.forms-lin .participation-form > .email-preview { margin-block-start: var(--s-4); }
+.forms-lin .email-preview h3 { margin: 0 0 var(--s-1); font-size: 1.125rem; letter-spacing: -0.01em; }
+.forms-lin .email-preview p { margin-block: var(--s-1); font-size: 0.9375rem; line-height: 1.6; }
+.forms-lin .email-preview pre {
+  margin-block: var(--s-2); padding: var(--s-2); font-size: 0.875rem; line-height: 1.6; color: var(--l-fg);
+  background: var(--l-field); border: 1px solid var(--l-line); border-radius: 8px;
+}
+
+/* ---------- Buttons: the site's primary pill, flat, with press feedback ---------- */
+.forms-lin .btn {
+  min-height: 44px; padding: 0 var(--s-3); gap: 8px;
+  font: 600 0.9375rem/1 var(--font-body); border: 1px solid transparent; border-radius: var(--radius-pill);
+  box-shadow: none; transform: none;
+  transition: transform var(--dur-press) ease-out, background-color var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+.forms-lin .btn:hover { transform: none; }
+.forms-lin .btn:active { transform: scale(0.96); box-shadow: none; }
+.forms-lin .btn span { transition: none; }
+.forms-lin .btn--ink.btn--ink { color: var(--l-btn-ink); background: var(--l-btn); border-color: var(--l-btn); }
+.forms-lin .btn--ink.btn--ink:hover { background: var(--l-btn-hover); }
+.forms-lin :is(.btn--pear, .btn--cyan).btn { color: var(--l-fg); background: transparent; border-color: var(--l-field-line); }
+.forms-lin :is(.btn--pear, .btn--cyan).btn:hover { background: var(--l-field); border-color: var(--l-field-hover); }
+.forms-lin .participation-form button:disabled { opacity: 0.55; cursor: progress; }
+@media (max-width: 40rem) { .forms-lin .participation-form .btn { width: 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .forms-lin .btn, .forms-lin .participation-form :is(input, select, textarea) { transition: none; }
+  .forms-lin .btn:active { transform: none; }
+}
+
+/* ---------- Light (header toggle) ---------- */
+html[data-pref="light"] .sys-page:has(.forms-lin) { --bg: #fbfbfa; --bg-2: #f2f2ef; background: #fbfbfa; }
+html[data-pref="light"] .sys-page:has(.forms-lin) .site-header .site-nav { background: color-mix(in oklab, #fbfbfa 92%, transparent); border-block-end-color: rgb(0 0 0 / 0.08); }
+html[data-pref="light"] .forms-lin {
+  --l-fg: #1b1c19;
+  --l-fg-2: #55585e;
+  --l-line: rgb(0 0 0 / 0.09);
+  --l-card: #ffffff;
+  --l-field: #ffffff;
+  --l-field-line: rgb(0 0 0 / 0.2);
+  --l-field-hover: rgb(0 0 0 / 0.34);
+  --l-focus: #1b5fd6;
+  --l-err: #b42318;
+  --l-ok: #157347;
+  --l-btn: #1b1c19;
+  --l-btn-ink: #fbfbfa;
+  --l-btn-hover: #000000;
+  --l-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%2355585e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html[data-pref="light"] .forms-lin a:not(.btn):not(.sys-btn) { text-decoration-color: rgb(0 0 0 / 0.3); }
+html[data-pref="light"] .forms-lin a:not(.btn):not(.sys-btn):hover { text-decoration-color: var(--l-fg); }
+html[data-pref="light"] .forms-lin .participation-form option { background: #ffffff; }
+html[data-pref="light"] .forms-lin :is(.participation-form, .methodology-status, .joincard, .person) { box-shadow: 0 1px 2px rgb(0 0 0 / 0.04) !important; }
+html[data-pref="light"] .forms-lin .email-preview { background: color-mix(in oklab, var(--l-ok) 5%, #ffffff); }
+
+/* /students: the form is the section's first child, so no gap above the card beyond the section's own padding. */
+.forms-lin .methodology-section > .participation-form:first-child { margin-block-start: 0; }
