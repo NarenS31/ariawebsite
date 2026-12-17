@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Footer, Navigation } from "@/src/AriaExperience";
 import { siteUpdatedMonth } from "@/src/siteDate";
+import "@/src/system/content-linear.css";
+import "@/src/system/methodology-linear.css";
 
 export const metadata: Metadata = {
   title: "Research Methodology | ARIA Research Initiative",
@@ -80,7 +82,7 @@ export default function MethodologyPage() {
     <div data-theme="dark" className="sys-page">
     <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
     <Navigation />
-    <main className="methodology-page">
+    <main className="clin clin--doc clin--methodology methodology-page">
 
       <article className="methodology-note">
         <header className="methodology-hero">
