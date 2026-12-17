@@ -102,7 +102,7 @@ for (const f of ["../app/api/tutor/route.ts", "../src/practice/llm.ts"]) {
 
 // four-stage ladder
 import { stageFor, stageForAsk, STAGE_RULES } from "../src/practice/ladder.ts";
-import { buildReplay, replayLines } from "../src/practice/replay.ts";
+import { buildReplay, fmtDuration, replayLines } from "../src/practice/replay.ts";
 import { entryFrom, nudgesIn, stallsIn } from "../src/practice/ledger.ts";
 import { richParts, toTex } from "../src/practice/tex.ts";
 import katex from "katex";
@@ -142,6 +142,8 @@ const recs = [
 ];
 const rp = buildReplay(recs);
 assert.deepEqual([rp.thinkingMs, rp.selfCorrections, rp.held, rp.hintsRequested, rp.interventionAt], [66000, 1, 1, 1, 3]);   // step 4 follows a hinted wrong step: not a self-correction
+// durations round to whole seconds before splitting, so the seconds never read 60
+assert.deepEqual([0, 400, 59_400, 59_600, 66_000, 119_600, 179_499].map(fmtDuration), ["0 s", "0 s", "59 s", "1 min 0 s", "1 min 6 s", "2 min 0 s", "2 min 59 s"]);
 const lines = replayLines(rp, "Problem 1").join("\n");
 assert.ok(lines.includes("thinking time 1 min 6 s") && lines.includes("First intervention: at Step 3") && lines.includes("Step 1: Check Sign or Algebra · held"));
 const rc = receipt({ room: null, attempted: 1, held: 1, shown: 0, requested: 1, activeMs: 66000 }, "2026-12-09", [rp]);
