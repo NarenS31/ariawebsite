@@ -280,17 +280,6 @@
 [data-theme="dark"] .team-page .team-join { margin-block: var(--s-4) var(--s-8); }
 @media (max-width: 40rem) { [data-theme="dark"] .team-page .person__photo { aspect-ratio: 1 / 1; } }
 
-/* ---------- Home: scroll-pinned ARIA-Pace story (wide, tall screens; full motion only) ----------
-   The section is tall; its content sticks under the header while the reader scrolls through the eight tries.
-   The query must match PIN_QUERY in src/system/PaceScene.tsx. Elsewhere it is an ordinary section. */
-@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
-  [data-theme="dark"] .v2 .home-scene--pin { height: calc(100vh + 8 * 11vh); padding-block: 0; }
-  .home-scene--pin .home-scene__stick {
-    position: sticky; top: var(--banner-height, 4rem);
-    height: calc(100vh - var(--banner-height, 4rem));
-    display: grid; align-content: center;
-  }
-}
 
 /* ---------- Pace: 3D risk landscape (src/system/Pace3D.tsx) ---------- */
 .pace3d { display: grid; gap: var(--s-2); }
@@ -344,3 +333,63 @@
 .notfound { min-height: 70vh; display: grid; align-content: center; gap: var(--s-3); padding-block: calc(var(--banner-height, 4rem) + var(--s-8)) var(--s-8); }
 .notfound .sys-label { color: var(--brand-gold); }
 .notfound__go { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+/* ---------- Research sub-menu and pages (src/research/) ---------- */
+.rnav {
+  position: sticky; top: var(--banner-height, 4rem); z-index: 40; margin-top: var(--banner-height, 4rem);
+  background: color-mix(in oklab, var(--brand-night) 86%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border-bottom: 1px solid var(--line);
+}
+.rnav__in { display: flex; align-items: center; gap: var(--s-3); width: min(100% - 2 * var(--s-3), 76rem); margin-inline: auto; min-height: 52px; }
+.rnav__title { flex: none; font-weight: 650; font-size: var(--t-small); color: var(--fg) !important; text-decoration: none; }
+.rnav__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, #000 90%, transparent); }
+.rnav__list::-webkit-scrollbar { display: none; }
+.rnav__list a {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--s-2); border-radius: var(--radius-pill); white-space: nowrap;
+  font-size: var(--t-small); color: var(--fg-2) !important; text-decoration: none;
+  transition: background-color var(--dur-quick) var(--ease-out), color var(--dur-quick) var(--ease-out);
+}
+.rnav__list a:hover { color: var(--fg) !important; background: var(--glass); }
+.rnav__list a[aria-current="page"] { color: var(--fg) !important; background: color-mix(in oklab, var(--brand-paper) 10%, transparent); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.rnav__list a:active { transform: scale(0.97); }
+@media (prefers-reduced-transparency: reduce) { .rnav { background: var(--brand-night); backdrop-filter: none; } }
+
+/* The first section on a research sub-page no longer needs to clear the fixed header: the sub-menu already does. */
+.rpage > section:first-child, .rpage > .section:first-child { padding-top: var(--s-8); }
+.rpage .page-intro { padding-top: var(--s-8); }
+.rpaper { width: min(100% - 2 * var(--s-3), 46rem); margin: 0 auto; padding: var(--s-8) 0 var(--s-4); }
+
+/* Overview: one card per sub-page. */
+.rcards { width: min(100% - 2 * var(--s-3), 76rem); margin: 0 auto; padding: var(--s-4) 0 var(--s-8); }
+.rcards ul { display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.rcards a {
+  display: grid; gap: var(--s-1); height: 100%; padding: var(--s-3); border-radius: var(--radius-lg); text-decoration: none;
+  background: var(--glass); border: 1px solid var(--glass-line); color: var(--fg) !important;
+  transition: border-color var(--dur-quick) var(--ease-out), background-color var(--dur-quick) var(--ease-out);
+}
+.rcards a:hover { border-color: color-mix(in oklab, var(--brand-gold) 45%, transparent); background: color-mix(in oklab, var(--brand-paper) 8%, transparent); }
+.rcards a:active { transform: scale(0.985); }
+.rcards strong { font-size: var(--t-lead); font-weight: 650; letter-spacing: -0.01em; }
+.rcards a > span:last-child { color: var(--fg-2); font-size: var(--t-small); line-height: 1.5; }
+
+/* "Next" link at the foot of each research page. */
+.rnext { width: min(100% - 2 * var(--s-3), 76rem); margin: 0 auto; padding: var(--s-4) 0 var(--s-8); }
+.rnext a { display: inline-grid; gap: 4px; padding: var(--s-2) var(--s-3); border-radius: var(--radius-md); border: 1px solid var(--glass-line); background: var(--glass); text-decoration: none; color: var(--fg) !important; }
+.rnext a:hover { border-color: color-mix(in oklab, var(--brand-gold) 45%, transparent); }
+.rnext__label { font-weight: 600; font-size: var(--t-lead); }
+
+/* Home ARIA-Pace scene as a looping "video": a thin progress bar and a pause/play button. */
+.pscene { position: relative; }
+.pscene__progress { position: absolute; left: var(--s-3); right: var(--s-3); top: 10px; height: 2px; border-radius: 1px; background: var(--line); overflow: hidden; }
+.pscene__progress i { display: block; height: 100%; background: var(--brand-gold); transform-origin: left; transition: transform 600ms var(--ease-out); }
+.pscene__play {
+  position: absolute; top: var(--s-2); right: var(--s-2); z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border-radius: var(--radius-pill); border: 1px solid var(--glass-line); background: color-mix(in oklab, var(--brand-night) 70%, transparent); color: var(--fg); cursor: pointer;
+  transition: background-color var(--dur-quick) var(--ease-out), transform var(--dur-press) ease-out;
+}
+.pscene__play svg { width: 14px; height: 14px; fill: currentColor; }
+.pscene__play:hover { background: var(--glass); }
+.pscene__play:active { transform: scale(0.94); }
+@media (prefers-reduced-motion: reduce) { .pscene__progress i { transition: none; } }
+.rnav__title[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--brand-gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }

@@ -81,7 +81,7 @@ export function EvidenceSummary() {
         </div>
         <div className="evidence-links">
           <a href="/pace">ARIA-Pace results and protocol →</a>
-          <a href="/research">All results and limitations →</a>
+          <a href="/research/results">All results and limitations →</a>
           <a href="/methodology">Evaluation methodology →</a>
         </div>
       </div>

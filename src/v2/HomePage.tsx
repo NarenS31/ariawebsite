@@ -45,7 +45,7 @@ export default function HomePage() {
       <div className="v2">
         {/* Live ARIA-Pace scene. Every word is existing copy: the heading is /pace's h1, the caption is the "stall" session's
             title and blurb from src/sandbox/transcripts.ts, with "the gate" changed to "the tutor" (humanizer review, approved 2026-12-16), the link text is the research card's below. */}
-        <section className="band home-scene home-scene--pin" aria-labelledby="scene-h">
+        <section className="band home-scene" aria-labelledby="scene-h">
           <div className="home-scene__stick">
           <div className="wrap home-scene__grid">
             <Reveal className="sechead">
@@ -171,7 +171,7 @@ export default function HomePage() {
             </Reveal>
             <ul className="home-cards">
               <li>
-                <a href="/research#paper">
+                <a href="/research/paper">
                   <h3>Hint timing study (CALE-AI 2027)</h3>
                   <p>How a risk-based policy decides when to hold a hint, and the limits of evaluating it by replaying logs. Peer-reviewed; the workshop is non-archival.</p>
                   <span className="home-cards__go">Read about the paper <span aria-hidden="true">→</span></span>

@@ -803,7 +803,7 @@ export function HelpModel() {
             stage is shown instead. The student&rsquo;s own answer is never given. Keeping each
             hint small is a design choice informed by work on cognitive load during problem
             solving (Sweller, 1988); it is a design influence, not evidence that ARIA works.{" "}
-            <a href="/research#ideas">Ideas this builds on</a>.
+            <a href="/research/background#ideas">Ideas this builds on</a>.
           </p>
         </div>
         <ol className="level-list">

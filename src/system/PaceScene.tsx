@@ -8,8 +8,6 @@ import { FROZEN } from "../pace/frozen";
  *  Every risk value and every hold/hint below comes from the real, parity-tested policy port; nothing is drawn by hand. */
 const STALL = [0, 1, 0, 0, 1, 0, 0, 0];
 const STEP_MS = 900;
-/** Must match the media query that pins .home-scene--pin in src/system/dark.css. */
-const PIN_QUERY = "(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
 const REST_MS = 2600;
 
 const W = 560;
@@ -20,7 +18,7 @@ const y = (r: number) => H - PAD - r * (H - 2 * PAD);
 
 /** Home-page scene: one session replays, step by step, while the risk line climbs toward the bar (tau).
  *  A wrong step under the bar is held; once risk crosses it, the gold crossbar lights: the tutor steps in.
- *  Starts when scrolled into view; static (fully drawn) under reduced motion. */
+ *  Loops like a short video while on screen, with a pause button; static (fully drawn) under reduced motion. */
 export function PaceScene({ label }: { label: string }) {
   const rows = useMemo(() => {
     const obs: number[] = [];
@@ -31,41 +29,22 @@ export function PaceScene({ label }: { label: string }) {
   }, []);
   const tau = rows[0].tau;
   const [shown, setShown] = useState(STALL.length);
+  const [playing, setPlaying] = useState(true);
+  const [motion, setMotion] = useState(false); // false until we know motion is allowed (server render, reduced motion)
   const ref = useRef<HTMLDivElement | null>(null);
 
+  // Plays like a short looping video while on screen: the eight tries, a pause on the finished scene, then again.
+  // Pauses off screen and when the tab is hidden; the button pauses it for good (WCAG 2.2.2). Static under reduced motion.
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // Scroll-pinned mode (home page, wide and tall screens): the section holds on screen and the reader's own scroll
-    // plays the session, one try per stretch of scroll, forwards and backwards. Nothing runs on a timer.
-    const pin = el.closest<HTMLElement>(".home-scene--pin");
-    if (pin && window.matchMedia(PIN_QUERY).matches) {
-      let raf = 0;
-      const update = () => {
-        raf = 0;
-        const r = pin.getBoundingClientRect();
-        const span = Math.max(1, r.height - window.innerHeight);
-        const p = Math.min(1, Math.max(0, -r.top / span));
-        setShown(Math.max(1, Math.min(STALL.length, 1 + Math.floor(p * STALL.length))));
-      };
-      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-      update();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", onScroll);
-      return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-    }
-
+    setMotion(true);
+    if (!playing) return;
     let timer = 0;
     let visible = false;
-    let step = 0;
-    let plays = 0;
+    let step = shown >= STALL.length ? 0 : shown;
     const loop = () => {
-      if (!visible) return;
-      if (step >= STALL.length) {
-        plays += 1;
-        if (plays >= 2) return; // two plays, then it holds the finished scene: no endless motion
-      }
+      if (!visible || document.hidden) return;
       step = step >= STALL.length ? 1 : step + 1; // restart on step 1, so the scene is never shown empty
       setShown(step);
       timer = window.setTimeout(loop, step >= STALL.length ? REST_MS : STEP_MS);
@@ -73,18 +52,32 @@ export function PaceScene({ label }: { label: string }) {
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       window.clearTimeout(timer);
-      if (visible && plays < 2) { step = 0; setShown(0); timer = window.setTimeout(loop, 400); }
+      if (visible) timer = window.setTimeout(loop, 400);
     }, { threshold: 0.35 });
     io.observe(el);
-    return () => { io.disconnect(); window.clearTimeout(timer); };
-  }, []);
+    const onVis = () => { window.clearTimeout(timer); if (!document.hidden && visible) timer = window.setTimeout(loop, 400); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { io.disconnect(); window.clearTimeout(timer); document.removeEventListener("visibilitychange", onVis); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
 
   const pts = rows.slice(0, shown).map((r, i) => `${x(i)},${y(r.risk ?? 0)}`).join(" ");
   const wx0 = x(FROZEN.k_min - 1) - 14;
   const wx1 = x(Math.min(FROZEN.k_max, STALL.length) - 1) + 14;
 
   return (
-    <div className="pscene sys-glass" ref={ref} role="img" aria-label={label}>
+    <div className="pscene sys-glass" ref={ref}>
+      {motion ? (
+        <button type="button" className="pscene__play" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing} aria-label={playing ? "Pause the replay" : "Play the replay"}>
+          {playing ? (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
+          ) : (
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5Z" /></svg>
+          )}
+        </button>
+      ) : null}
+      <div className="pscene__progress" aria-hidden="true"><i style={{ transform: `scaleX(${shown / STALL.length})` }} /></div>
+      <div role="img" aria-label={label}>
       <svg className="pscene__chart" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
         <rect className="pscene__window" x={wx0} y={PAD - 12} width={wx1 - wx0} height={H - 2 * PAD + 24} rx="12" />
         <line className="pscene__tau" x1={PAD} x2={W - PAD} y1={y(tau)} y2={y(tau)} />
@@ -103,6 +96,7 @@ export function PaceScene({ label }: { label: string }) {
           </li>
         ))}
       </ol>
+      </div>
     </div>
   );
 }
