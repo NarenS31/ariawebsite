@@ -1,10 +1,20 @@
 import type { ReactNode } from "react";
 import { metrics } from "./data";
 import { More } from "./system/More";
+import { MoreToggle } from "./system/MoreToggle";
 
-/** On /method the detail of each long section sits behind a <More> row; elsewhere it renders as before. */
-export function MaybeMore({ on, label, children }: { on: boolean; label: string; children: ReactNode }) {
-  return on ? <More label={label}>{children}</More> : <>{children}</>;
+/** On /method the detail of each long section sits in a <More>, opened by the section's own heading row
+ *  (MaybeRow + MaybeToggle); elsewhere these render their children as before. */
+export function MaybeMore({ on, id, label, children }: { on: boolean; id: string; label: string; children: ReactNode }) {
+  return on ? <More id={id} label={label}>{children}</More> : <>{children}</>;
+}
+/** `div`: the heading already sits in a plain <div> when not collapsible (keep it). */
+export function MaybeRow({ on, div = false, children }: { on: boolean; div?: boolean; children: ReactNode }) {
+  if (on) return <div className="more-row">{children}</div>;
+  return div ? <div>{children}</div> : <>{children}</>;
+}
+export function MaybeToggle({ on, id, children }: { on: boolean; id: string; children: ReactNode }) {
+  return on ? <MoreToggle controls={id}>{children}</MoreToggle> : <>{children}</>;
 }
 
 export function StudentValue({ collapsible = false }: { collapsible?: boolean }) {
@@ -12,11 +22,13 @@ export function StudentValue({ collapsible = false }: { collapsible?: boolean })
     <section className="student-value section" id="how-it-works">
       <div className="shell">
         <div className="value-heading">
-          <p className="kicker">For the learner</p>
-          <h2>A next step that is still yours.</h2>
+          <MaybeRow on={collapsible}>
+            <p className="kicker">For the learner</p>
+            <h2><MaybeToggle on={collapsible} id="more-learner">A next step that is still yours.</MaybeToggle></h2>
+          </MaybeRow>
           <p>ARIA supports mathematical thinking by giving students room to plan, check their work, and try again.</p>
         </div>
-        <MaybeMore on={collapsible} label="More for the learner: three ways ARIA leaves the work to the student">
+        <MaybeMore on={collapsible} id="more-learner" label="More for the learner: three ways ARIA leaves the work to the student">
         <div className="value-rows">
           <article><span className="value-number">01</span><div><h3>Space to keep going.</h3><p>A valid step does not need another question. When the math is progressing, ARIA stays quiet.</p></div><p className="value-example"><span>Valid step</span>3x − 3 = 9<strong>ARIA watches without interrupting.</strong></p></article>
           <article><span className="value-number">02</span><div><h3>A small hint when it matters.</h3><p>A wrong step or a request for help can trigger one guiding question, never the answer.</p></div>{/* Verbatim from the scripted Rule cue fallback (FALLBACKS[2][0] in src/practice/core.ts), which route.ts returns when the AI reply is missing or fails the output check. */}<p className="value-example"><span>Rule cue in /practice (scripted)</span>“Which rule or property applies to the kind of expression in your last step?”</p></article>

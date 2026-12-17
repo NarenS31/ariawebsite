@@ -2,44 +2,75 @@
    Linear register: a hairline row with a 12px radius and a chevron that turns over when open. Motion is critically
    damped (no overshoot) and only where the browser can animate <details> natively; reduced motion is static.
    Colours re-point under the light preference (html[data-pref="light"]). */
-.more {
+:is(.more, .more-row) {
   --more-line: rgb(255 255 255 / 0.08);
   --more-line-2: rgb(255 255 255 / 0.16);
   --more-hover: rgb(255 255 255 / 0.04);
+  --more-press: rgb(255 255 255 / 0.07);
   --more-ink: #8a8f98;
   --more-ink-2: #f7f8f8;
   --more-focus: #8cb6f7;
-  margin-block: 1.25rem 0;
 }
-html[data-pref="light"] .more {
+.more { margin-block: 0; }
+html[data-pref="light"] :is(.more, .more-row) {
   --more-line: rgb(0 0 0 / 0.09);
   --more-line-2: rgb(0 0 0 / 0.2);
   --more-hover: rgb(0 0 0 / 0.035);
+  --more-press: rgb(0 0 0 / 0.06);
   --more-ink: #55585e;
   --more-ink-2: #1b1c19;
   --more-focus: #1b5fd6;
 }
-.more__sum {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 44px;
-  border: 1px solid var(--more-line);
-  border-radius: 12px;
-  color: var(--more-ink);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+/* Shared chevron: a hairline circle that turns over when open. */
+.more__chev {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  inline-size: 32px; block-size: 32px; border: 1px solid var(--more-line); border-radius: 999px; color: var(--more-ink);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+.more[open] > .more__sum .more__chev, .more__btn[aria-expanded="true"] .more__chev { transform: rotate(180deg); }
+
+/* 1. The section's eyebrow and heading are the <summary>: one full-width row, chevron on the right. */
+.more__sum { list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 .more__sum::-webkit-details-marker { display: none; }
 .more__sum::marker { content: ""; }
-.more__sum:hover { background: var(--more-hover); border-color: var(--more-line-2); color: var(--more-ink-2); }
-.more__sum:focus-visible { outline: 2px solid var(--more-focus); outline-offset: 3px; }
-.more__chev { display: inline-flex; transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); }
-.more[open] > .more__sum .more__chev { transform: rotate(180deg); }
-.more__body { padding-block-start: 1.5rem; }
+.more__sum--head {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  margin-inline: -0.75rem; padding: 0.625rem 0.75rem; border-radius: 12px;
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.more__head { display: block; min-inline-size: 0; }
+.more__head > :is(.eyebrow, .kicker) { display: block; }
+.more__head > :is(h2, h3) { margin-block-end: 0; }
+
+/* 2. A lead paragraph stays visible between heading and detail: the heading row holds a button (<MoreToggle>) whose
+   ::after covers the row, and the <summary> bar below is only the no-JS fallback. */
+.more-row { position: relative; margin-inline: -0.75rem; padding: 0.625rem 0.75rem; border-radius: 12px; transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+.more-row :is(h2, h3) { margin-block-end: 0; }
+.more__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; inline-size: 100%;
+  margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; line-height: inherit; text-transform: inherit;
+  text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.more__btn-text { min-inline-size: 0; }
+.more__btn::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.more__btn:focus-visible { outline: none; }
+.more__btn:focus-visible::after { outline: 2px solid var(--more-focus); outline-offset: 2px; }
+.more-row + * { margin-block-start: 0.75rem; }
+.more__sum--bar {
+  display: flex; align-items: center; justify-content: center; min-block-size: 44px;
+  border: 1px solid var(--more-line); border-radius: 12px; color: var(--more-ink);
+}
+html[data-js] .more--ext > .more__sum--bar { display: none; }
+html[data-js] .more--ext { margin-block-start: 0; }
+html[data-js] .more--ext > .more__body { padding-block-start: 0; }
+
+/* Feedback: hover tint, press tint, focus ring on the whole row. */
+.more__sum--head:hover, .more-row:has(.more__btn:hover), .more__sum--bar:hover { background: var(--more-hover); }
+.more__sum--head:active, .more-row:has(.more__btn:active) { background: var(--more-press); }
+.more__sum--head:hover .more__chev, .more-row:has(.more__btn:hover) .more__chev { border-color: var(--more-line-2); color: var(--more-ink-2); }
+.more__sum:focus-visible { outline: 2px solid var(--more-focus); outline-offset: 2px; }
+
+.more__body { padding-block-start: 1.25rem; }
 .more__body > :first-child { margin-block-start: 0; }
 .more [id] { scroll-margin-top: 6rem; }
 
@@ -56,7 +87,7 @@ html[data-pref="light"] .more {
 }
 .more.more--instant::details-content { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .more__sum, .more__chev { transition: none; }
+  .more__sum, .more__chev, .more-row { transition: none; }
   .more::details-content { transition: none; }
 }
 
@@ -71,6 +102,19 @@ html[data-pref="light"] .more {
 /* /methodology: keep the layout rules that targeted direct children of a section for the parts now inside <More>. */
 .sys-page .clin .methodology-section .more__body > p:not(.kicker) { margin: 0 0 var(--s-2); }
 .sys-page .clin .methodology-section .more__body > p:last-child { margin-bottom: 0; }
+.sys-page .clin .more__head > h2, .sys-page .clin .more-row > h2 { margin-block-end: 0; }
+/* Desktop keeps the heading-in-the-left-column layout: a heading <summary> sits in the left column and its content in
+   the right (the <details> spans both and is itself a grid); a heading row with a toggle takes the left column. */
 @media (min-width: 64rem) {
-  .sys-page .clin--methodology .methodology-limitations > .more { grid-row: 1 / span 30; }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head {
+    grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: var(--s-6); align-items: start;
+  }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head > .more__sum { grid-column: 1; align-items: start; }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head::details-content { grid-column: 2; }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head > .more__sum h2 { margin: 0; padding-top: 0.75rem; font-size: 1.25rem; }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head > .more__sum .more__chev { margin-top: 0.25rem; }
+  .sys-page .clin--doc :is(.methodology-section, .methodology-limitations) > .more--head > .more__body { padding-block-start: 0; }
+  .sys-page .clin--doc .methodology-section > .more-row { grid-column: 1; grid-row: 1 / span 30; align-self: start; }
+  .sys-page .clin--doc .methodology-section > .more-row > h2 { margin: 0; padding-top: 0.75rem; font-size: 1.25rem; }
+  .sys-page .clin--doc .methodology-section > .more-row + * { margin-block-start: 0; }
 }

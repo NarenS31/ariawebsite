@@ -62,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: applies a stored light preference so dark pages never flash dark first.
-const THEME_SCRIPT = `try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
+const THEME_SCRIPT = `document.documentElement.dataset.js="";try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
 
 export default function RootLayout({
   children,

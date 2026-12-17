@@ -8,7 +8,7 @@ import { Navigation, Reveal, ScrollProgress, SummitFollowUp, ThoughtPlayground }
 
 export { Navigation, SummitFollowUp };
 import MathPreview from "./MathPreview";
-import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, MaybeMore, StudentValue } from "./HomeSections";
+import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, MaybeMore, MaybeRow, MaybeToggle, StudentValue } from "./HomeSections";
 import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
 
 const summitTicketsUrl =
@@ -415,8 +415,10 @@ export function LanguageSignals({ collapsible = false }: { collapsible?: boolean
     <section className="section reasoning-examples" id="language-signals">
       <div className="shell">
         <div className="section-intro">
-          <p className="kicker">Language signals</p>
-          <h2>Different moments. Different questions.</h2>
+          <MaybeRow on={collapsible}>
+            <p className="kicker">Language signals</p>
+            <h2><MaybeToggle on={collapsible} id="more-language">Different moments. Different questions.</MaybeToggle></h2>
+          </MaybeRow>
           <p>
             The <a href="/practice">/practice</a>{" "}tutor does not read feelings from what a student
             writes. Typed steps and images are treated only as math to check; any instruction
@@ -426,7 +428,7 @@ export function LanguageSignals({ collapsible = false }: { collapsible?: boolean
             have been given, and whether the student pressed &ldquo;I&rsquo;m Actually Stuck&rdquo;.
           </p>
         </div>
-        <MaybeMore on={collapsible} label="More on language signals: how the summit demo used the student’s words">
+        <MaybeMore on={collapsible} id="more-language" label="More on language signals: how the summit demo used the student’s words">
         <div className="section-intro" id="language-signals-summit">
           <p className="kicker">Summit demo (October 2026)</p>
           <h3>How the summit demo used the student&rsquo;s words</h3>
@@ -583,8 +585,10 @@ export function HelpModel({ collapsible = false }: { collapsible?: boolean }) {
     <section className="help-model section" id="help-model">
       <div className="shell">
         <div className="section-intro">
-          <p className="kicker">Intervention design</p>
-          <h2>A four-stage ladder that escalates only as far as needed.</h2>
+          <MaybeRow on={collapsible}>
+            <p className="kicker">Intervention design</p>
+            <h2><MaybeToggle on={collapsible} id="more-ladder">A four-stage ladder that escalates only as far as needed.</MaybeToggle></h2>
+          </MaybeRow>
           <p>
             The <a href="/practice">/practice</a>{" "}tutor climbs a fixed four-stage ladder on each
             problem. The stage is chosen before the AI is called, from the timing rule&rsquo;s risk
@@ -597,7 +601,7 @@ export function HelpModel({ collapsible = false }: { collapsible?: boolean }) {
             <a href="/research/background#ideas">Ideas this builds on</a>.
           </p>
         </div>
-        <MaybeMore on={collapsible} label="More on the four-stage ladder">
+        <MaybeMore on={collapsible} id="more-ladder" label="More on the four-stage ladder">
         <ol className="level-list">
           {helpLevels.map((item) => (
             <li className={`level-card level-card--${item.tone}`} key={item.level}>
@@ -625,17 +629,17 @@ export function WatchedStates({ collapsible = false }: { collapsible?: boolean }
     <section className="watched section" id="states">
       <div className="shell">
         <div className="section-intro section-intro--split">
-          <div>
+          <MaybeRow on={collapsible} div>
             <p className="kicker">Intervention policy</p>
-            <h2>Quiet does not always mean stuck.</h2>
-          </div>
+            <h2><MaybeToggle on={collapsible} id="more-states">Quiet does not always mean stuck.</MaybeToggle></h2>
+          </MaybeRow>
           <p>
             ARIA decides whether to speak before it decides what to say, and the decision rests
             on whether the step was right, not on how the student sounds. These are the
             situations the <a href="/practice">/practice</a>{" "}tutor distinguishes today.
           </p>
         </div>
-        <MaybeMore on={collapsible} label="More on the intervention policy: the situations, privacy, and the summit demo">
+        <MaybeMore on={collapsible} id="more-states" label="More on the intervention policy: the situations, privacy, and the summit demo">
         <div className="watched-grid">
           {practiceStates.map((state, index) => (
             <Reveal key={state.name} delay={index * 0.04}>
@@ -996,15 +1000,17 @@ export function Workflow({ collapsible = false }: { collapsible?: boolean }) {
     <section className="workflow section" id="workflow-details">
       <div className="shell">
         <div className="section-intro">
-          <p className="kicker">Method</p>
-          <h2>Record, check, scaffold, review.</h2>
+          <MaybeRow on={collapsible}>
+            <p className="kicker">Method</p>
+            <h2><MaybeToggle on={collapsible} id="more-workflow">Record, check, scaffold, review.</MaybeToggle></h2>
+          </MaybeRow>
           <p>
             The cycle stays on the step in front of the student. The{" "}
             <a href="/practice">/practice</a> tutor records each step, checks it, decides whether
             to say anything, and ends with a replay of how much help the problem took.
           </p>
         </div>
-        <MaybeMore on={collapsible} label="More on the method: the four stages">
+        <MaybeMore on={collapsible} id="more-workflow" label="More on the method: the four stages">
         <ol className="workflow-flow">
           {workflow.map((stage, index) => (
             <li className={`workflow-card workflow-card--${stage.tone}`} key={stage.number}>
