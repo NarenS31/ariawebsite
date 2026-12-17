@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /** Linear-style spotlight: a soft light follows the mouse along the border of the card under it.
  *  One listener for the whole page; it only moves two CSS variables on the hovered card (.spot-card::after draws it).
  *  Mouse only; nothing under reduced motion. */
-const CARDS = ".rcards a, .home-cards a, .home-steps > li, .question-card, .pscene, .hdemo, .rnext a, .research-product, .api__panel, .api__key";
+const CARDS = ".rcards a, .home-cards a, .howsc__step, .howsc__frame, .question-card, .pscene, .hdemo, .rnext a, .research-product, .api__panel, .api__key";
 
 export function Spotlight() {
   useEffect(() => {

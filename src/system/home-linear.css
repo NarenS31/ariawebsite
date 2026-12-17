@@ -47,16 +47,69 @@
 .home-lin a.textlink:hover { text-decoration-color: var(--l-fg); }
 
 /* Cards: flat, hairline border, 12px radius, no glass or glow. */
-.home-lin :is(.v2 .home-steps li, .v2 .home-cards a, .pscene) {
+.home-lin :is(.v2 .home-cards a, .pscene) {
   background: var(--l-card) !important; border: 1px solid var(--l-line) !important; border-radius: 12px !important;
   box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
 }
 .home-lin .v2 .home-cards a:hover { background: var(--l-card-hover) !important; border-color: rgb(255 255 255 / 0.16) !important; }
-.home-lin .v2 .home-steps__shot { background: #0f1011 !important; border-bottom: 1px solid var(--l-line) !important; }
-.home-lin .v2 .home-steps__shot img { border-radius: 8px; }
-.home-lin .v2 .home-steps__n { background: rgb(255 255 255 / 0.06); color: var(--l-fg); border: 1px solid var(--l-line); font-weight: 500; }
 .home-lin .home-shot img { border-radius: 12px; border-color: var(--l-line); background: #0f1011; padding: 8px; }
 .home-lin .pscene__step { border-color: var(--l-line); }
+
+/* ---------- How it works (src/system/HowShowcase.tsx): steps as vertical tabs, one framed screenshot ---------- */
+.howsc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin: 0 0 var(--s-8); }
+.howsc__list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.howsc__step { position: relative; padding: 18px 20px; border: 1px solid transparent; border-radius: 12px; overflow: hidden;
+  transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), transform var(--dur-press) ease-out; }
+.howsc__step.is-active { background: var(--l-card-hover); border-color: var(--l-line); }
+.howsc.is-live .howsc__step { cursor: pointer; }
+.howsc.is-live .howsc__step:not(.is-active):hover { background: var(--l-card); }
+.howsc.is-live .howsc__step:active { transform: scale(0.96); }
+.howsc__step:focus-visible { outline: 2px solid var(--l-fg); outline-offset: 2px; }
+.howsc__head { display: flex; align-items: center; gap: 12px; }
+.howsc__n { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--l-line);
+  font: 500 12px/1 var(--font-mono); color: var(--l-fg-2); transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+.howsc__step.is-active .howsc__n { color: var(--l-fg); background: rgb(255 255 255 / 0.06); }
+.home-lin .v2 .howsc__step h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; letter-spacing: -0.005em; color: var(--l-fg-2); transition: color 200ms var(--ease-out); }
+.home-lin .v2 .howsc__step.is-active h3, .home-lin .v2 .howsc.is-live .howsc__step:hover h3 { color: var(--l-fg); }
+.howsc__more { margin: 10px 0 0 36px; }
+.home-lin .v2 .howsc__more p { margin: 0; font-size: 0.9375rem; line-height: 1.6; overflow-wrap: anywhere; }
+/* Live (JS, wide screen): only the active step shows its text, opening downward. */
+.howsc.is-live .howsc__more { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; }
+.howsc.is-live .howsc__more > p { min-height: 0; overflow: hidden; }
+.howsc.is-live .is-active .howsc__more { grid-template-rows: 1fr; margin-top: 10px; opacity: 1; }
+.howsc.is-motion .howsc__more { transition: grid-template-rows 420ms var(--ease-out), margin-top 420ms var(--ease-out), opacity 300ms var(--ease-out); }
+/* Progress line on the active step while it auto-advances (held while the pointer is on the list). */
+.howsc__bar { position: absolute; left: 20px; right: 20px; bottom: 0; height: 2px; border-radius: 1px; background: rgb(255 255 255 / 0.08); overflow: hidden; }
+.howsc__bar i { display: block; height: 100%; background: var(--l-fg); transform: scaleX(0); transform-origin: left; animation: howsc-fill 5000ms linear forwards paused; }
+.howsc.is-playing .howsc__bar i { animation-play-state: running; }
+.howsc.is-playing .howsc__list:hover .howsc__bar i { animation-play-state: paused; }
+@keyframes howsc-fill { to { transform: scaleX(1); } }
+
+.howsc__frame { position: relative; aspect-ratio: 16 / 11; padding: 10px; border-radius: 16px; background: #0f1011; border: 1px solid var(--l-line); box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.9); }
+.howsc__shot { position: absolute; inset: 10px; margin: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateY(calc(var(--d, 1) * 14px)) scale(0.985); }
+.howsc__shot.is-active { opacity: 1; transform: none; }
+.howsc.is-motion .howsc__shot { transition: opacity 420ms var(--ease-out), transform 640ms var(--ease-out); }
+.howsc__shot img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 8px; }
+.howsc__shot:focus-visible { outline: 2px solid var(--l-fg); outline-offset: 4px; border-radius: 8px; }
+.howsc__play { position: absolute; right: 14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.12); background: #20211d; color: #f7f8f8; cursor: pointer; box-shadow: 0 4px 12px rgb(0 0 0 / 0.25);
+  opacity: 0; transition: opacity 200ms var(--ease-out), transform var(--dur-press) ease-out; }
+.howsc__play svg { width: 12px; height: 12px; fill: currentColor; }
+.howsc__frame:hover .howsc__play, .howsc__play:focus-visible, .howsc__play.is-paused { opacity: 1; }
+.howsc__play:active { transform: scale(0.96); }
+.howsc__play:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 2px; }
+
+/* Phones: no tabs; each step is one card, its screenshot on top. */
+@media (max-width: 48rem) {
+  .howsc { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .howsc__list, .howsc__stage, .howsc__frame { display: contents; }
+  .howsc__shot { position: static; opacity: 1; transform: none; padding: 12px; background: #0f1011; border: 1px solid var(--l-line); border-bottom: 0; border-radius: 12px 12px 0 0; }
+  .howsc__shot:not(:first-child) { margin-top: var(--s-4); }
+  .howsc__step, .howsc__step.is-active { padding: 16px 18px 20px; background: var(--l-card); border-color: var(--l-line); border-radius: 0 0 12px 12px; }
+  .howsc__step .howsc__n { color: var(--l-fg); background: rgb(255 255 255 / 0.06); }
+  .home-lin .v2 .howsc__step h3 { color: var(--l-fg); }
+}
+@media (prefers-reduced-motion: reduce) { .howsc__step, .howsc__n, .howsc__more, .howsc__shot, .howsc__play { transition: none !important; } .howsc__bar { display: none; } }
 
 /* ---------- Hero product demo (src/system/HeroDemo.tsx): a light /practice window in a dark frame ---------- */
 .hdemo { position: relative; border-radius: 16px; padding: 10px; background: #0f1011; border: 1px solid rgb(255 255 255 / 0.08); box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.9); }
