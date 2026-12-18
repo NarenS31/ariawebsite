@@ -59,3 +59,18 @@
 }
 /* Phones: the three-column table scrolls sideways inside itself instead of running off the page. */
 @media (max-width: 40rem) { .sbx__table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
+
+/* Side-by-side comparison under the audit chart (sits on the chart's white panel in both themes). */
+.sbx__compare-wrap { margin: 1rem auto 0; max-width: 900px; overflow-x: auto; border-radius: 8px; }
+.sbx__compare-wrap:focus-visible { outline: 2px solid #1b5fd6; outline-offset: 2px; }
+.sbx__compare { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .875rem; line-height: 1.45; color: #2a2b27; }
+.sbx__compare caption { text-align: left; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: #55585e; padding: 0 0 .5rem; }
+.sbx__compare th, .sbx__compare td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-top: 1px solid rgb(0 0 0 / .1); }
+.sbx__compare thead th { font-weight: 600; color: #1b1c19; border-top: 0; }
+.sbx__compare tbody th { font-weight: 500; color: #55585e; width: 26%; }
+.sbx__compare tbody tr:nth-child(4) td { font-weight: 600; color: #1b1c19; font-variant-numeric: tabular-nums; }
+/* The table sits on the chart's white panel in both themes, so its colours must not follow the page theme. */
+.sbx__audit .sbx__compare.sbx__compare :is(td, th) { color: #2a2b27 !important; background: transparent !important; }
+.sbx__audit .sbx__compare.sbx__compare thead th { color: #1b1c19 !important; }
+.sbx__audit .sbx__compare.sbx__compare tbody th, .sbx__audit .sbx__compare.sbx__compare caption { color: #55585e !important; }
+.sbx__audit .sbx__compare.sbx__compare tbody tr:nth-child(4) td { color: #1b1c19 !important; }
