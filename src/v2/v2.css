@@ -465,11 +465,11 @@
 .tl__item.is-on .tl__card { opacity: 1; transform: none; }
 .tl__card header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.8rem; }
 .tl__phase { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--v2-muted); }
-.tl__card h3 { font-size: 1.35rem; }
+/* Phase titles are h2 (they sit directly under the page h1) but keep the h3 look that src/site.css gives .v2 h3. */
+.v2 .tl__card .tl__title { font-family: var(--font-body); font-size: 1.1875rem; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; text-wrap: wrap; }
 .tl__card p { margin-top: 0.7rem; line-height: 1.65; color: var(--v2-ink-2); }
 .tl__card:hover { box-shadow: 5px 5px 0 var(--v2-ink); }
 .tl__card--now { padding: clamp(1.4rem, 3vw, 2.1rem); background: var(--v2-yellow-soft); box-shadow: 8px 8px 0 var(--v2-yellow); }
-.tl__card--now h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .tl__card--now p { font-size: 1.08rem; color: var(--v2-ink); }
 .tl__card--now:hover { box-shadow: 10px 10px 0 var(--v2-yellow); }
 @media (min-width: 60rem) {

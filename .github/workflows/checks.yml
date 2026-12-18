@@ -1,0 +1,61 @@
+name: Checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Unit checks (parity, answers, keys, audit, practice, design)
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Start production server
+        run: |
+          npx next start -p 3100 > next-server.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:3100/; then echo "server is up"; exit 0; fi
+            sleep 1
+          done
+          echo "server did not start in 60s"; cat next-server.log; exit 1
+
+      - name: Page checks (status, errors, overflow, axe) at desktop + iPhone 13, dark + light
+        run: npm run check:pages
+        env:
+          BASE_URL: http://localhost:3100
+
+      - name: Server log
+        if: failure()
+        run: cat next-server.log || true

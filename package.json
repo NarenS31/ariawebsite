@@ -14,7 +14,8 @@
     "check:keys": "node scripts/check-keys.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "check:practice": "node scripts/check-practice.mjs",
-    "check:design": "node scripts/check-design.mjs"
+    "check:design": "node scripts/check-design.mjs",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -34,6 +35,8 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.187.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0",
     "typescript": "5.9.3"
   }
 }
