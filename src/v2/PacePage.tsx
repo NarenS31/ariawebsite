@@ -161,12 +161,16 @@ export default function PacePage() {
 
               {/* 3 ------------------------------------------------------------------------------------------ */}
               <section className="docsec docsec--white" id="data">
-                <More head={<><span className="eyebrow">3 · Data</span><h2><LetterIn text={"Public ASSISTments logs, split by student."} /></h2></>}>
                 <Reveal>
+                  <div className="more-row">
+                    <p className="eyebrow">3 · Data</p>
+                    <h2><MoreToggle controls="more-data"><LetterIn text={"Public ASSISTments logs, split by student."} /></MoreToggle></h2>
+                  </div>
                   <p className="prose">
                     ASSISTments 2009–10 skill-builder logs, corrected and collapsed: {dataCounts.rows} rows from {dataCounts.students} students, public and de-identified. We collected no student data. Rows with no skill tag ({dataCounts.droppedRows}, {dataCounts.droppedShare}) were dropped, leaving {dataCounts.sequences}{" "}sequences, where a sequence is one student&rsquo;s work on one problem set. The data are math logs; the sources do not state a grade level.
                   </p>
                 </Reveal>
+                <More id="more-data" label="More on the data: the split by student and the stuck label">
                 <div className="split split--figs">
                   <Reveal>
                     <table className="table">
