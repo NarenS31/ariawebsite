@@ -1,6 +1,7 @@
 import { LetterIn } from "../system/LetterIn";
 import { Odometer } from "../system/Odometer";
 import { Pace3D } from "../system/Pace3D";
+import { Threshold3D } from "../system/Threshold3D";
 import { SitePage } from "../AriaExperience";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
 import { Reveal, SideNav } from "./motion";
@@ -312,6 +313,16 @@ export default function PacePage() {
                 >
                   <TradeoffFigure />
                 </Fig>
+
+                {/* Figure 1b: Figure 1's sweep with the threshold as depth and a slider along it (src/system/Threshold3D.tsx).
+                    Same data as Figure 1: frontierData.ts (threshold sweep) and paceData.ts (settings, baselines). */}
+                <Reveal as="figure" className="figure figure--3d">
+                  <Threshold3D label="The trade-off in 3D: hints given per student against missed help, with the threshold as depth, on the locked test. Always helping gives 2.54 hints and 0% missed help. ARIA-Pace Quiet (threshold 0.57) gives 1.22 and 3.7%, Balanced (0.19) 2.15 and 0.2%, Supportive (0.09) 2.46 and 0%. A tuned two-wrong-in-a-row rule gives 1.28 with 25.9% missed, a matched-rate random rule 1.22 with 33.2%, and an untuned three-wrong rule 0.70 with 56.6%. The slider below moves a point along the threshold sweep and reads out its values." />
+                  <figcaption>
+                    <b>Figure 1b.</b> <strong>The trade-off.</strong> Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting.
+                    <span className="figure__src">Source: docs/aria_pace/RESULTS.md and aria_pace/results/test_results.json (mirrors aria_pace/figures/frontier_test.png)</span>
+                  </figcaption>
+                </Reveal>
 
                 <div className="split split--figs">
                   <Reveal>

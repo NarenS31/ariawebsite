@@ -1,0 +1,122 @@
+/* Figure 1b on /pace: the threshold sweep in 3D with a slider (src/system/Threshold3D.tsx).
+   One hairline panel: the stage on top, the slider and readout under it. Colours are local tokens so the dark
+   default and the light preference (html[data-pref="light"]) only swap variables; the WebGL palette in the
+   component follows the same two sets. */
+.thr3d {
+  --thr-bg: #0a0b0b;
+  --thr-line: rgb(255 255 255 / 0.08);
+  --thr-line-2: rgb(255 255 255 / 0.16);
+  --thr-fg: #f7f8f8;
+  --thr-fg-2: #9a9fa8;
+  --thr-gold: #efb928;
+  --thr-gold-ink: #efb928;
+  --thr-press: rgb(255 255 255 / 0.06);
+  --thr-thumb: #f7f8f8;
+  --thr-focus: #8cb6f7;
+  position: relative; overflow: hidden;
+  background: var(--thr-bg); border: 1px solid var(--thr-line); border-radius: 12px; color: var(--thr-fg);
+}
+html[data-pref="light"] .thr3d {
+  --thr-bg: #ffffff;
+  --thr-line: rgb(0 0 0 / 0.09);
+  --thr-line-2: rgb(0 0 0 / 0.2);
+  --thr-fg: #1b1c19;
+  --thr-fg-2: #55585e;
+  --thr-gold-ink: #7d5a00;
+  --thr-press: rgb(0 0 0 / 0.05);
+  --thr-thumb: #ffffff;
+  --thr-focus: #1b5fd6;
+}
+
+.thr3d__stage { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.thr3d__stage.is-grabbing { cursor: grabbing; }
+.thr3d__stage:focus-visible, .thr3d__flat:focus-visible { outline: 2px solid var(--thr-focus); outline-offset: -4px; border-radius: 11px 11px 0 0; }
+.thr3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (min-width: 48rem) { .thr3d__stage { aspect-ratio: 16 / 9; } }
+.thr3d__flat { overflow-x: auto; padding: 0.75rem 0.5rem; }
+.fig__pt--mark { fill: none; stroke: var(--brand-gold); stroke-width: 3; }
+
+/* Labels over the canvas: Geist Mono, 12px, placed by the component (transform) and offset here (translate). */
+.thr3d__labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.thr3d__lab {
+  position: absolute; top: 0; left: 0; white-space: nowrap; will-change: transform; transition: opacity 140ms ease-out;
+  font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--thr-fg-2);
+  text-shadow: 0 0 3px var(--thr-bg), 0 0 6px var(--thr-bg), 0 0 1px var(--thr-bg);
+}
+.thr3d__lab i, .thr3d__read dt i { font-style: normal; text-transform: none; }
+.thr3d__lab--tick { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.thr3d__lab--set { color: var(--thr-fg); }
+.thr3d__lab--set.is-quiet { color: var(--thr-gold-ink); }
+.thr3d__lab--base { text-transform: none; letter-spacing: 0.01em; }
+
+/* Slider, readout and the three settings */
+.thr3d__panel { display: grid; gap: 14px; padding: 16px; border-top: 1px solid var(--thr-line); }
+.thr3d__read { display: grid; gap: 0; margin: 0; }
+.thr3d__read > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--thr-line); }
+.thr3d__read > div:first-child { padding-top: 0; }
+.thr3d__read dt { font: 500 var(--t-label)/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--thr-fg-2); }
+.thr3d__read dd { margin: 0; display: inline-flex; align-items: baseline; gap: 8px; font: 500 1.125rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--thr-fg); }
+.thr3d__read dd em { font: 500 var(--t-label)/1 var(--font-mono); font-style: normal; letter-spacing: 0.06em; text-transform: uppercase; color: var(--thr-gold-ink); }
+.thr3d__control { display: grid; gap: 4px; min-width: 0; }
+.thr3d__track { position: relative; height: 44px; }
+.thr3d__track input {
+  -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; padding: 0;
+  background: transparent; cursor: pointer; touch-action: pan-y;
+}
+.thr3d__track input::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--thr-gold) var(--thr-fill, 0%), var(--thr-line-2) var(--thr-fill, 0%));
+}
+.thr3d__track input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--thr-line-2); }
+.thr3d__track input::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--thr-gold); }
+.thr3d__track input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%;
+  background: var(--thr-thumb); border: 2px solid var(--thr-gold);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--thr-gold) 16%, transparent), 0 1px 3px rgb(0 0 0 / 0.35);
+  transition: box-shadow 160ms ease-out;
+}
+.thr3d__track input::-moz-range-thumb {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--thr-thumb); border: 2px solid var(--thr-gold);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--thr-gold) 16%, transparent), 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.thr3d__track input:active::-webkit-slider-thumb { box-shadow: 0 0 0 7px color-mix(in oklab, var(--thr-gold) 22%, transparent), 0 1px 3px rgb(0 0 0 / 0.35); }
+.thr3d__track input:focus { outline: none; }
+.thr3d__track input:focus-visible { outline: 2px solid var(--thr-focus); outline-offset: 0; border-radius: 8px; }
+/* Marks under the track at the three frozen thresholds (the thumb is 20px wide, so the track runs 10px in from each end). */
+.thr3d__marks { position: absolute; inset: 0 10px; pointer-events: none; }
+.thr3d__marks i { position: absolute; top: 30px; left: calc(var(--at) * 100%); width: 1px; height: 7px; margin-left: -0.5px; background: var(--thr-fg-2); }
+.thr3d__marks i.is-quiet { background: var(--thr-gold-ink); width: 2px; margin-left: -1px; }
+.thr3d__snaps { display: flex; flex-wrap: wrap; gap: 8px; }
+.thr3d__snap {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--thr-line-2); border-radius: 999px;
+  background: transparent; color: var(--thr-fg); cursor: pointer;
+  font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase;
+  transition: transform 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+}
+.thr3d__snap span { color: var(--thr-fg-2); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.thr3d__snap:active { transform: scale(0.96); background: var(--thr-press); }
+.thr3d__snap:focus-visible { outline: 2px solid var(--thr-focus); outline-offset: 2px; }
+.thr3d__snap[aria-pressed="true"] { border-color: color-mix(in oklab, var(--thr-gold) 70%, transparent); background: color-mix(in oklab, var(--thr-gold) 12%, transparent); }
+.thr3d__snap[aria-pressed="true"] span { color: var(--thr-gold-ink); }
+@media (hover: hover) { .thr3d__snap:hover { background: var(--thr-press); } .thr3d__snap[aria-pressed="true"]:hover { background: color-mix(in oklab, var(--thr-gold) 16%, transparent); } }
+@media (pointer: coarse) { .thr3d__snap { min-height: 44px; } }
+@media (max-width: 30rem) { .thr3d__snap { padding: 0 11px; } .thr3d__snap span { display: none; } }
+@media (max-width: 22.5rem) { .thr3d__snaps { gap: 6px; } .thr3d__snap { padding: 0 9px; letter-spacing: 0.04em; } }
+
+/* Marker key: shown where the stage is too narrow to label the baselines in place. */
+.thr3d__key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 14px 16px 16px; list-style: none; border-top: 1px solid var(--thr-line); font: 500 var(--t-label)/1.3 var(--font-mono); color: var(--thr-fg-2); }
+.thr3d__key li { display: inline-flex; align-items: center; gap: 8px; }
+.thr3d__key i { display: inline-block; flex: none; width: 9px; height: 9px; box-sizing: border-box; color: var(--thr-fg); }
+.thr3d__key .g-disc { background: currentColor; border-radius: 50%; }
+.thr3d__key .g-ring { border: 1.5px solid currentColor; border-radius: 50%; }
+.thr3d__key .g-square { background: currentColor; }
+.thr3d__key .g-squareHollow { border: 1.5px solid currentColor; }
+.thr3d__key .g-diamond { background: currentColor; transform: rotate(45deg) scale(0.82); }
+.thr3d__key .g-cross { background: linear-gradient(45deg, transparent 42%, currentColor 42% 58%, transparent 58%), linear-gradient(-45deg, transparent 42%, currentColor 42% 58%, transparent 58%); }
+.thr3d.is-wide .thr3d__key, .thr3d--2d .thr3d__key { display: none; }
+
+@media (min-width: 48rem) {
+  .thr3d__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; padding: 20px 24px; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) { .thr3d__lab, .thr3d__snap, .thr3d__track input::-webkit-slider-thumb { transition: none; } }
+@media (forced-colors: active) { .thr3d__track input { appearance: auto; -webkit-appearance: auto; } .thr3d__marks { display: none; } }

@@ -15,6 +15,8 @@ import "../src/system/reading-text.css";
 import "../src/system/legacy-cleanup.css";
 // Progressive disclosure rows (<More>) on the long pages.
 import "../src/system/disclosure.css";
+// Figure 1b on /pace (the threshold slider in 3D).
+import "../src/system/threshold3d.css";
 import "../src/fonts/fonts-ext.css";
 
 // Text and headings: Plus Jakarta Sans (OFL), served from the site itself via the @fontsource-variable package.
