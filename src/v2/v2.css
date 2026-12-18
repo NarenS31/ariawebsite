@@ -532,15 +532,6 @@
 .team-page .person__bio { margin: 0.8rem 0 0.15rem; padding: 0.6rem 0.8rem; font-size: 0.9rem; line-height: 1.5; }
 .team-page .person .textlink { margin-top: 0.8rem; font-size: 0.95rem; overflow-wrap: anywhere; }
 
-.team-page .sechead { margin-bottom: 1.8rem; }
-.team-page .sechead h2 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
-.team-page .joincards { gap: 0.95rem; grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); }
-.team-page .joincard { padding: 1.1rem 1.05rem 1.05rem; border-radius: 14px; }
-.team-page .joincard h3 { font-size: 1.15rem; }
-.team-page .joincard p { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.45; }
-.team-page .joincard a { margin-top: 0.9rem; font-size: 0.95rem; }
-.team-page .joincard a + a { margin-top: 0.45rem; font-size: 0.92rem; }
-
 /* ---------------------------------------------------------------- homepage: how it works, tutors, research teaser */
 .v2 .home-how__note { max-width: 62ch; color: var(--v2-muted); font-size: 0.9rem; }
 .v2 .home-tutor p { max-width: 62ch; color: var(--v2-ink-2); }
