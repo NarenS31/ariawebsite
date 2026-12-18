@@ -19,3 +19,19 @@ html[data-pref="light"] [data-theme="dark"] { --l-fg-body: #34373c; }
 /* /research/results: the metric tile titles are now h2 (for heading order); keep the h3 look they had. */
 .rpage .metric-tile .metric-tile__h { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
 /* /roadmap: the phase titles are now h2 (for heading order: the page has no h2 between its h1 and them); keep the h3 look they had. */
+
+/* Lighter reading (2026-12-18): comfortable line length and no small body text on the research pages. */
+/* about 70 characters per line (36em at this font is ~70 average characters; ch would allow ~90). Not inside tables or figures. */
+[data-theme="dark"] main p:not(table p):not(figure p):not(.start__research) { max-width: min(100%, 36em) !important; }
+[data-theme="dark"] main :is(.evidence-ledger article p, .limitation-list li > p, .question-card > p, .inspiration-card > p, .metric-tile > p) {
+  font-size: 16px; line-height: 1.6;
+}
+
+/* Key numbers as chips above a results paragraph (src/data.ts metrics[].chips). */
+.metric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0.5rem 0 0.75rem; padding: 0; list-style: none; }
+.metric-chips li {
+  margin: 0; padding: 3px 10px; border-radius: 999px; font: 500 0.8125rem/1.5 var(--font-body); font-variant-numeric: tabular-nums;
+  color: var(--l-fg, var(--fg)); background: color-mix(in oklab, var(--fg) 6%, transparent); border: 1px solid var(--line);
+}
+.metric-chips li:first-child { color: #1a1608; background: var(--brand-gold, #efb928); border-color: transparent; }
+[data-theme="dark"] main :is(ol.limits > li, .methodology-process > li) { max-width: min(100%, 36em) !important; }

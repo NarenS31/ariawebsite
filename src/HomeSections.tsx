@@ -95,6 +95,7 @@ export function EvidenceSummary() {
               <strong>{metric.value}</strong>
               <div>
                 <h3>{metric.label}</h3>
+                {metric.chips && <ul className="metric-chips">{metric.chips.map((c) => <li key={c}>{c}</li>)}</ul>}
                 <p>{metric.description}</p>
               </div>
             </article>

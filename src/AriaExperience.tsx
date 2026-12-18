@@ -1073,6 +1073,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
               <span>{metric.eyebrow}</span>
               <strong>{metric.value}</strong>
               <h2 className="metric-tile__h">{metric.label}</h2>
+              {metric.chips && <ul className="metric-chips">{metric.chips.map((c) => <li key={c}>{c}</li>)}</ul>}
               <p>{metric.description}</p>
             </Reveal>
           ))}
