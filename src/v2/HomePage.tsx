@@ -132,7 +132,7 @@ export default function HomePage() {
             <p className="home-how__note">
               Steps on ARIA&rsquo;s problems are checked against an answer key. On a pasted problem, the AI tutor checks them, and when it
               cannot tell, you do. AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has
-              been shown to improve learning. <a href="/method">How the tutor decides when to help</a>
+              been shown to improve learning. <a href="/methodology#how-the-tutor-decides">How the tutor decides when to help</a>
             </p>
             <a className="textlink" href="/practice">
               Paste a problem and practice <span aria-hidden="true">→</span>
