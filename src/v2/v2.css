@@ -189,7 +189,7 @@
 .v2 .textlink:hover { gap: 0.7rem; text-decoration-color: var(--v2-ink); }
 
 /* ---------------------------------------------------------------- reveal */
-.v2 .rv { transition: opacity 360ms var(--v2-ease), transform 360ms var(--v2-ease); }
+.v2 .rv { transition: opacity 260ms var(--v2-ease), transform 260ms var(--v2-ease); }
 .v2 .rv--armed { opacity: 0; transform: translateY(10px); }
 .v2 .rv--in { opacity: 1; transform: none; }
 

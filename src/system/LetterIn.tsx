@@ -25,7 +25,7 @@ export function LetterIn({ text }: { text: string }) {
 
   if (state === "plain") return <span ref={ref}>{text}</span>;
   let i = 0;
-  const step = Math.min(16, 500 / Math.max(1, text.replace(/\s/g, "").length)); // ms per letter, total stagger <= 0.5 s
+  const step = Math.min(8, 220 / Math.max(1, text.replace(/\s/g, "").length)); // ms per letter, total stagger <= 0.22 s (fast: readable in about half a second)
   return (
     <span ref={ref} className={`letterin letterin--${state}`}>
       <span className="sys-sr">{text}</span>
