@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { shareMeta } from "@/src/shareMeta";
 import { SitePage } from "@/src/AriaExperience";
-import { siteUpdatedMonth } from "@/src/siteDate";
 import { More } from "@/src/system/More";
 import { MoreToggle } from "@/src/system/MoreToggle";
 import { DisclosureHash } from "@/src/system/DisclosureHash";
@@ -85,7 +84,7 @@ export default function MethodologyPage() {
       <DisclosureHash />
       <article className="methodology-note">
         <header className="methodology-hero">
-          <p className="kicker">Research note 01 · Updated {siteUpdatedMonth()}</p>
+          <p className="kicker">Research note 01</p>
           <h1>How ARIA plans to earn its claims.</h1>
           <p>
             ARIA separates software checks, educator judgment, real-language validation, student

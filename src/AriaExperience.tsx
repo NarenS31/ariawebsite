@@ -10,7 +10,7 @@ import { Navigation, Reveal, ScrollProgress, SummitFollowUp, ThoughtPlayground }
 export { Navigation, SummitFollowUp };
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, MaybeMore, MaybeRow, MaybeToggle, StudentValue } from "./HomeSections";
-import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
+import { SITE_UPDATED } from "./siteDate";
 
 const summitTicketsUrl =
   "https://www.eventbrite.com/e/ai-in-education-summit-2026-khan-lab-school-tickets-1988581168807?aff=oddtdtcreator";
@@ -1413,9 +1413,6 @@ export function Footer() {
             <a href="/methodology">Methodology</a>
             <a href="mailto:11narensara11@gmail.com">Contact</a>
           </nav>
-          <p className="sitefoot__updated">
-            Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
-          </p>
         </div>
       </div>
     </footer>

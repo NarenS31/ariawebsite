@@ -2,7 +2,6 @@ import { LetterIn } from "../system/LetterIn";
 import { Odometer } from "../system/Odometer";
 import { Pace3D } from "../system/Pace3D";
 import { SitePage } from "../AriaExperience";
-import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
 import { Reveal, SideNav } from "./motion";
 import { More } from "../system/More";
@@ -67,7 +66,7 @@ export default function PacePage() {
         <DisclosureHash />
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">
-            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page · updated {siteUpdatedMonth()}</p>
+            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page</p>
             <h1>When should a math tutor stay quiet?</h1>
             <p className="lede lede--on-dark">
               A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} held-out students. An offline replay, not a classroom trial.
