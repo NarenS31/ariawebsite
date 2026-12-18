@@ -75,8 +75,8 @@
 .sbx__audit .sbx__compare.sbx__compare tbody th, .sbx__audit .sbx__compare.sbx__compare caption { color: #55585e !important; }
 .sbx__audit .sbx__compare.sbx__compare tbody tr:nth-child(4) td { color: #1b1c19 !important; }
 
-/* The session as a 3D path (Path3D.tsx): a flat panel between the controls and the two panes. 4:3 on phones, wide on desktop. */
-.sbx__path { position: relative; aspect-ratio: 4 / 3; width: 100%; margin: 0 0 1rem; overflow: hidden; border: 1px solid var(--l-line, rgb(255 255 255 / .08)); border-radius: 12px;
+/* The session as a 3D path (Path3D.tsx): a flat panel between the controls and the two panes. 3:2 on phones, wide on desktop. */
+.sbx__path { position: relative; aspect-ratio: 3 / 2; width: 100%; margin: 0 0 .5rem; overflow: hidden; border: 1px solid var(--l-line, rgb(255 255 255 / .08)); border-radius: 12px;
   background: #0c0d0e; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .sbx__path.is-grabbing { cursor: grabbing; }
 .sbx__path:focus-visible { outline: 2px solid var(--focus, #efb928); outline-offset: 3px; }
@@ -90,4 +90,13 @@
 @media (min-width: 761px) { .sbx__path { aspect-ratio: 11 / 4; } }
 html[data-pref="light"] .sbx__path { background: #f5f5f2; }
 html[data-pref="light"] .sbx__pathlabel--tau { color: #7a5a00; }
+/* Key under the path: the floor tick is where the left pane's baseline spoke, the gold ring where the right pane's gate did. */
+.sbx__pathkey { list-style: none; margin: 0 0 1rem; padding: 0 .25rem; display: flex; flex-wrap: wrap; gap: .375rem 1.5rem;
+  font: 500 .75rem/1.4 var(--font-mono, ui-monospace, monospace); letter-spacing: .02em; color: var(--l-fg-2, #8a8f98); }
+.sbx__pathkey li { display: flex; align-items: flex-start; gap: .5rem; min-width: 0; }
+.sbx__pathkey-tick, .sbx__pathkey-ring { flex: none; display: inline-block; }
+.sbx__pathkey-tick { margin-top: calc(.7em - 1.5px); width: 1rem; height: 3px; border-radius: 1px; background: #f3f1ea; opacity: .55; }
+.sbx__pathkey-ring { margin-top: calc(.7em - .375rem); width: .75rem; height: .75rem; border-radius: 50%; border: 2px solid #efb928; box-sizing: border-box; }
+html[data-pref="light"] .sbx__pathkey-tick { background: #1b1c19; opacity: .6; }
+html[data-pref="light"] .sbx__pathkey-ring { border-color: #d9a00f; }
 @media (prefers-reduced-motion: reduce) { .sbx__pathcanvas, .sbx__pathlabel { transition: none; } }

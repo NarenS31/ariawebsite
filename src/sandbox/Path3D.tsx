@@ -13,8 +13,9 @@ const R = 0.36; // stone radius
 const FLAT = 0.05; // height of a stone the session has not reached yet
 const MAX_YAW = 0.26, MAX_PITCH = 0.1; // how far the view turns from its resting angle, in radians
 const BASE_YAW = -0.24, BASE_PITCH = 0.3;
-const FOV = 24, LOOK_Y = 1.02;
+const FOV = 24, LOOK_Y = 1.02; // LOOK_Y: height the camera looks at when following a long session
 const MAX_STONES = 12;
+const FIT_STONES = 10; // sessions up to this long are framed whole; longer ones are followed
 
 const pctOf = (x: number) => `${Math.round(x * 100)}%`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -23,7 +24,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  *  ARIA-Pace stuck risk after that try (the rows come from the same policy call that fills the two panes). A paper cap is a
  *  right try, a muted red cap a wrong one; the gold plane is the threshold; a gold ring and beam mark a hint from the gate; a
  *  small tick on the floor marks where the speak-on-every-wrong-step baseline spoke. The camera glides to keep the current
- *  stone in view. Drag or use the left and right arrow keys to turn it a little. three.js loads after the page has loaded and
+ *  stone in view (a short session is framed whole). Drag or use the left and right arrow keys to turn it a little. three.js loads after the page has loaded and
  *  the figure is near the screen; without WebGL nothing is shown and the sandbox works as before. Under reduced motion every
  *  change is immediate. */
 export default function Path3D({ rows, step, tau, profile }: Props) {
@@ -91,6 +92,7 @@ export default function Path3D({ rows, step, tau, profile }: Props) {
     ? `Session path in 3D. Try ${Math.min(step, rows.length)} of ${rows.length}: ${cur.right ? "right" : "wrong"} answer, stuck risk ${pctOf(cur.risk)}, threshold ${pctOf(tau)}. The gate ${cur.speak ? "gives a hint" : cur.right ? "stays quiet" : "waits"}.`
     : `Session path in 3D. ${rows.length} tries ahead, none played yet. Threshold ${pctOf(tau)}.`;
   return (
+    <>
     <div
       ref={host}
       className="sbx__path"
@@ -104,6 +106,12 @@ export default function Path3D({ rows, step, tau, profile }: Props) {
         {cur ? <><b>Try {Math.min(step, rows.length)}</b>Stuck risk {pctOf(cur.risk)}</> : null}
       </span>
     </div>
+    {/* Key for the two marks that stand for the two panes below, in the panes' own words. */}
+    <ul className="sbx__pathkey">
+      <li><span className="sbx__pathkey-tick" aria-hidden="true" />Simulated immediate-intervention baseline</li>
+      <li><span className="sbx__pathkey-ring" aria-hidden="true" />ARIA-Pace gate</li>
+    </ul>
+    </>
   );
 }
 
@@ -158,6 +166,7 @@ function createEngine(THREE: typeof import("three"), el: HTMLDivElement): Engine
   world.add(line);
 
   const stones: Stone[] = [];
+  const v = new THREE.Vector3();
   let rows: PathRow[] = [], tau = 0.57, step = 0, x0 = 0, x1 = 0;
   const cRight = new THREE.Color(), cWrong = new THREE.Color(), cGhost = new THREE.Color();
   let light = false, beamRest = 0.16;
@@ -253,28 +262,76 @@ function createEngine(THREE: typeof import("three"), el: HTMLDivElement): Engine
     kick();
   }
 
-  // Camera: looks at a point that slides along the path. Critically damped, so it eases in and settles without overshoot.
-  let camX = 0, camV = 0, camGoal = 0, dist = 9, halfW = 4, sized = false;
+  // Camera. A session of up to FIT_STONES stones is framed whole: the camera stands back just far enough that every stone at
+  // its full height, the threshold plane and the floor ticks fit inside the panel, so on a narrow phone it stands further back
+  // and nothing slides off an edge as the session plays. A longer session is followed instead: the point the camera looks at
+  // slides along the path, holding the current stone right of centre so the few before it stay in view. Critically damped, so
+  // it eases in and settles without overshoot.
+  let camX = 0, camV = 0, camGoal = 0, dist = 9, halfW = 4, lookY = LOOK_Y, sized = false, whole = true;
   let yaw = 0, pitch = 0, yawGoal = 0, pitchGoal = 0;
   function camTarget() {
+    if (whole) return; // camGoal was set by fit()
     const curX = step > 0 ? stones[step - 1].x : x0;
     const lo = x0 + halfW - 1.1, hi = x1 - halfW + 1.1;
-    camGoal = lo >= hi ? curX * 0.18 - 0.45 : Math.max(lo, Math.min(hi, curX + 0.35));
+    camGoal = lo >= hi ? (x0 + x1) / 2 : Math.max(lo, Math.min(hi, curX - halfW * 0.3));
   }
-  // Far enough back to hold the tallest stone and its beam; on wide stages a little further so the whole path shows.
+  const fitPts: number[] = [];
+  const aim = (x: number, y: number, d: number) => {
+    camera.position.set(x + d * Math.sin(BASE_YAW) * Math.cos(BASE_PITCH), y + d * Math.sin(BASE_PITCH), d * Math.cos(BASE_YAW) * Math.cos(BASE_PITCH));
+    camera.lookAt(x, y, 0);
+    camera.updateMatrixWorld();
+  };
+  // Where the scene's outline lands on screen from distance d, with the camera re-centred on it: the largest overshoot past
+  // the safe margins (above 1 means something is cut off) and the look-at point that centres it.
+  const spread = (d: number) => {
+    const t = Math.tan((FOV * Math.PI) / 360);
+    let x = (x0 + x1) / 2, y = LOOK_Y, worst = 0;
+    for (let pass = 0; pass < 4; pass++) {
+      aim(x, y, d);
+      let lo = Infinity, hi = -Infinity, top = -Infinity, bottom = Infinity;
+      for (let i = 0; i < fitPts.length; i += 3) {
+        v.set(fitPts[i], fitPts[i + 1], fitPts[i + 2]).project(camera);
+        lo = Math.min(lo, v.x); hi = Math.max(hi, v.x); top = Math.max(top, v.y); bottom = Math.min(bottom, v.y);
+      }
+      x += ((lo + hi) / 2) * d * t * camera.aspect;
+      y += ((top + bottom) / 2 - 0.02) * d * t;
+      worst = Math.max((hi - lo) / 2 / 0.9, (top - bottom) / 2 / 0.8);
+    }
+    return { x, y, worst };
+  };
   function fit() {
-    const t = Math.tan((FOV * Math.PI) / 360), span = x1 - x0 + 2.6;
-    dist = Math.max(9.4, Math.min(13, span / (2 * t * camera.aspect)));
+    const t = Math.tan((FOV * Math.PI) / 360);
+    whole = rows.length <= FIT_STONES;
+    if (whole) {
+      fitPts.length = 0;
+      rows.forEach((_, i) => {
+        const s = stones[i], top = Math.max(FLAT, rows[i].risk * H) + 0.05, r = R + 0.12;
+        fitPts.push(s.x - r, 0, s.z + r, s.x + r, 0, s.z + r, s.x - r, top, s.z, s.x + r, top, s.z, s.x, 0.004, s.z + R + 0.24);
+      });
+      const a = ((rows.length - 1) * GAP + 1.5) / 2;
+      for (const px of [-a, a]) for (const pz of [-0.85, 0.85]) fitPts.push(px, tau * H, pz);
+      let near = 6, far = 60;
+      for (let k = 0; k < 24; k++) { const mid = (near + far) / 2; if (spread(mid).worst > 1) near = mid; else far = mid; }
+      dist = Math.max(9.4, far);
+      const at = spread(dist);
+      camGoal = at.x; lookY = at.y;
+    } else {
+      const span = x1 - x0 + 2.6;
+      dist = Math.max(9.4, Math.min(camera.aspect < 1.6 ? 20 : 13, span / (2 * t * camera.aspect)));
+      lookY = LOOK_Y;
+    }
     halfW = dist * t * camera.aspect * 0.9;
+    // From further back the floor ticks would shrink to specks; grow them with the distance so they stay legible.
+    const k = Math.max(1, Math.min(2.2, dist / 9.4));
+    for (const s of stones) s.tick.scale.set(k, 1, k);
   }
   const frameCamera = () => {
     const y = BASE_YAW + yaw, p = BASE_PITCH + pitch;
-    camera.position.set(camX + dist * Math.sin(y) * Math.cos(p), LOOK_Y + dist * Math.sin(p), dist * Math.cos(y) * Math.cos(p));
-    camera.lookAt(camX, LOOK_Y, 0);
+    camera.position.set(camX + dist * Math.sin(y) * Math.cos(p), lookY + dist * Math.sin(p), dist * Math.cos(y) * Math.cos(p));
+    camera.lookAt(camX, lookY, 0);
     camera.updateMatrixWorld();
   };
 
-  const v = new THREE.Vector3();
   let w = 1, h = 1;
   const place = (node: HTMLElement, x: number, y: number, z: number, show: boolean, pad: number) => {
     if (!show) { if (node.style.opacity !== "0") node.style.opacity = "0"; return; }
