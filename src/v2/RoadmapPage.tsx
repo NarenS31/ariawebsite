@@ -76,8 +76,8 @@ export default function RoadmapPage() {
               <div className="next__head">
                 <h2 id="whats-next">What&rsquo;s next</h2>
                 <p>
-                  We plan a micro-randomized trial: the tutor randomizes at every wrong step, not once per student,
-                  offering a hint with probability 0.5.
+                  We plan a micro-randomized trial: the tutor randomizes at each wrong step, not once per student,
+                  offering a hint with probability 0.5, until a hint has been given on that problem set.
                 </p>
               </div>
               <dl className="next__rows">
