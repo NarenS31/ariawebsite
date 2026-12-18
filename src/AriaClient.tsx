@@ -25,18 +25,18 @@ const navGroups: { id: string; label: string; columns: { title: string; links: N
     ] },
   ] },
   { id: "research", label: "Research", columns: [
-    { title: "ARIA-Pace", links: [
+    { title: "Research", links: [
       { label: "Overview", href: "/research", note: "What the evidence shows, and what it does not." },
-      { label: "ARIA-Pace", href: "/pace", note: "The timing rule and its locked-test results." },
       { label: "Paper", href: "/research/paper", note: "CALE-AI 2027, a workshop at AAAI-27." },
-      { label: "Results", href: "/research/results", note: "What we have measured so far." },
+      { label: "Try it", href: "/research/try", note: "Replay three sessions." },
+      { label: "API", href: "/research/api", note: "Three lines to gate your own tutor." },
     ] },
-    { title: "Go deeper", links: [
+    { title: "Technical details", links: [
+      { label: "ARIA-Pace results", href: "/pace" },
+      { label: "Results", href: "/research/results" },
       { label: "Limitations", href: "/research/limitations" },
-      { label: "Try it", href: "/research/try" },
-      { label: "API", href: "/research/api" },
-      { label: "Background", href: "/research/background" },
       { label: "Methodology", href: "/methodology" },
+      { label: "Background", href: "/research/background" },
       { label: "Roadmap", href: "/roadmap" },
     ] },
   ] },
