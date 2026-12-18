@@ -151,9 +151,39 @@ export function Navigation() {
   const hoverClose = () => { window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => setPanel(null), 180); };
   const active = navGroups.find((g) => g.id === panel);
 
+  // Keyboard: a panel closes once focus leaves its menu (so it never covers what Tab moves to next), and the phone menu
+  // closes once focus leaves the header (the page behind it is covered while it is open). Arrow keys move through an open
+  // panel's links (Down on its button opens it and goes to the first); Home/End go to the first/last link.
+  const onMenuBlur = (e: React.FocusEvent<HTMLLIElement>, id: string) => {
+    const to = e.relatedTarget as Node | null;
+    if (to && !e.currentTarget.contains(to)) setPanel((p) => (p === id ? null : p));
+  };
+  const onHeaderBlur = (e: React.FocusEvent<HTMLElement>) => {
+    const to = e.relatedTarget as Node | null;
+    if (open && to && !e.currentTarget.contains(to)) setOpen(false);
+  };
+  const onMenuKey = (e: React.KeyboardEvent<HTMLLIElement>, id: string) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) return;
+    const li = e.currentTarget;
+    const links = () => [...li.querySelectorAll<HTMLAnchorElement>(".nav-panel a")];
+    const onButton = (e.target as Element).matches("button");
+    if (onButton && (e.key === "Home" || e.key === "End")) return;
+    e.preventDefault();
+    if (onButton && panel !== id) {
+      setPanel(id);
+      requestAnimationFrame(() => { const l = links(); (e.key === "ArrowUp" ? l[l.length - 1] : l[0])?.focus(); });
+      return;
+    }
+    const l = links();
+    if (!l.length) return;
+    const i = l.indexOf(document.activeElement as HTMLAnchorElement);
+    const next = e.key === "Home" ? 0 : e.key === "End" ? l.length - 1 : e.key === "ArrowDown" ? (i < 0 ? 0 : Math.min(l.length - 1, i + 1)) : (i < 0 ? l.length - 1 : Math.max(0, i - 1));
+    l[next]?.focus();
+  };
+
   return (
     <LazyMotion features={motionFeatures}>
-    <header ref={headerRef} className={`site-header${compact ? " site-header--compact" : ""}`} onPointerLeave={(e) => { if (e.pointerType === "mouse") hoverClose(); }}>
+    <header ref={headerRef} className={`site-header${compact ? " site-header--compact" : ""}`} onBlur={onHeaderBlur} onPointerLeave={(e) => { if (e.pointerType === "mouse") hoverClose(); }}>
       <div className="site-nav shell">
         <a className="wordmark" href="/">
           <AriaLogo />
@@ -161,7 +191,7 @@ export function Navigation() {
         <nav className="nav-links nav-menus" aria-label="Main navigation">
           <ul>
             {navGroups.map((g) => (
-              <li key={g.id} onPointerEnter={(e) => { if (e.pointerType === "mouse") hoverOpen(g.id); }}>
+              <li key={g.id} onPointerEnter={(e) => { if (e.pointerType === "mouse") hoverOpen(g.id); }} onBlur={(e) => onMenuBlur(e, g.id)} onKeyDown={(e) => onMenuKey(e, g.id)}>
                 <button
                   type="button"
                   data-menu={g.id}
@@ -257,6 +287,7 @@ export function ThoughtPlayground() {
   const [active, setActive] = useState<ThoughtState>("confused");
   const panelId = useId();
   const current = thoughtStates[active];
+  const keys = Object.keys(thoughtStates) as ThoughtState[];
 
   return (
     <LazyMotion features={motionFeatures}>
@@ -266,14 +297,25 @@ export function ThoughtPlayground() {
         <span>Select a student message</span>
       </div>
       <div className="state-tabs" role="tablist" aria-label="Observable student reasoning moves">
-        {(Object.keys(thoughtStates) as ThoughtState[]).map((key) => (
+        {keys.map((key, i) => (
           <button
             key={key}
             type="button"
             role="tab"
+            id={`${panelId}-tab-${key}`}
             aria-selected={active === key}
             aria-controls={panelId}
+            tabIndex={active === key ? 0 : -1}
             onClick={() => setActive(key)}
+            onKeyDown={(e) => {
+              const n = keys.length;
+              const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+              if (j === undefined) return;
+              e.preventDefault();
+              const next = keys[(j + n) % n];
+              setActive(next);
+              document.getElementById(`${panelId}-tab-${next}`)?.focus();
+            }}
           >
             {thoughtStates[key].label}
           </button>
@@ -284,6 +326,7 @@ export function ThoughtPlayground() {
           className="thought-panel"
           id={panelId}
           role="tabpanel"
+          aria-labelledby={`${panelId}-tab-${active}`}
           key={active}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}

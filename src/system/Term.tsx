@@ -8,16 +8,28 @@ import { GLOSSARY, type GlossaryKey } from "../glossary";
 export function Term({ k, children }: { k: GlossaryKey; children: ReactNode }) {
   const id = useId();
   const [open, setOpen] = useState(false);
+  // Escape also hides a definition shown by hover or keyboard focus (WCAG 1.4.13), until the pointer leaves or focus moves.
+  const [hushed, setHushed] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   const tipRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     document.addEventListener("pointerdown", onDoc);
+    return () => document.removeEventListener("pointerdown", onDoc);
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const el = ref.current;
+      if (!el || !(open || el.matches(":hover, :focus-within"))) return;
+      setOpen(false);
+      setHushed(true);
+    };
     document.addEventListener("keydown", onKey);
-    return () => { document.removeEventListener("pointerdown", onDoc); document.removeEventListener("keydown", onKey); };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   // Keep the bubble inside the viewport: shift it left/right by however much it would overflow.
@@ -30,9 +42,10 @@ export function Term({ k, children }: { k: GlossaryKey; children: ReactNode }) {
   };
 
   return (
-    <span className={open ? "term is-open" : "term"} ref={ref} onPointerEnter={place} onFocus={place}>
+    <span className={`term${open ? " is-open" : ""}${hushed ? " is-hushed" : ""}`} ref={ref} onPointerEnter={place} onFocus={place}
+      onPointerLeave={() => setHushed(false)} onBlur={() => setHushed(false)}>
       <button type="button" className="term__btn" aria-describedby={id} aria-expanded={open}
-        onClick={() => { place(); setOpen((v) => !v); }}>{children}</button>
+        onClick={() => { place(); setHushed(false); setOpen((v) => !v); }}>{children}</button>
       <span className="term__tip" role="tooltip" id={id} ref={tipRef}>{GLOSSARY[k]}</span>
     </span>
   );

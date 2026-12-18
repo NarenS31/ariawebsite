@@ -4,7 +4,7 @@
 .sbx h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; margin: 0 0 .75rem; max-width: 44ch; }
 .sbx__lede { max-width: 62ch; color: var(--v2-ink-2, #4a4b44); margin: 0 0 1.25rem; }
 .sbx button, .sbx select { font: inherit; padding: .45rem .9rem; border: 1px solid var(--v2-ink, #20211d); border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
-.sbx button:disabled { opacity: .4; cursor: default; }
+.sbx button:disabled, .sbx button[aria-disabled="true"] { opacity: .4; cursor: default; }
 .sbx button:focus-visible, .sbx select:focus-visible, .sbx input:focus-visible { outline: 3px solid var(--v2-focus, #1b5fd6); outline-offset: 2px; }
 .sbx__tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
 .sbx__tabs button.on { background: var(--v2-ink, #20211d); color: #fff; }

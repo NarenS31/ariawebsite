@@ -14,9 +14,9 @@ export default function AuditFigure() {
       </figcaption>
       {/* The three headline reductions side by side, so the 15.9%, 43.9% and 52% are not read as one result. Figures as stated
           elsewhere on the site: audit (this figure), validation replay (/pace robustness), locked test (/pace results). */}
-      <div className="sbx__compare-wrap" tabIndex={0}>
+      <div className="sbx__compare-wrap" tabIndex={0} role="region" aria-labelledby="sbx-compare-cap">
         <table className="sbx__compare">
-          <caption>Three results, three setups</caption>
+          <caption id="sbx-compare-cap">Three results, three setups</caption>
           <thead>
             <tr>
               <th scope="col"><span className="sr-only">Measure</span></th>

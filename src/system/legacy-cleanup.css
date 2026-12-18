@@ -98,6 +98,10 @@ html[data-pref="light"] :is(.hdemo__play, .howsc__play, .pscene__play) {
 }
 [data-theme="dark"] .term__tip { color: #f7f8f8; background: #16171a; border-color: rgb(255 255 255 / 0.12); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5); }
 html[data-pref="light"] [data-theme="dark"] .term__tip { color: #1b1c19; background: #ffffff; border-color: rgb(0 0 0 / 0.12); }
+.term.is-hushed .term__tip.term__tip { opacity: 0; visibility: hidden; transition-delay: 0s; } /* Escape dismissed it (Term.tsx) */
 @media (prefers-reduced-motion: reduce) { .term__tip { transition: none; } .term__btn:active { transform: none; } }
 /* Terms inside the audit chart's white panel keep the panel's dark text in both themes. */
 .sbx__audit .term__btn.term__btn { color: inherit !important; background: transparent !important; }
+/* Headings and notes that receive focus from script (TeacherActivity, JoinForm) so it isn't lost when the pressed button
+   goes away; they are not controls, so no focus ring. */
+[tabindex="-1"].focus-target:focus { outline: none; }

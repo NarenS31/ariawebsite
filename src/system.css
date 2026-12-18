@@ -412,7 +412,7 @@ footer.methodology-footer a { font-weight: 600; }
 .hdemo__play, .pscene__play { opacity: 0; transition: opacity 200ms var(--ease-out), transform var(--dur-press) ease-out; }
 .hdemo:hover .hdemo__play, .pscene:hover .pscene__play,
 .hdemo__play:focus-visible, .pscene__play:focus-visible,
-.hdemo__play[aria-pressed="true"], .pscene__play[aria-pressed="true"] { opacity: 1; } /* when paused, show it so you can resume */
+.hdemo__play[data-paused="true"], .pscene__play[data-paused="true"] { opacity: 1; } /* when paused, show it so you can resume */
 
 /* ---------- Phone pass (2026-12-17): 12px minimum text and finger-sized targets ---------- */
 /* Text that was set below 12px. */
