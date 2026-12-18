@@ -9,6 +9,7 @@ import { TRADEOFF } from "../pace/tradeoff";
 import type { Problem, Verdict } from "../study/check";
 import { answerFor, TRANSCRIPTS } from "./transcripts";
 import AuditFigure from "./AuditFigure";
+import Path3D from "./Path3D";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
@@ -40,6 +41,9 @@ export default function Sandbox() {
     const id = window.setTimeout(() => setStep((n) => n + 1), 1500 / speed);
     return () => window.clearTimeout(id);
   }, [playing, step, speed, rows.length]);
+
+  // The 3D path reads the same rows and the same step as the two panes.
+  const path = useMemo(() => rows.map((r) => ({ right: r.verdict !== "wrong", risk: r.gate.risk ?? 0, speak: r.gate.speak, base: r.base.speak })), [rows]);
 
   const shown = rows.slice(0, step);
   const baseHints = shown.filter((r) => r.base.speak).length;
@@ -74,6 +78,8 @@ export default function Sandbox() {
             <input type="range" min={0} max={rows.length} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} aria-label="Scrub through the session" />
           </label>
         </div>
+
+        <Path3D rows={path} step={step} tau={FROZEN.taus[profile]} profile={profile} />
 
         <div className="sbx__panes">
           <Pane title="Simulated immediate-intervention baseline" tag="Left" note="A scripted rule, not a live language model: it speaks after every verified wrong first try." count={baseHints}>
