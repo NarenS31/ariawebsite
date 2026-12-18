@@ -552,3 +552,20 @@
 .paper-meta > div { padding-top: 0.75rem; border-top: 1px solid var(--v2-ink); }
 .paper-meta dt { font-family: var(--font-mono); font-size: var(--text-xs, 0.75rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .paper-meta dd { margin: 0.35rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- /roadmap "What's next": the planned trial (CALE-AI paper).
+   Linear register: a heading and short intro on the left, hairline-separated rows with mono labels on the right. */
+.v2 .next-band { padding-block: 0 clamp(2.5rem, 6vw, 5rem); }
+.v2 .next { display: grid; gap: clamp(1.25rem, 3vw, 2rem); padding-top: clamp(1.75rem, 4vw, 2.75rem); border-top: 1px solid var(--line); }
+.v2 .next__head h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.15; letter-spacing: -0.02em; }
+.v2 .next__head p { margin-top: 0.75rem; line-height: 1.6; color: var(--l-fg-body, var(--v2-ink-2)); }
+.v2 .next__rows { margin: 0; }
+.v2 .next__rows > div { display: grid; gap: 0.35rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.v2 .next__rows > div:first-child { border-top: 0; padding-top: 0; }
+.v2 .next__rows dt { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--v2-muted); }
+.v2 .next__rows dd { margin: 0; line-height: 1.6; color: var(--l-fg-body, var(--v2-ink-2)); }
+@media (min-width: 60rem) {
+  .v2 .next { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 6vw, 5.5rem); }
+  .v2 .next__rows > div { grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .v2 .next__rows dt { padding-top: 0.2rem; }
+}
