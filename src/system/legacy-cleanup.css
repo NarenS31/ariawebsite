@@ -37,3 +37,17 @@
 /* Skip link on the dark pages: --color-ink is swapped to cream there and links are light blue, which left light blue
    on cream (about 2:1) when it slides in on Tab. Dark text on cream, as on the light pages. */
 [data-theme="dark"] a.skip-link, [data-theme="dark"] a.skip-link:visited { color: #08090a; background: #f3f1ea; text-decoration-color: currentColor; }
+
+/* ---------- Dark-mode review fixes (2026-12-18); each mirrors the light fix from the light-mode review ---------- */
+/* /roadmap: the open phase nodes (3 to 5) had no fill, so the timeline line ran through their numbers. Fill them with the
+   page (--brand-night is the page colour in both themes; light-pref.css already does the same for light). */
+[data-theme="dark"] .tl__node:not(.tl__node--complete):not(.tl__node--current) { background: var(--brand-night); }
+/* /pace Figure 2: the "wrong" answer chips are paper on dark, but their label fill (--v2-warm) is transparent on these
+   pages, so the label vanished. Page-coloured text on the chip, as in light. */
+[data-theme="dark"] .fig__chip--wrong + .fig__chip-text { fill: var(--brand-night); }
+/* /roadmap: the current phase's gold hairline never showed: the glass-edge rule in dark.css (.tl__card in an :is() whose
+   weight is that of .v2 .miniphases li) outranked .tl__card--now. Same hairline as the /about mini roadmap's current phase, in both themes. */
+[data-theme="dark"] .tl__item .tl__card.tl__card--now { border: 1px solid color-mix(in oklab, var(--brand-gold) 45%, transparent); }
+/* /method "ARIA asks": the symbol's A is drawn in near-black ink, so on the dark card it all but vanished. In dark only,
+   it sits on a small paper disc (light mode already shows it on a white card). */
+html:not([data-pref="light"]) .sys-page .clin--method .aria-bubble img { padding: 4px; border-radius: 50%; background: var(--brand-paper); }
