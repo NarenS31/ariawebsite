@@ -3,7 +3,7 @@ import { metrics } from "./data";
 import { More } from "./system/More";
 import { MoreToggle } from "./system/MoreToggle";
 
-/** On /method the detail of each long section sits in a <More>, opened by the section's own heading row
+/** On /methodology (How the tutor decides) the detail of each long section sits in a <More>, opened by the section's own heading row
  *  (MaybeRow + MaybeToggle); elsewhere these render their children as before. */
 export function MaybeMore({ on, id, label, children }: { on: boolean; id: string; label: string; children: ReactNode }) {
   return on ? <More id={id} label={label}>{children}</More> : <>{children}</>;
@@ -53,7 +53,7 @@ export function ConferenceResearch() {
   return <section className="section conference-research" id="evidence">
     <div className="shell educator-layout">
       <div><p className="kicker">Behind the tutor</p><h2>Good help is also about timing.</h2></div>
-      <div><p>ARIA-Pace explores the tradeoff between offering a hint too early and leaving a student waiting too long. Our research compares timing policies using historical student logs.</p><div className="evidence-links"><a href="/pace">Explore the timing research →</a><a href="/method">See how ARIA works →</a></div></div>
+      <div><p>ARIA-Pace explores the tradeoff between offering a hint too early and leaving a student waiting too long. Our research compares timing policies using historical student logs.</p><div className="evidence-links"><a href="/pace">Explore the timing research →</a><a href="/methodology#how-the-tutor-decides">See how ARIA works →</a></div></div>
     </div>
   </section>;
 }

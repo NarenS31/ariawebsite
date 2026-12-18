@@ -20,7 +20,7 @@ const navGroups: { id: string; label: string; columns: { title: string; links: N
       { label: "How it works", href: "/#how-it-works", note: "Paste, solve one step at a time, review your replay." },
     ] },
     { title: "Details", links: [
-      { label: "How the tutor decides", href: "/method" },
+      { label: "How the tutor decides", href: "/methodology#how-the-tutor-decides" },
       { label: "Privacy and data", href: "/privacy" },
     ] },
   ] },

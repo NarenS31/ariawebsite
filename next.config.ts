@@ -7,6 +7,10 @@ import type { NextConfig } from "next";
 const PUBLIC_ASSET_CACHE = "public, max-age=3600, stale-while-revalidate=86400";
 
 const nextConfig: NextConfig = {
+  // /method ("How the tutor decides") was merged into /methodology as its own section; old links land on that section.
+  async redirects() {
+    return [{ source: "/method", destination: "/methodology#how-the-tutor-decides", permanent: true }];
+  },
   async headers() {
     return ["/images/:path*", "/brand/:path*", "/demo/:path*", "/:file([^/]+\\.(?:svg|webp|jpg|png))"].map((source) => ({
       source,

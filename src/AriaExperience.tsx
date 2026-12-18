@@ -21,7 +21,7 @@ const footerGroups = [
     { label: "Practice", href: "/practice" },
     { label: "Tutors", href: "/tutor" },
     { label: "How it works", href: "/#how-it-works" },
-    { label: "How the tutor decides", href: "/method" },
+    { label: "How the tutor decides", href: "/methodology#how-the-tutor-decides" },
     { label: "Privacy and data", href: "/privacy" },
   ] },
   { label: "Research", links: [
@@ -60,7 +60,7 @@ const overviewCards = [
     cta: "Read more",
   },
   {
-    href: "/method",
+    href: "/methodology#how-the-tutor-decides",
     kicker: "How the tutor works",
     title: "Method",
     body: "Each step is checked (an answer key for ARIA’s own problems, the AI tutor or the student for pasted ones) before the policy decides whether to offer help. Hints climb a four-stage ladder and never give the student’s final answer.",

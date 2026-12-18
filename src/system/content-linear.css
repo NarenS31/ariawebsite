@@ -1,4 +1,4 @@
-/* Older content pages (/privacy, /researchers, /activity, /method) in the same Linear-like register as /research and
+/* Older content pages (/privacy, /researchers, /activity, the tutor part of /methodology) in the same Linear-like register as /research and
    /updates: flat near-black, no glows, 590-weight headings, grey body copy, Geist Mono labels, hairline cards with a
    12px radius and hairlines between sections. Everything is scoped to .clin (added on each page's wrapper), and every
    colour comes from the --l-* tokens below, so the light preference (html[data-pref="light"]) only re-points tokens
@@ -192,7 +192,7 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin .methodology-table-wr
 .sys-page .clin [role="alert"] { color: #ff8f87; }
 html[data-pref="light"] .sys-page .clin [role="alert"] { color: #b42318; }
 
-/* ---------- /method: the older homepage sections in the same register ---------- */
+/* ---------- How the tutor decides (.clin--method, on /methodology): the older homepage sections in the same register ---------- */
 .sys-page .clin--method > section { position: relative; padding-block: var(--s-10); background: transparent; border-block-start: 1px solid var(--l-line); }
 .sys-page .clin--method > section.page-intro { margin-block-start: 0; padding-block: calc(var(--banner-height, 4rem) + var(--s-10)) var(--s-8); border-block-start: 0; }
 .sys-page .clin--method .shell { width: min(100% - 2 * var(--s-3), 76rem); }

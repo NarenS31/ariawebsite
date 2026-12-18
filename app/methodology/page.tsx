@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { shareMeta } from "@/src/shareMeta";
-import { SitePage } from "@/src/AriaExperience";
+import { HelpModel, LanguageSignals, SitePage, WatchedStates, Workflow } from "@/src/AriaExperience";
+import { StudentValue } from "@/src/HomeSections";
 import { More } from "@/src/system/More";
 import { MoreToggle } from "@/src/system/MoreToggle";
 import { DisclosureHash } from "@/src/system/DisclosureHash";
@@ -106,6 +107,29 @@ export default function MethodologyPage() {
             human judgments, and eventually whether students learn and transfer strategies.
           </p>
         </section>
+
+        {/* How the tutor decides: the former /method page (it redirects here, next.config.ts), text unchanged. Its
+            sections keep the /method styles (.clin--method in content-linear.css), tuned to this page's measure in
+            methodology-linear.css. */}
+        <section className="methodology-section methodology-method-intro" id="how-the-tutor-decides">
+          <p className="kicker">Method</p>
+          <h2>How the tutor decides what to do.</h2>
+          <p>
+            A policy that treats staying quiet as a decision, and a four-stage ladder for when it
+            does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example
+            (the same labels the practice workspace shows during a session). This page describes the
+            current <a href="/practice">/practice</a>{" "}tutor; sections labelled &ldquo;Summit demo
+            (October 2026)&rdquo; keep the description of the earlier summit build. The timing model behind the policy is
+            documented on the <a href="/pace">ARIA-Pace page</a>.
+          </p>
+        </section>
+        <div className="clin--method methodology-method">
+          <StudentValue collapsible />
+          <Workflow collapsible />
+          <HelpModel collapsible />
+          <WatchedStates collapsible />
+          <LanguageSignals collapsible />
+        </div>
 
         <section className="methodology-section">
           <More head={<><span className="kicker">Evidence sequence</span><h2>Five gates, from a working system to a learning claim.</h2></>}>
