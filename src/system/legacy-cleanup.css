@@ -51,3 +51,28 @@
 /* /method "ARIA asks": the symbol's A is drawn in near-black ink, so on the dark card it all but vanished. In dark only,
    it sits on a small paper disc (light mode already shows it on a white card). */
 html:not([data-pref="light"]) .sys-page .clin--method .aria-bubble img { padding: 4px; border-radius: 50%; background: var(--brand-paper); }
+
+/* Play/pause buttons on the home demo, How it works and the ARIA-Pace scene: quieter (2026-12-18). Smaller, no shadow,
+   see-through with a hairline, dimmed icon; shown only on hover or keyboard focus (also while paused). Tapping the demo
+   or scene still pauses/resumes on touch screens, and the hit area stays 40px. */
+.hdemo__play, .howsc__play, .pscene__play {
+  width: 28px !important; height: 28px !important; box-shadow: none !important;
+  background: color-mix(in oklab, var(--brand-night, #0e110f) 45%, transparent) !important;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgb(255 255 255 / 0.10) !important; color: rgb(247 248 248 / 0.7) !important;
+  opacity: 0 !important;
+}
+.hdemo__play svg, .howsc__play svg, .pscene__play svg { width: 10px !important; height: 10px !important; }
+.hdemo__play::before, .howsc__play::before, .pscene__play::before { content: ""; position: absolute; inset: -6px; border-radius: inherit; }
+.hdemo:hover .hdemo__play, .howsc__frame:hover .howsc__play, .pscene:hover .pscene__play,
+.hdemo__play:focus-visible, .howsc__play:focus-visible, .pscene__play:focus-visible { opacity: 1 !important; }
+.hdemo__play:hover, .howsc__play:hover, .pscene__play:hover { color: #f7f8f8 !important; border-color: rgb(255 255 255 / 0.22) !important; }
+html[data-pref="light"] :is(.hdemo__play, .howsc__play, .pscene__play) {
+  background: rgb(255 255 255 / 0.6) !important; border-color: rgb(0 0 0 / 0.10) !important; color: rgb(27 28 25 / 0.7) !important;
+}
+/* The demo and How it works buttons sit on white screenshots in both themes: light glass with a dark icon there.
+   Doubled class names so this wins over home-linear.css, which loads later. */
+.hdemo__play.hdemo__play, .howsc__play.howsc__play {
+  background: rgb(255 255 255 / 0.72) !important; border-color: rgb(0 0 0 / 0.10) !important; color: rgb(27 28 25 / 0.72) !important;
+}
+.hdemo__play.hdemo__play:hover, .howsc__play.howsc__play:hover { color: #1b1c19 !important; border-color: rgb(0 0 0 / 0.2) !important; }
