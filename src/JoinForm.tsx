@@ -2,6 +2,9 @@
 
 import { useRef, useState, type FormEvent } from "react";
 
+import { JOIN_UNAVAILABLE } from "./availability";
+import { useAvailable } from "./useAvailable";
+
 type Status = "idle" | "sending" | "done" | "error";
 
 export default function JoinForm() {
@@ -9,6 +12,7 @@ export default function JoinForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [fields, setFields] = useState<Record<string, string>>({});
+  const available = useAvailable("/api/join");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,6 +60,7 @@ export default function JoinForm() {
   return (
     <div className="participation-form">
       <form onSubmit={submit} noValidate={false}>
+        {!available && <p role="alert">{JOIN_UNAVAILABLE}</p>}
         <div className="field-grid">
           <label>First name<input name="firstName" autoComplete="given-name" maxLength={80} required />{err("firstName")}</label>
           <label>Last name<input name="lastName" autoComplete="family-name" maxLength={80} required />{err("lastName")}</label>
@@ -70,7 +75,7 @@ export default function JoinForm() {
         <label><input name="consent" type="checkbox" required /> I agree that ARIA may store these details to contact me about the project. <a href="/privacy">Privacy and data</a>{err("consent")}</label>
         <p>Please do not include student names, records, or medical information.</p>
         {error && <p role="alert">{error}</p>}
-        <button className="btn btn--ink" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Join ARIA"} <span aria-hidden="true">→</span></button>
+        <button className="btn btn--ink" type="submit" disabled={!available || status === "sending"}>{status === "sending" ? "Sending…" : "Join ARIA"} <span aria-hidden="true">→</span></button>
       </form>
     </div>
   );

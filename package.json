@@ -10,8 +10,9 @@
     "typecheck": "tsc --noEmit --pretty false",
     "check:parity": "node scripts/check-parity.mjs",
     "check:answers": "node scripts/check-answers.mjs",
-    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:audit && npm run check:practice && npm run check:design",
+    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:availability && npm run check:audit && npm run check:practice && npm run check:design",
     "check:keys": "node scripts/check-keys.mjs",
+    "check:availability": "node scripts/check-availability.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "check:practice": "node scripts/check-practice.mjs",
     "check:design": "node scripts/check-design.mjs"

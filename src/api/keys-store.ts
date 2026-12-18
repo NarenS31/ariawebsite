@@ -10,6 +10,11 @@ export function keyStore(): "db" | "file" {
   if (v === "db" || v === "file") return v;
   return process.env.NODE_ENV === "production" ? "db" : "file";
 }
+/** Whether keys can be issued: the file store always can; the database store needs DATABASE_URL. Reads config only. */
+export function keysAvailable(): boolean {
+  return keyStore() === "file" || Boolean(process.env.DATABASE_URL);
+}
+
 const file = () => path.join(process.env.API_KEYS_DIR ?? path.join(process.cwd(), "data", "keys"), "keys.json");
 const sql = () => {
   const url = process.env.DATABASE_URL;
