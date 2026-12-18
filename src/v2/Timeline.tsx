@@ -71,7 +71,7 @@ export default function Timeline({ phases }: { phases: Phase[] }) {
                 <span className="tl__phase tnum">Phase {phase.n}</span>
                 <Pill status={phase.status} />
               </header>
-              <h3>{phase.title}</h3>
+              <h2 className="tl__h">{phase.title}</h2>
               <p>{phase.body}</p>
               {phase.href && (
                 <a className="textlink" href={phase.href}>
