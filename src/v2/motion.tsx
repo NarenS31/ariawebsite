@@ -25,8 +25,12 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) return; // already on screen: leave it alone
+    // Inside a closed <More> disclosure the content is not laid out (content-visibility: hidden), and measuring it forces
+    // the browser to lay out that hidden subtree on the spot: on /pace, with 20 of these, that was hundreds of ms of main
+    // thread during hydration on a phone. Its content starts where the closed disclosure ends, so measure that instead.
+    const closed = el.closest("details:not([open])");
+    const top = closed ? closed.getBoundingClientRect().bottom : el.getBoundingClientRect().top;
+    if (top < window.innerHeight * 0.92) return; // already on screen: leave it alone
     setState("armed");
     const io = new IntersectionObserver(
       (entries) => {
