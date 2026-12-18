@@ -1,4 +1,6 @@
-# Lighter research paragraphs (for approval, item by item)
+# Lighter research paragraphs
+
+**Status (18 December 2026): all ten (L1–L10) approved and applied.**
 
 These are the ten heaviest paragraphs on the research pages, rewritten to be easier to read. Each one starts with a single plain sentence and uses fewer numbers and shorter clauses. Every fact and caveat is kept. Where a number moves out of a sentence, the note says where it already appears.
 

@@ -113,7 +113,7 @@ export default function PacePage() {
                   <p className="eyebrow">1 · Summary</p>
                   <h2><LetterIn text={"The short version."} /></h2>
                   <p className="prose prose--lead">
-                    When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a <Term k="knowledge-tracing">knowledge-tracing</Term> model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
+                    Should a tutor speak up the moment a student writes a wrong step, or wait? ARIA-Pace waits until a <Term k="knowledge-tracing">model of what the student knows</Term> puts their risk of getting stuck above a set threshold. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting gave hints in {headline.fewer}% fewer practice sequences than a tutor that hints after every wrong step, and {headline.missedPct}% of stuck sequences got no hint in time. These are replays of past logs, so they can&rsquo;t show how students would have responded, and we make no claim about learning.
                   </p>
                 </Reveal>
               </section>
@@ -233,13 +233,13 @@ export default function PacePage() {
                 <div className="split">
                   <Reveal>
                     <p className="prose">
-                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions, so BKT stayed.
+                      The risk model is Bayesian Knowledge Tracing (BKT), fitted for each skill on the training students, with a shared fallback for skills it hasn&rsquo;t seen. &ldquo;Stuck risk&rdquo; is its calibrated estimate that the student won&rsquo;t master the skill by try 10. Deep-learning models (DKT, SAKT) didn&rsquo;t predict stuck sequences better on validation data, in single- or multi-skill versions, so we kept BKT.
                     </p>
                     <p className="figure__src">Source: aria_pace/results/dkt_val.json:28, aria_pace/results/sakt_val.json:17, aria_pace/RESULTS_v3.md:8</p>
                   </Reveal>
                   <Reveal delay={80}>
                     <p className="prose">
-                      Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the step check. That check is evaluated separately: the summit demo (October 2026) used SymPy, and /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.
+                      We chose the thresholds using validation students only, then froze them. Quiet, Balanced and Supportive weigh an unneeded interruption against late help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own right/wrong flag stands in for checking the step. Step checking is tested separately: SymPy in the October 2026 demo, and an answer key, the AI or the student on /practice.
                     </p>
                   </Reveal>
                 {/* Interactive 3D view of the model's decision on one session. Values from src/pace/policy.ts (parity-tested)

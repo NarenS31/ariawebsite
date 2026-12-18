@@ -16,7 +16,7 @@ const toc = [
 const mathReasons = [
   {
     title: "A step can be checked.",
-    body: "A math step can be checked, so a wrong step is a fact about the work, not a guess about how the student feels. In the /practice tutor, a step on one of ARIA’s own 30 problems is checked against an answer key. Those reference answers were checked with SymPy when the problem bank was exported, not live. A step on a pasted problem is judged by the AI tutor, which can be wrong, or by the student when the AI cannot tell. ARIA only considers speaking after a step is checked as wrong. Summit demo (October 2026): that build checked each typed step with SymPy directly.",
+    body: "A math step is right or wrong, so the tutor reacts to the work, not to a guess about how the student feels. On ARIA’s 30 problems, each step is checked against an answer key; SymPy verified those answers when the problems were exported. On a pasted problem, the AI tutor checks the step, and it can be wrong; when it can’t tell, the student checks it. ARIA only considers speaking after a step is marked wrong. The October 2026 summit demo checked every step with SymPy instead.",
   },
   {
     title: "Productive struggle is well studied in math.",

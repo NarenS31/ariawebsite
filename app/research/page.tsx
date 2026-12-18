@@ -62,7 +62,7 @@ export default function Page() {
       <section className="rproj__sec" aria-labelledby="rproj-short">
         <h2 id="rproj-short">The short version.</h2>
         <p>
-          When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a <Term k="knowledge-tracing">knowledge-tracing</Term> model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
+          Should a tutor speak up the moment a student writes a wrong step, or wait? ARIA-Pace waits until a <Term k="knowledge-tracing">model of what the student knows</Term> puts their risk of getting stuck above a set threshold. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting gave hints in {headline.fewer}% fewer practice sequences than a tutor that hints after every wrong step, and {headline.missedPct}% of stuck sequences got no hint in time. These are replays of past logs, so they can&rsquo;t show how students would have responded, and we make no claim about learning.
         </p>
       </section>
 

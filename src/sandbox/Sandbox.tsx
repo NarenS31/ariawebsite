@@ -112,9 +112,9 @@ export default function Sandbox() {
             </tbody>
           </table>
           <p className="sbx__fine">
-            <b>Why quiet is the default.</b> This site, and the aria-pace package, use one pooled set of knowledge-tracing parameters, with no per-skill fit. With pooled parameters only the quiet profile
-            differs meaningfully from speaking on every wrong step; balanced barely does and supportive does not. Numbers are a replay on held-out validation students from ASSISTments 2009-10 logs. A lower
-            threshold speaks earlier and misses less help, at the cost of more interruptions.
+            <b>Why Quiet is the default.</b> This site and the aria-pace package use one shared set of model settings, not one per skill. With that, only Quiet behaves very differently from a tutor that
+            speaks after every wrong step; Balanced barely does, and Supportive doesn&rsquo;t. A lower threshold speaks earlier and misses less help, but interrupts more. (Replay on held-out validation
+            students, ASSISTments 2009–10 logs.)
           </p>
         </details>
 
