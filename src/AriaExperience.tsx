@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { metrics, team } from "./data";
 import AriaLogo from "./AriaLogo";
 import { Spotlight } from "./system/Spotlight";
+import { TableFades } from "./system/TableFades";
 // The interactive pieces (header menus, scroll-in reveals, the example playground, the scroll bar) live in a client module;
 // everything else here renders on the server, so pages ship only that module's JavaScript, not this whole file.
 import { Navigation, Reveal, ScrollProgress, SummitFollowUp, ThoughtPlayground } from "./AriaClient";
@@ -1480,6 +1481,7 @@ export function SitePage({ children, progress = false, theme }: { children: Reac
       <div data-theme="dark" className="sys-page">
         <div className="sys-glow sys-glow--fixed" aria-hidden="true" />
         <SitePage progress={progress}>{children}</SitePage>
+        <TableFades />
       </div>
     );
   return (

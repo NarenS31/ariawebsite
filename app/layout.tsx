@@ -62,7 +62,15 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: applies a stored light preference so dark pages never flash dark first.
-const THEME_SCRIPT = `document.documentElement.dataset.js="";try{if(localStorage.getItem("aria-theme")==="light")document.documentElement.dataset.pref="light"}catch(e){}`;
+// It also adds a theme-color meta (Safari's bar tint) that follows the page's ground: a first guess from the path and the
+// preference, then html's computed background once the page is parsed and whenever the theme toggle flips
+// (src/system/dark.css sets that background). Light-only pages (/practice, /tutor, /study) stay white. The meta is made
+// here rather than rendered by React, so hydration never sees its changed content (React would add a second one).
+const THEME_SCRIPT = `(function(){var d=document.documentElement;d.dataset.js="";try{if(localStorage.getItem("aria-theme")==="light")d.dataset.pref="light"}catch(e){}
+var m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);
+m.content=/^\\/(practice|tutor|study)(\\/|$)/.test(location.pathname)?"#ffffff":d.dataset.pref==="light"?"#fbfbfa":"#08090a";
+var s=function(){var c=getComputedStyle(d).backgroundColor;if(/^rgb/.test(c))m.content=c};
+document.addEventListener("DOMContentLoaded",s);addEventListener("aria-theme-change",s);addEventListener("pageshow",s)})()`;
 
 export default function RootLayout({
   children,
