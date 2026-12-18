@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 
+import { availabilityResponse, databaseConfigured, ACTIVITY_UNAVAILABLE } from "@/src/availability";
 import { demoBuild, demoMoments } from "@/src/demoMoments";
 
 export const runtime = "nodejs";
@@ -12,6 +13,11 @@ const MIN_ELAPSED_MS = 20_000;
 const MAX_BODY = 4000;
 
 const json = (body: object, status = 200) => Response.json(body, { status });
+
+/** { available } only: can shared answers be saved right now? Writes nothing. */
+export function GET() {
+  return availabilityResponse(databaseConfigured());
+}
 
 export async function POST(request: Request) {
   const raw = await request.text();
@@ -66,7 +72,7 @@ export async function POST(request: Request) {
   const agreeCount = answers.filter((a, i) => a.choice === demoMoments[i].decision).length;
 
   const url = process.env.DATABASE_URL;
-  if (!url) return json({ error: "Sharing is temporarily unavailable. Your answers were not sent." }, 503);
+  if (!url) return json({ error: ACTIVITY_UNAVAILABLE }, 503);
 
   try {
     const sql = neon(url);

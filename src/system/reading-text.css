@@ -19,4 +19,3 @@ html[data-pref="light"] [data-theme="dark"] { --l-fg-body: #34373c; }
 /* /research/results: the metric tile titles are now h2 (for heading order); keep the h3 look they had. */
 .rpage .metric-tile .metric-tile__h { font-size: 19px; line-height: 1.3; letter-spacing: -0.01em; }
 /* /roadmap: the phase titles are now h2 (for heading order: the page has no h2 between its h1 and them); keep the h3 look they had. */
-.v2 .tl__card h2.tl__h { max-width: none; margin: 0; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; text-wrap: wrap; }

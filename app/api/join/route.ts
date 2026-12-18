@@ -1,5 +1,7 @@
 import { neon } from "@neondatabase/serverless";
 
+import { availabilityResponse, databaseConfigured, JOIN_UNAVAILABLE } from "@/src/availability";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -10,6 +12,11 @@ const MAX_BODY = 8000;
 
 const json = (body: object, status = 200) => Response.json(body, { status });
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim() : "").slice(0, max + 1);
+
+/** { available } only: is the form able to save right now? Writes nothing. */
+export function GET() {
+  return availabilityResponse(databaseConfigured());
+}
 
 export async function POST(request: Request) {
   const raw = await request.text();
@@ -50,7 +57,7 @@ export async function POST(request: Request) {
   if (Object.keys(errors).length) return json({ error: "Please check the form.", fields: errors }, 400);
 
   const url = process.env.DATABASE_URL;
-  if (!url) return json({ error: "Sign-ups are temporarily unavailable." }, 503);
+  if (!url) return json({ error: JOIN_UNAVAILABLE }, 503);
 
   try {
     const sql = neon(url);

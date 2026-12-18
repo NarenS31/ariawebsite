@@ -10,11 +10,13 @@
     "typecheck": "tsc --noEmit --pretty false",
     "check:parity": "node scripts/check-parity.mjs",
     "check:answers": "node scripts/check-answers.mjs",
-    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:audit && npm run check:practice && npm run check:design",
+    "test": "npm run check:parity && npm run check:answers && npm run check:keys && npm run check:availability && npm run check:audit && npm run check:practice && npm run check:design",
     "check:keys": "node scripts/check-keys.mjs",
+    "check:availability": "node scripts/check-availability.mjs",
     "check:audit": "node scripts/check-audit.mjs",
     "check:practice": "node scripts/check-practice.mjs",
-    "check:design": "node scripts/check-design.mjs"
+    "check:design": "node scripts/check-design.mjs",
+    "check:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -34,6 +36,8 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.187.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0",
     "typescript": "5.9.3"
   }
 }

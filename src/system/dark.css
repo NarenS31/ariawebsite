@@ -86,7 +86,7 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  display: grid;
+  display: none; /* shown only while the inline boot script has set html.pre-run, and while it fades out */
   place-content: center;
   justify-items: center;
   gap: var(--s-3);
@@ -96,7 +96,8 @@
   transition: clip-path 420ms var(--ease-in-out), opacity 420ms var(--ease-out);
   animation: sys-pre-failsafe 0s 4s forwards; /* never strand the page if scripts fail */
 }
-.pre-done .sys-pre:not(.sys-pre--out) { display: none; }
+.pre-run .sys-pre, .sys-pre.sys-pre--out { display: grid; }
+.sys-pre[hidden] { display: none; }
 .sys-pre--out { clip-path: circle(0% at 50% 50%); opacity: 0; pointer-events: none; }
 .sys-pre__mark { width: 72px; height: 72px; overflow: visible; }
 .sys-pre__a { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }

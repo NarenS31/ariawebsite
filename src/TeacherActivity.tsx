@@ -2,7 +2,9 @@
 
 import { useRef, useState, type FormEvent } from "react";
 
+import { ACTIVITY_UNAVAILABLE } from "./availability";
 import { demoMoments as moments } from "./demoMoments";
+import { useAvailable } from "./useAvailable";
 
 const choices = [
   {value: "stay_quiet", label: "Stay quiet"},
@@ -32,6 +34,7 @@ export default function TeacherActivity() {
   const [agree, setAgree] = useState(false);
   const [status, setStatus] = useState<ShareStatus>("idle");
   const [error, setError] = useState("");
+  const available = useAvailable("/api/activity");
   const sessionId = useRef("");
   const startedAt = useRef(0);
   const moment = moments[answers.length];
@@ -109,13 +112,14 @@ export default function TeacherActivity() {
         {status === "done" ? <p role="status"><strong>Thanks, your answers were shared.</strong></p>
           : !complete ? <p role="status">You marked {unclear} {unclear === 1 ? "moment" : "moments"} “Not sure” or “Skip”, so there isn’t a full set of eight Step in / Stay quiet choices to share. Nothing was sent.</p>
           : <form onSubmit={share}>
+            {!available && <p role="alert">{ACTIVITY_UNAVAILABLE}</p>}
             <label>I am a… (optional)<select value={shareRole} onChange={event => setShareRole(event.target.value)}><option value="">Prefer not to say</option>{roles.map(r => <option key={r}>{r}</option>)}</select></label>
             <div aria-hidden="true" style={{position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden"}}>
               <label>Leave this field empty<input name="hp" tabIndex={-1} autoComplete="off" data-lpignore="true" data-1p-ignore /></label>
             </div>
             <label className="consent-check"><input type="checkbox" checked={agree} onChange={event => setAgree(event.target.checked)} required />I agree to share my answers anonymously</label>
             {error && <p role="alert">{error}</p>}
-            <button className="btn btn--ink" type="submit" disabled={!agree || status === "sending"}>{status === "sending" ? "Sharing…" : "Share my answers"}</button>
+            <button className="btn btn--ink" type="submit" disabled={!available || !agree || status === "sending"}>{status === "sending" ? "Sharing…" : "Share my answers"}</button>
             <p><small>What is collected: your eight choices, the role if you pick one, and the time. <a href="/privacy">Privacy and data</a></small></p>
           </form>}
       </div>

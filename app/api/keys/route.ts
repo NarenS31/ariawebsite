@@ -1,10 +1,11 @@
 import { displayPrefix, generateKey, hashKey, WindowLimiter } from "@/src/api/keys-core";
-import { insertKey, issuedLastHour } from "@/src/api/keys-store";
+import { insertKey, issuedLastHour, keysAvailable } from "@/src/api/keys-store";
+import { availabilityResponse, KEYS_UNAVAILABLE } from "@/src/availability";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
+const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type" };
 const reply = (body: object, status = 200, extra: Record<string, string> = {}) => Response.json(body, { status, headers: { ...CORS, ...extra } });
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PER_CLIENT = new WindowLimiter(5, 3600_000);   // 5 keys per client per hour, per server instance
@@ -12,6 +13,11 @@ const GLOBAL_PER_HOUR = 200;                          // across all instances (c
 
 export function OPTIONS() {
   return new Response(null, { status: 204, headers: CORS });
+}
+
+/** { available } only: is a key store configured? Writes nothing, counts nothing. */
+export function GET() {
+  return availabilityResponse(keysAvailable(), CORS);
 }
 
 /** Body (all optional): { label?: string (<=80), email?: string }. Returns the key once; only its SHA-256 is stored. No login, no PII required. */
@@ -37,6 +43,6 @@ export async function POST(request: Request) {
     await insertKey({ key_hash: hashKey(key), key_prefix: displayPrefix(key), label: label || null, email: email || null });
     return reply({ key, prefix: displayPrefix(key), note: "Shown once. Only a hash is stored. Send it as 'Authorization: Bearer <key>' to /api/pace." }, 201, { "Cache-Control": "no-store" });
   } catch {
-    return reply({ error: "Could not issue a key right now." }, 503);
+    return reply({ error: KEYS_UNAVAILABLE }, 503);
   }
 }
