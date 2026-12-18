@@ -204,7 +204,7 @@ export function SensitivityFigure() {
     <svg className="fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="fig3-t fig3-d">
       <title id="fig3-t">Quiet-setting saving under five mastery definitions</title>
       <desc id="fig3-d">
-        Cross-validated, exploratory. Saving versus always helping: 50.1% for three correct in a row within ten tries, 8.3% for four in a row,
+        Cross-validated, exploratory. Saving versus always helping: 50.7% for three correct in a row within ten tries, 8.3% for four in a row,
         26.4% for five in a row within fifteen, 41.6% for five in a row within twenty, and 7.1% for a running-average rule.
       </desc>
       {ticks.map((t) => (

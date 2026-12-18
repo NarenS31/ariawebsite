@@ -304,7 +304,7 @@ export default function PacePage() {
                   title="The trade-off."
                   caption={
                     <>
-                      Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting. A tuned two-wrong-in-a-row rule uses about as many hints as Quiet but misses far more stuck sequences.
+                      Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting. A tuned two-wrong-in-a-row rule uses about as many hints as Quiet but misses far more stuck sequences. Much of that gap comes from late hints: once a student can no longer master the skill by try 10, every setting gives a hint. Counting only hints given while mastery was still possible, Quiet&rsquo;s advantage over the two-wrong rule shrinks from about 21 to about 6 percentage points (cross-validated).
                     </>
                   }
                   source="docs/aria_pace/RESULTS.md and aria_pace/results/test_results.json (mirrors aria_pace/figures/frontier_test.png)"
@@ -368,6 +368,7 @@ export default function PacePage() {
                       </tbody>
                     </table>
                     <p className="small">ARIA-Pace is not distinguishable in cost from Performance Factors Analysis (PFA), another knowledge-tracing model. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
+                    <p className="small">At the same hint rate (cross-validated), the simpler logistic model missed less help than BKT (4.7% vs 6.2%); PFA was about the same. BKT was kept under the pre-registered rule, which compared it only with DKT and SAKT.</p>
                   </Reveal>
                 </div>
 
@@ -426,6 +427,12 @@ export default function PacePage() {
                     </p>
                   </Reveal>
                 </div>
+                <Reveal>
+                  <h3 className="h3">Skill by skill</h3>
+                  <p className="prose">
+                    The saving is uneven across skills: from 0% to 72% fewer hints, with missed help from 0% to 26% (23 skills with 30 or more stuck sequences). The skills that saved the most hints also missed the most help.
+                  </p>
+                </Reveal>
                 </More>
               </section>
 
@@ -438,6 +445,9 @@ export default function PacePage() {
                   </li>
                   <li>
                     <b>&ldquo;Unnecessary&rdquo; is a stand-in.</b> It means the sequence was later mastered within 10 tries without logged help. A student may have mastered because of unlogged help, and earlier help might have changed the outcome.
+                  </li>
+                  <li>
+                    <b>Holding back only helps under an assumption the logs can&rsquo;t test.</b> In a simulation, holding back hints only paid off if students rarely give up after an error without help (below about a 9% chance). The logs can&rsquo;t tell us which is true; that needs the planned trial.
                   </li>
                   <li>
                     <b>The data are from 2009–10.</b> One public dataset from one platform and one student-level split, with no external replication.

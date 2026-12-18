@@ -2,6 +2,8 @@
 
 I compared every number and claim about ARIA-Pace on /pace, /research (all sub-pages) and /methodology with the paper "Evaluating Hint Timing from Logs: A Risk-Based Policy and the Limits of Replay". I used the anonymous review copy. It is not published on the site, because its footnote says sharing it is prohibited.
 
+**Status (18 December 2026):** item 1 is resolved (the owner confirmed 50.7% is final, and the site now says 50.7% [49.0, 52.2] everywhere). Items 2–5 are added to /pace with the wording below.
+
 **Summary.** The core numbers match the paper. One cross-validated figure disagrees. The site also leaves out four findings the paper reports as limits, and one of them qualifies a comparison the site makes. Nothing on the site contradicts the paper's conclusions, but the site sounds a little more favourable than the paper does.
 
 ## Matches (no action)
