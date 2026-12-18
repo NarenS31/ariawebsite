@@ -70,7 +70,7 @@ export function HeroDemo() {
   const typing = (t >= T.type1 && t < T.sub1) || (t >= T.type2 && t < T.sub2);
 
   return (
-    <div className="hdemo" ref={ref} onPointerUp={(e) => { if (motion && e.pointerType !== "mouse" && !(e.target as Element).closest("button")) setPlaying((v) => !v); }}>
+    <div className="hdemo" ref={ref}>
       <div className="hdemo__chrome" aria-hidden="true">
         <span /><span /><span />
         <em>aria-learning.org/practice</em>

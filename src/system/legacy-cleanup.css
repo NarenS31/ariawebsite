@@ -64,8 +64,10 @@ html:not([data-pref="light"]) .sys-page .clin--method .aria-bubble img { padding
 }
 .hdemo__play svg, .howsc__play svg, .pscene__play svg { width: 10px !important; height: 10px !important; }
 .hdemo__play::before, .howsc__play::before, .pscene__play::before { content: ""; position: absolute; inset: -6px; border-radius: inherit; }
-.hdemo:hover .hdemo__play, .howsc__frame:hover .howsc__play, .pscene:hover .pscene__play,
+/* Keyboard only (2026-12-18): the demos loop; the button appears when tabbed to, never on hover or touch, and can't be
+   clicked while hidden, so nobody pauses a demo by accident. */
 .hdemo__play:focus-visible, .howsc__play:focus-visible, .pscene__play:focus-visible { opacity: 1 !important; }
+.hdemo__play:not(:focus-visible), .howsc__play:not(:focus-visible), .pscene__play:not(:focus-visible) { pointer-events: none; }
 .hdemo__play:hover, .howsc__play:hover, .pscene__play:hover { color: #f7f8f8 !important; border-color: rgb(255 255 255 / 0.22) !important; }
 html[data-pref="light"] :is(.hdemo__play, .howsc__play, .pscene__play) {
   background: rgb(255 255 255 / 0.6) !important; border-color: rgb(0 0 0 / 0.10) !important; color: rgb(27 28 25 / 0.7) !important;

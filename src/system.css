@@ -223,10 +223,15 @@ body { letter-spacing: 0.005em; }
    cross-document View Transitions (Chrome, Edge, Safari 18.2+) animate; others just navigate. The header holds still. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root) { animation: 120ms var(--ease-in-out) both sys-vt-out; }
-::view-transition-new(root) { animation: 240ms var(--ease-out) both sys-vt-in; }
-@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); filter: blur(6px); } }
-@keyframes sys-vt-in { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } }
+/* Only the page content moves (2026-12-18: slower and easier to see). The header, the research tab bar and the
+   page background stay still; the content fades up and away, then the new page rises into place. */
+main#main { view-transition-name: page; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(page) { animation: none; }
+::view-transition-old(page) { animation: 200ms cubic-bezier(0.4, 0, 1, 1) both sys-vt-out; }
+::view-transition-new(page) { animation: 460ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both sys-vt-in; }
+@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-12px); filter: blur(4px); } }
+@keyframes sys-vt-in { from { opacity: 0; transform: translateY(32px); filter: blur(8px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 /* ---------- Site footer (Apple-style structure): footnotes, directory, about line, legal bar ---------- */
