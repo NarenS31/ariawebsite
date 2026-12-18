@@ -20,7 +20,7 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
             <a className={dark ? "sys-btn sys-btn--ghost" : "start__btn"} href="/tutor">For tutors: create a room link</a>
           </div>
           <p className="start__research">
-            Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).{" "}
+            Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival). A replay of past student practice logs, not a classroom study. No study with students has been run yet.{" "}
             <a href="/research/paper">See the research →</a>
           </p>
         </div>

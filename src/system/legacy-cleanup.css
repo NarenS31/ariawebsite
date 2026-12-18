@@ -78,3 +78,26 @@ html[data-pref="light"] :is(.hdemo__play, .howsc__play, .pscene__play) {
   background: rgb(255 255 255 / 0.72) !important; border-color: rgb(0 0 0 / 0.10) !important; color: rgb(27 28 25 / 0.72) !important;
 }
 .hdemo__play.hdemo__play:hover, .howsc__play.howsc__play:hover { color: #1b1c19 !important; border-color: rgb(0 0 0 / 0.2) !important; }
+
+/* Jargon definitions (src/system/Term.tsx). Dotted underline; a small bubble above the term on hover, focus or tap. */
+.term { position: relative; display: inline; }
+.term__btn { all: unset; cursor: help; color: inherit; font: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em; text-decoration-color: color-mix(in oklab, currentColor 55%, transparent); border-radius: 3px; }
+.term__btn:focus-visible { outline: 2px solid var(--focus, #7aa2ff); outline-offset: 2px; }
+.term__btn:active { transform: scale(0.96); }
+.term__tip {
+  position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 40; width: max-content; max-width: min(18rem, calc(100vw - 24px));
+  transform: translateX(calc(-50% + var(--term-shift, 0px))) translateY(4px);
+  padding: 0.5rem 0.65rem; border-radius: 8px; font: 400 0.8125rem/1.45 var(--font-body); letter-spacing: 0; text-transform: none; text-align: left;
+  color: #1b1c19; background: #ffffff; border: 1px solid rgb(0 0 0 / 0.12); box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.25);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 160ms var(--ease-out, ease-out), transform 160ms var(--ease-out, ease-out), visibility 0s 160ms;
+}
+@media (hover: hover) { .term:hover .term__tip { opacity: 1; visibility: visible; transform: translateX(calc(-50% + var(--term-shift, 0px))) translateY(0); transition-delay: 0s; } }
+.term__btn:focus-visible + .term__tip, .term.is-open .term__tip {
+  opacity: 1; visibility: visible; transform: translateX(calc(-50% + var(--term-shift, 0px))) translateY(0); transition-delay: 0s;
+}
+[data-theme="dark"] .term__tip { color: #f7f8f8; background: #16171a; border-color: rgb(255 255 255 / 0.12); box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.5); }
+html[data-pref="light"] [data-theme="dark"] .term__tip { color: #1b1c19; background: #ffffff; border-color: rgb(0 0 0 / 0.12); }
+@media (prefers-reduced-motion: reduce) { .term__tip { transition: none; } .term__btn:active { transform: none; } }
+/* Terms inside the audit chart's white panel keep the panel's dark text in both themes. */
+.sbx__audit .term__btn.term__btn { color: inherit !important; background: transparent !important; }

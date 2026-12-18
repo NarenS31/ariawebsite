@@ -7,6 +7,7 @@ import { Reveal, SideNav } from "./motion";
 import { More } from "../system/More";
 import { MoreToggle } from "../system/MoreToggle";
 import { DisclosureHash } from "../system/DisclosureHash";
+import { Term } from "../system/Term";
 import {
   REPO,
   REPO_BLOB,
@@ -69,18 +70,18 @@ export default function PacePage() {
             <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page</p>
             <h1>When should a math tutor stay quiet?</h1>
             <p className="lede lede--on-dark">
-              A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} held-out students. An offline replay, not a classroom trial.
+              A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} <Term k="held-out">held-out</Term> students. An <Term k="offline-replay">offline replay</Term>, not a classroom trial.
             </p>
             <dl className="bignums">
               <div>
-                <dt>fewer skill sequences hinted, Quiet setting, against hinting after every wrong step</dt>
+                <dt>fewer <Term k="skill-sequence">skill sequences</Term> hinted, Quiet setting, against hinting after every wrong step</dt>
                 <dd>
                   <Odometer value={headline.fewer} suffix="%" />
                 </dd>
               </div>
               <div>
                 <dt>
-                  missed help: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
+                  <Term k="missed-help">missed help</Term>: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
                 </dt>
                 <dd>
                   <Odometer value={headline.missedPct} decimals={1} suffix="%" />
@@ -110,7 +111,7 @@ export default function PacePage() {
                   <p className="eyebrow">1 · Summary</p>
                   <h2><LetterIn text={"The short version."} /></h2>
                   <p className="prose prose--lead">
-                    When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a knowledge-tracing model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a locked test of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
+                    When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a <Term k="knowledge-tracing">knowledge-tracing</Term> model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
                   </p>
                 </Reveal>
               </section>
@@ -294,7 +295,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-results"><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them wheel-spinning). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
+                    We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them <Term k="wheel-spinning">wheel-spinning</Term>). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
                   </p>
                 </Reveal>
 
