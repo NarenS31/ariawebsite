@@ -1,5 +1,7 @@
 # Wording proposals (for approval, item by item)
 
+**Status (18 December 2026):** applied 1–7, 9, 10, 14, 15, 16. Item 8 was replaced by L1 (`lighter-paragraphs.md`). Items 11 and 12 no longer apply, because that text left with the /research redesign. Item 13 waits for the owner to confirm the 27/3 split. Item 17 was decided as option a: keep /pace, with /research as the overview.
+
 These are proposed changes only. Nothing on the site changes until an item is approved. Reply with the numbers you accept (for example "accept 1, 3, 5–9, reject 2"). You can also edit an item's wording first.
 
 Every proposal keeps the same facts, numbers, limits and caveats. The goal is wording a first-time reader understands, whether that's an admissions reader, a teacher or a student. Mostly that means:

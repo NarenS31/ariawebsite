@@ -69,7 +69,7 @@ export default function AboutPage() {
                 <ul className="pillars">
                   {[
                     { k: "research", t: "Research", b: "Offline evaluation on public data. A written-down protocol, a locked test set, and the negative results published next to the positive ones." },
-                    { k: "tool", t: "Tool", b: "The free /practice tutor and the room links tutors can share. Each step is checked by an answer key, an AI verdict, or the student’s own check, and the timing rule runs on its Quiet setting, one of three cost settings (Quiet, Balanced and Supportive). The October 2026 summit demo checked steps with SymPy instead." },
+                    { k: "tool", t: "Tool", b: "The free /practice tutor, plus room links tutors can share with students. Each step is checked by an answer key, the AI, or the student. The timing rule runs on its Quiet setting (the other two are Balanced and Supportive). The October 2026 summit demo checked steps with SymPy instead." },
                     { k: "engagement", t: "Engagement", b: "Teachers, the Khan Lab School summit, and a planned reviewed pilot. Criticism of the study design is the most useful thing anyone can give us right now." },
                   ].map((p, i) => (
                     <Reveal as="li" className="pillar" key={p.k} delay={i * 70}>

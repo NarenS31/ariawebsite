@@ -72,25 +72,25 @@ export default function PacePage() {
             <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page</p>
             <h1>When should a math tutor stay quiet?</h1>
             <p className="lede lede--on-dark">
-              A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} <Term k="held-out">held-out</Term> students. An <Term k="offline-replay">offline replay</Term>, not a classroom trial.
+              A rule that decides when a math tutor should give a hint, tested on the practice logs of {headline.testStudents} students the model never saw while it was being built. We <Term k="offline-replay">replayed past logs</Term>; this was not a classroom trial.
             </p>
             <dl className="bignums">
               <div>
-                <dt>fewer <Term k="skill-sequence">skill sequences</Term> hinted, Quiet setting, against hinting after every wrong step</dt>
+                <dt>fewer practice sequences got a hint than with a tutor that hints after every wrong step (Quiet setting)</dt>
                 <dd>
                   <Odometer value={headline.fewer} suffix="%" />
                 </dd>
               </div>
               <div>
                 <dt>
-                  <Term k="missed-help">missed help</Term>: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
+                  of stuck sequences got no hint before try 10 ({headline.missedN} of {headline.missedOf}; 95% CI {headline.ciLow}–{headline.ciHigh}%)
                 </dt>
                 <dd>
                   <Odometer value={headline.missedPct} decimals={1} suffix="%" />
                 </dd>
               </div>
               <div>
-                <dt>held-out test students, evaluated once</dt>
+                <dt>students in the <Term k="locked-test">locked test</Term> set, tested once</dt>
                 <dd>
                   <Odometer value={headline.testStudents} />
                 </dd>
@@ -126,7 +126,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-the-question"><LetterIn text={"Interrupt now, or let the student keep working?"} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
+                    Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma. ARIA treats each wrong step as a decision: act now or wait, based on what the system can see so far. Researchers call this a <Term k="jitai">just-in-time adaptive intervention (JITAI)</Term>.
                   </p>
                 </Reveal>
                 <More id="more-the-question" label="More on the question: the three cost settings">
@@ -408,7 +408,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-robustness"><LetterIn text={"The saving depends on what “stuck” means."} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    These checks use validation students and BKT only. They are labeled exploratory where the source labels them so, and none of them has a locked-test number.
+                    These checks use only the validation students and the knowledge-tracing model (BKT, Bayesian Knowledge Tracing). Where the source calls a check exploratory, so do we. None of them has a number from the locked test.
                   </p>
                 </Reveal>
 

@@ -173,3 +173,23 @@
 .updates__body p { margin: 0 0 var(--s-1); max-width: 44rem; color: #8a8f98; line-height: 1.6; }
 .updates__body a { color: #f7f8f8 !important; font-weight: 500; text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.3); text-underline-offset: 3px; }
 .updates__body a:hover { text-decoration-color: #f7f8f8; }
+
+/* Three paths under the hero: students, teachers and tutors, developers. Hairline cards, one row on desktop. */
+.home-lin .paths { width: min(100% - 2 * var(--s-3), 76rem); margin: var(--s-4) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.home-lin .paths__card { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; border: 1px solid var(--l-line);
+  background: var(--l-card); color: var(--l-fg); text-decoration: none; transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), transform 120ms ease-out; }
+.home-lin a.paths__card:hover { border-color: color-mix(in oklab, var(--l-fg) 22%, transparent); background: var(--l-card-hover); }
+.home-lin a.paths__card:active { transform: scale(0.96); }
+.home-lin .paths__who { font: 500 0.75rem/1.4 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--l-fg-2); }
+.home-lin .paths__card strong { font-size: 1.0625rem; font-weight: 590; line-height: 1.35; color: var(--l-fg); }
+.home-lin .paths__go { margin-top: auto; padding-top: 4px; font-size: 0.9375rem; color: var(--l-fg-body, var(--l-fg-2)); text-decoration: none; }
+.home-lin div.paths__card .paths__go { margin-top: 0; }
+.home-lin div.paths__card .paths__go:first-of-type { margin-top: auto; }
+.home-lin a.paths__go:hover, .home-lin a.paths__card:hover .paths__go { color: var(--l-fg); }
+.home-lin .paths a:focus-visible { outline: 2px solid var(--focus, #7aa2ff); outline-offset: 2px; border-radius: 8px; }
+.home-lin a.paths__go { display: inline-flex; align-items: center; min-height: 28px; }
+.home-lin a.paths__go:active { transform: scale(0.96); }
+@media (max-width: 48rem) { .home-lin .paths { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .home-lin .paths__card, .home-lin a.paths__go { transition: none; } .home-lin a.paths__card:active, .home-lin a.paths__go:active { transform: none; } }
+.home-lin .paths a.paths__go.paths__go { color: var(--l-fg-body, var(--l-fg-2)) !important; text-decoration: none !important; }
+.home-lin .paths a.paths__go.paths__go:hover { color: var(--l-fg) !important; }

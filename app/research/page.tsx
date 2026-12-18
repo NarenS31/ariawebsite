@@ -25,7 +25,7 @@ export default function Page() {
           <span className="rproj__venue">CALE-AI 2027, a workshop at AAAI-27 (non-archival)</span>
         </p>
         <p className="rproj__tldr">
-          A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} <Term k="held-out">held-out</Term> students. An <Term k="offline-replay">offline replay</Term>, not a classroom trial.
+          A rule that decides when a math tutor should give a hint, tested on the practice logs of {headline.testStudents} students the model never saw while it was being built. We <Term k="offline-replay">replayed past logs</Term>; this was not a classroom trial.
         </p>
         <nav className="rproj__links" aria-label="Paper, demo, code and citation">
           <a href="/research/paper">Paper</a>
@@ -39,15 +39,15 @@ export default function Page() {
         <dl>
           <div>
             <dd>{headline.fewer}%</dd>
-            <dt>fewer <Term k="skill-sequence">skill sequences</Term> hinted, Quiet setting, against hinting after every wrong step</dt>
+            <dt>fewer practice sequences got a hint than with a tutor that hints after every wrong step (Quiet setting)</dt>
           </div>
           <div>
             <dd>{headline.missedPct}%</dd>
-            <dt><Term k="missed-help">missed help</Term>: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)</dt>
+            <dt>of stuck sequences got no hint before try 10 ({headline.missedN} of {headline.missedOf}; 95% CI {headline.ciLow}–{headline.ciHigh}%)</dt>
           </div>
           <div>
             <dd>{headline.testStudents}</dd>
-            <dt>held-out test students, evaluated once</dt>
+            <dt>students in the <Term k="locked-test">locked test</Term> set, tested once</dt>
           </div>
         </dl>
       </section>
