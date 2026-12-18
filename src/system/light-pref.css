@@ -52,8 +52,9 @@ html[data-pref="light"] [data-theme="dark"] .v2 .band--dark a:focus-visible { ou
 html[data-pref="light"] [data-theme="dark"] .aria-logo__img--dark { display: none !important; }
 html[data-pref="light"] [data-theme="dark"] .aria-logo__img--light { display: block !important; }
 
-/* The glow is a tint on light, not a light source. */
-html[data-pref="light"] [data-theme="dark"] .sys-glow { opacity: 0.55; }
+/* The gold and blue glow (about, team, roadmap, ARIA-Pace, 404) is a light source on dark; on paper it reads as a cold blue
+   stain in the lower-left corner. The other light pages (home, research, content, forms) already have no glow, so none here. */
+html[data-pref="light"] [data-theme="dark"] .sys-glow { display: none; }
 
 /* ---------- Header, menus ---------- */
 html[data-pref="light"] [data-theme="dark"] .nav-menus__btn:hover,
@@ -126,13 +127,25 @@ html[data-pref="light"] [data-theme="dark"] .hdemo__chrome em { color: #55585e; 
 html[data-pref="light"] [data-theme="dark"] .hdemo__body { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); }
 html[data-pref="light"] [data-theme="dark"] .hdemo__progress { background: rgb(0 0 0 / 0.08); }
 
+/* "How it works" screenshots: the same soft grey frame as the hero demo, not a near-black slab (desktop frame and the
+   phone cards' screenshot tops). The step number chip and the autoplay track were white-on-dark tints, invisible on paper. */
+html[data-pref="light"] .home-lin .howsc__frame { background: #f2f2ef; border-color: rgb(0 0 0 / 0.09); box-shadow: 0 32px 80px -40px rgb(0 0 0 / 0.25); }
+html[data-pref="light"] .home-lin .howsc__step.is-active .howsc__n { background: rgb(0 0 0 / 0.05); }
+html[data-pref="light"] .home-lin .howsc__bar { background: rgb(0 0 0 / 0.08); }
+@media (max-width: 48rem) {
+  html[data-pref="light"] .home-lin .howsc__shot { background: #f2f2ef; }
+  html[data-pref="light"] .home-lin .howsc__step .howsc__n { background: rgb(0 0 0 / 0.05); }
+}
+
 /* Pace scene. */
 html[data-pref="light"] [data-theme="dark"] .pscene__play { background: color-mix(in oklab, #ffffff 85%, transparent); }
 
 /* ---------- Updates page ---------- */
 html[data-pref="light"] .sys-page:has(.updates) { --bg: #fbfbfa; background: #fbfbfa; }
 html[data-pref="light"] .updates :is(h1, .updates__body h2) { color: #1b1c19; }
-html[data-pref="light"] .updates :is(.updates__lede, .sys-label, .updates__date, .updates__body p) { color: #55585e; }
+html[data-pref="light"] .updates :is(.updates__lede, .sys-label, .updates__date) { color: #55585e; }
+/* Entry text is reading text: charcoal, as in dark (reading-text.css), not the grey of dates and labels. */
+html[data-pref="light"] .updates .updates__body p { color: var(--l-fg-body); }
 html[data-pref="light"] .updates :is(.updates__list, .updates__item) { border-color: rgb(0 0 0 / 0.09); }
 html[data-pref="light"] .updates .updates__body a { color: #1b1c19 !important; text-decoration-color: rgb(0 0 0 / 0.3); }
 html[data-pref="light"] .updates .updates__body a:hover { text-decoration-color: #1b1c19; }
@@ -186,4 +199,13 @@ html[data-pref="light"] .rpage .api .api__key .api__btn--ghost:hover { backgroun
 /* Older v2 cards and status pills: hairline borders in light, like the cards around them. */
 html[data-pref="light"] [data-theme="dark"] .joincard { border-width: 1px; border-color: rgb(0 0 0 / 0.12); }
 html[data-pref="light"] [data-theme="dark"] .pill { border-width: 1px; border-color: rgb(0 0 0 / 0.18); }
+/* The roadmap phase cards and the /about notes still drew v2's 2px outline: hairlines like every other card in light. */
+html[data-pref="light"] [data-theme="dark"] :is(.tl__card, .v2 .note) { border-width: 1px; }
+
+/* /roadmap: the open phase nodes (3 to 5) had no fill, so the timeline line ran through their numbers. Fill them with the page. */
+html[data-pref="light"] [data-theme="dark"] .tl__node:not(.tl__node--complete):not(.tl__node--current) { background: var(--brand-night); }
+
+/* /pace Figure 2: the "wrong" answer chips are ink with paper text, but the text colour (--v2-warm) is transparent on these
+   pages, so the label vanished. Paper-coloured text on the ink chip. */
+html[data-pref="light"] [data-theme="dark"] .fig__chip--wrong + .fig__chip-text { fill: var(--brand-night); }
 @media (max-width: 63.99rem) { html[data-pref="light"] [data-theme="dark"] .v2 .doc__aside { background: color-mix(in oklab, #fbfbfa 90%, transparent); border-bottom-color: rgb(0 0 0 / 0.08); } }
