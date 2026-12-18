@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { KEYS_UNAVAILABLE } from "../availability";
+import { useAvailable } from "../useAvailable";
 import { highlight, type Lang } from "./highlight";
 import "./integrate.css";
 
@@ -53,6 +55,7 @@ export default function IntegrateSection() {
   const [apiKey, setApiKey] = useState<string | null>(null);
   const [keyErr, setKeyErr] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);
+  const keysAvailable = useAvailable("/api/keys");
   const [keyCopied, setKeyCopied] = useFlash();
   async function makeKey() {
     setKeyBusy(true); setKeyErr(""); setKeyCopied(false);
@@ -109,7 +112,8 @@ ${apiKey ? `  -H 'Authorization: Bearer ${apiKey}' \\\n` : ""}  -H 'Content-Type
   };
 
   const lines = highlight(tabs[tab], LANG[tab]);
-  const state = apiKey !== null ? "done" : keyBusy ? "busy" : keyErr ? "error" : "idle";
+  const shownErr = keyErr || (keysAvailable ? "" : KEYS_UNAVAILABLE);
+  const state = apiKey !== null ? "done" : keyBusy ? "busy" : shownErr ? "error" : "idle";
 
   return (
     <section className="api" id="integrate" aria-labelledby="int-h">
@@ -155,7 +159,7 @@ ${apiKey ? `  -H 'Authorization: Bearer ${apiKey}' \\\n` : ""}  -H 'Content-Type
             {apiKey === null ? (
               <>
                 <span className="api__keyfield is-empty" aria-hidden="true">{Icon.lock}<i /></span>
-                <button type="button" className="api__btn api__btn--primary" onClick={makeKey} disabled={keyBusy} aria-busy={keyBusy || undefined}>
+                <button type="button" className="api__btn api__btn--primary" onClick={makeKey} disabled={keyBusy || !keysAvailable} aria-busy={keyBusy || undefined}>
                   {keyBusy ? Icon.spin : Icon.key}{keyBusy ? "Generating..." : "Generate free API key"}
                 </button>
               </>
@@ -175,7 +179,7 @@ ${apiKey ? `  -H 'Authorization: Bearer ${apiKey}' \\\n` : ""}  -H 'Content-Type
           {apiKey !== null && (
             <p className="api__fine api__note">Copy it now: it is shown once, and only a hash is stored. Send it as <code>Authorization: Bearer ...</code>. It just counts your requests; the anonymous endpoint works without it.</p>
           )}
-          {keyErr && <p role="alert" className="api__fine api__err">{Icon.alert}<span>{keyErr}</span></p>}
+          {shownErr && <p role="alert" className="api__fine api__err">{Icon.alert}<span>{shownErr}</span></p>}
           <p className="api__fine api__nosign">No signup, no email, no login.</p>
         </div>
 
