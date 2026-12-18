@@ -425,10 +425,7 @@
 
 /* ---------- Wide tables on phones (/research/results, /methodology) ----------
    The table scrolls inside its own focusable region; columns get a sensible minimum width so rows don't turn into
-   tall one-word columns, cells align to the top, and the edge with more columns fades (scroll-driven where supported). */
-@property --tw-s { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --tw-e { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@keyframes tw-edges { 0% { --tw-s: 0px; --tw-e: 28px; } 6% { --tw-s: 28px; } 94% { --tw-e: 28px; } 100% { --tw-s: 28px; --tw-e: 0px; } }
+   tall one-word columns, and cells align to the top. */
 @media (max-width: 47.99rem) {
   :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) table { min-width: 0; width: max-content; max-width: none; }
@@ -437,16 +434,27 @@
   :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) tbody th { width: 9.5rem; min-width: 9.5rem; }
   :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) td { width: 13.5rem; min-width: 13.5rem; }
   .rpage .table-wrap td:nth-child(2) { width: auto; min-width: 6.5rem; white-space: nowrap; }
-  @supports (animation-timeline: scroll()) {
-    :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap) {
-      mask-image: linear-gradient(to right, transparent, #000 var(--tw-s), #000 calc(100% - var(--tw-e)), transparent);
-      /* Tied to the scroll position, not to time, so it stays on with reduced motion (the global reduced-motion rules
-         switch every animation off with !important, hence the !important here). */
-      animation: tw-edges linear both !important; animation-timeline: scroll(self inline) !important;
-    }
-    /* While focused, the whole region and its focus ring stay fully visible. */
-    :is(.rpage .table-wrap, .methodology-page .methodology-table-wrap):focus-visible { mask-image: none; }
-  }
 }
-/* /methodology: the page behind it matches the dark ground (no white strip on overscroll). */
-html:not([data-pref="light"]):has(.methodology-page) { background: #0e110f; }
+/* Edge fades on every sideways-scrolling table (research pages, /methodology, /researchers), set from
+   src/system/TableFades.tsx while it scrolls, like the research tab row: a fade marks the side with more columns.
+   While focused, the whole region and its focus ring stay fully visible. */
+.sys-page :is(.table-wrap, .methodology-table-wrap) { --fade-s: 0px; --fade-e: 0px; }
+.sys-page :is(.table-wrap, .methodology-table-wrap):is([data-fade-start="true"], [data-fade-end="true"]) {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+}
+.sys-page :is(.table-wrap, .methodology-table-wrap)[data-fade-start="true"] { --fade-s: 28px; }
+.sys-page :is(.table-wrap, .methodology-table-wrap)[data-fade-end="true"] { --fade-e: 28px; }
+.sys-page :is(.table-wrap, .methodology-table-wrap):focus-visible { -webkit-mask-image: none; mask-image: none; }
+
+/* ---------- The canvas behind the dark pages ----------
+   html and body take the page's own ground, so iOS rubber-band over-scroll (top and bottom) and the area behind
+   Safari's bars never flash white. Dark: the night ground (#0e110f), or #08090a on the Linear-style pages; light
+   preference: the light page colour. Light-only pages (/practice, /tutor, /study) have no data-theme="dark" and keep
+   their own light background. The meta theme-color follows html's background (inline script in app/layout.tsx). */
+html:has(.sys-page[data-theme="dark"]),
+html:has(.sys-page[data-theme="dark"]) body { background: #0e110f; color-scheme: dark; }
+html:has(.sys-page[data-theme="dark"] :is(.rpage, .clin, .home-lin, .updates, .forms-lin)),
+html:has(.sys-page[data-theme="dark"] :is(.rpage, .clin, .home-lin, .updates, .forms-lin)) body { background: #08090a; }
+html[data-pref="light"]:has(.sys-page[data-theme="dark"]),
+html[data-pref="light"]:has(.sys-page[data-theme="dark"]) body { background: #fbfbfa; color-scheme: light; }
