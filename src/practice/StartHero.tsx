@@ -24,8 +24,9 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
             <a href="/research/paper">See the research →</a>
           </p>
         </div>
-        <div className="start__stage">
+        {/* The 3D A sits in the empty space beside the headline (not over the demo window). */}
         {dark ? <HeroMark3D /> : null}
+        <div className="start__stage">
         <HeroTilt off={!dark}>
         {dark ? <div className="start__shot start__shot--demo"><HeroDemo /></div> : (
         <figure className="start__shot">
