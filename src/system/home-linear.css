@@ -25,10 +25,11 @@
 }
 /* 3D mark: smaller, resting on the window's top-right corner. */
 /* The 3D A beside the headline, in the hero's empty right side: clear of the copy and of the demo window below.
-   Shown only where the copy column leaves room for it (>= 72rem); hidden on narrower screens. */
+   From 64rem up (below that dark.css hides it); on small laptops it shrinks so it stays right of the headline and
+   above the subtitle. */
 .home-lin .start__wrap { position: relative; }
-.home-lin .start__wrap > .hero3d { top: 0; right: var(--page-gutter, 1.25rem); width: clamp(15rem, 24vw, 22rem); }
-@media (max-width: 71.99rem) { .home-lin .start__wrap > .hero3d { display: none; } }
+.home-lin .start__wrap > .hero3d { top: 0; right: var(--page-gutter, 1.25rem); width: clamp(13rem, 24vw, 22rem); }
+@media (max-width: 71.99rem) { .home-lin .start__wrap > .hero3d { width: clamp(13rem, 23vw, 15rem); } }
 
 /* ---- Sections: hairline between them, generous space, transparent ground. ---- */
 .home-lin .trust { border-block: 1px solid var(--l-line); }
