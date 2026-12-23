@@ -110,7 +110,7 @@ export interface Definition {
   missed: string;
 }
 export const definitions: Definition[] = [
-  { key: "D3", label: "3 correct in a row, within 10 tries", short: "The rule used for the headline", saving: 50.1, lo: 48.5, hi: 51.6, missed: "6.2%" },
+  { key: "D3", label: "3 correct in a row, within 10 tries", short: "The rule used for the headline", saving: 50.7, lo: 49.0, hi: 52.2, missed: "6.2%" },
   { key: "D4", label: "4 correct in a row, within 10 tries", short: "", saving: 8.3, lo: 7.5, hi: 9.2, missed: "0.2%" },
   { key: "D5T15", label: "5 correct in a row, within 15 tries", short: "", saving: 26.4, lo: 24.7, hi: 28.2, missed: "4.3%" },
   { key: "D5T20", label: "5 correct in a row, within 20 tries", short: "", saving: 41.6, lo: 39.2, hi: 43.8, missed: "10.4%" },

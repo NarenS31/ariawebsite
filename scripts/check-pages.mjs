@@ -23,7 +23,7 @@ const BASE_URL = (process.env.BASE_URL || "http://localhost:3100").replace(/\/$/
 const NOT_FOUND = "/this-page-does-not-exist-ci-check";
 
 const ROUTES = [
-  "/", "/pace", "/about", "/team", "/roadmap", "/method", "/methodology", "/updates",
+  "/", "/pace", "/about", "/team", "/roadmap", "/methodology", "/updates",
   "/research", "/research/paper", "/research/results", "/research/limitations",
   "/research/try", "/research/api", "/research/background",
   "/practice", "/tutor", "/privacy", "/researchers", "/activity",

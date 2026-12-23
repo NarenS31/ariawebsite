@@ -1,13 +1,15 @@
 import { LetterIn } from "../system/LetterIn";
 import { Odometer } from "../system/Odometer";
 import { Pace3D } from "../system/Pace3D";
+import { Threshold3D } from "../system/Threshold3D";
 import { SitePage } from "../AriaExperience";
-import { siteUpdatedMonth } from "../siteDate";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
 import { Reveal, SideNav } from "./motion";
 import { More } from "../system/More";
 import { MoreToggle } from "../system/MoreToggle";
 import { DisclosureHash } from "../system/DisclosureHash";
+import { Term } from "../system/Term";
+import { PaceLimitItems } from "../research/PaceLimits";
 import {
   REPO,
   REPO_BLOB,
@@ -67,28 +69,28 @@ export default function PacePage() {
         <DisclosureHash />
         <header className="band band--dark pacehero" id="top">
           <div className="wrap">
-            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page · updated {siteUpdatedMonth()}</p>
+            <p className="eyebrow eyebrow--on-dark">ARIA-Pace · research project page</p>
             <h1>When should a math tutor stay quiet?</h1>
             <p className="lede lede--on-dark">
-              A timing rule for a math tutor, evaluated by replaying the logs of {headline.testStudents} held-out students. An offline replay, not a classroom trial.
+              A rule that decides when a math tutor should give a hint, tested on the practice logs of {headline.testStudents} students the model never saw while it was being built. We <Term k="offline-replay">replayed past logs</Term>; this was not a classroom trial.
             </p>
             <dl className="bignums">
               <div>
-                <dt>fewer skill sequences hinted, Quiet setting, against hinting after every wrong step</dt>
+                <dt>fewer practice sequences got a hint than with a tutor that hints after every wrong step (Quiet setting)</dt>
                 <dd>
                   <Odometer value={headline.fewer} suffix="%" />
                 </dd>
               </div>
               <div>
                 <dt>
-                  missed help: {headline.missedN} of {headline.missedOf} stuck sequences (95% CI {headline.ciLow}–{headline.ciHigh}%)
+                  of stuck sequences got no hint before try 10 ({headline.missedN} of {headline.missedOf}; 95% CI {headline.ciLow}–{headline.ciHigh}%)
                 </dt>
                 <dd>
                   <Odometer value={headline.missedPct} decimals={1} suffix="%" />
                 </dd>
               </div>
               <div>
-                <dt>held-out test students, evaluated once</dt>
+                <dt>students in the <Term k="locked-test">locked test</Term> set, tested once</dt>
                 <dd>
                   <Odometer value={headline.testStudents} />
                 </dd>
@@ -111,7 +113,7 @@ export default function PacePage() {
                   <p className="eyebrow">1 · Summary</p>
                   <h2><LetterIn text={"The short version."} /></h2>
                   <p className="prose prose--lead">
-                    When a student writes a wrong step, should a tutor speak right away or wait? ARIA-Pace is a timing rule: a knowledge-tracing model estimates the chance the student is getting stuck, and the tutor gives a hint only when that risk passes a threshold set by how costly an interruption is compared with a late hint. On a locked test of {headline.testStudents} students, the Quiet setting hinted {headline.fewer}% fewer skill sequences than hinting after every wrong step, and missed help in {headline.missedPct}% of stuck sequences ({headline.missedN} of {headline.missedOf}). This is an offline replay of logged data, not a classroom trial. It cannot show how a student would have responded to help, and we make no claim about learning.
+                    Should a tutor speak up the moment a student writes a wrong step, or wait? ARIA-Pace waits until a <Term k="knowledge-tracing">model of what the student knows</Term> puts their risk of getting stuck above a set threshold. On a <Term k="locked-test">locked test</Term> of {headline.testStudents} students, the Quiet setting gave hints in {headline.fewer}% fewer practice sequences than a tutor that hints after every wrong step, and {headline.missedPct}% of stuck sequences got no hint in time. These are replays of past logs, so they can&rsquo;t show how students would have responded, and we make no claim about learning.
                   </p>
                 </Reveal>
               </section>
@@ -124,7 +126,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-the-question"><LetterIn text={"Interrupt now, or let the student keep working?"} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    ARIA treats hint timing as a just-in-time adaptive intervention (JITAI): at each decision point the system chooses between acting and waiting, based on the state it can observe. Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma.
+                    Help that arrives too early can cut short useful struggle. Help that arrives too late can leave a student spinning their wheels. Koedinger and Aleven (2007) called this the assistance dilemma. ARIA treats each wrong step as a decision: act now or wait, based on what the system can see so far. Researchers call this a <Term k="jitai">just-in-time adaptive intervention (JITAI)</Term>.
                   </p>
                 </Reveal>
                 <More id="more-the-question" label="More on the question: the three cost settings">
@@ -231,13 +233,13 @@ export default function PacePage() {
                 <div className="split">
                   <Reveal>
                     <p className="prose">
-                      The risk model is Bayesian Knowledge Tracing (BKT), fitted per skill on the training students with a pooled fallback for skills it has not seen. Stuck risk is the calibrated probability of not mastering the skill by try 10. On validation data, deep-learning models (DKT, SAKT) did not beat BKT at predicting stuck sequences, in single-skill or multi-skill versions, so BKT stayed.
+                      The risk model is Bayesian Knowledge Tracing (BKT), fitted for each skill on the training students, with a shared fallback for skills it hasn&rsquo;t seen. &ldquo;Stuck risk&rdquo; is its calibrated estimate that the student won&rsquo;t master the skill by try 10. Deep-learning models (DKT, SAKT) didn&rsquo;t predict stuck sequences better on validation data, in single- or multi-skill versions, so we kept BKT.
                     </p>
                     <p className="figure__src">Source: aria_pace/results/dkt_val.json:28, aria_pace/results/sakt_val.json:17, aria_pace/RESULTS_v3.md:8</p>
                   </Reveal>
                   <Reveal delay={80}>
                     <p className="prose">
-                      Thresholds were chosen on validation students only, then frozen. The three settings weight an unnecessary interruption against delayed help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own correctness flag stands in for the step check. That check is evaluated separately: the summit demo (October 2026) used SymPy, and /practice uses an answer key, an AI verdict, or the student&rsquo;s own check.
+                      We chose the thresholds using validation students only, then froze them. Quiet, Balanced and Supportive weigh an unneeded interruption against late help at 3:1, 1:1 and 1:3. In the replay, the dataset&rsquo;s own right/wrong flag stands in for checking the step. Step checking is tested separately: SymPy in the October 2026 demo, and an answer key, the AI or the student on /practice.
                     </p>
                   </Reveal>
                 {/* Interactive 3D view of the model's decision on one session. Values from src/pace/policy.ts (parity-tested)
@@ -295,7 +297,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-results"><LetterIn text={"Quiet roughly halves the hints and misses few stuck students."} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them wheel-spinning). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
+                    We evaluated the policy once on {headline.testStudents} test students ({headline.sequences.toLocaleString("en-US")} skill sequences, {headline.stuckSequences} of them <Term k="wheel-spinning">wheel-spinning</Term>). All figures use the 3-correct-in-a-row definition of stuck; the robustness section shows what other definitions do.
                   </p>
                 </Reveal>
 
@@ -305,13 +307,23 @@ export default function PacePage() {
                   title="The trade-off."
                   caption={
                     <>
-                      Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting. A tuned two-wrong-in-a-row rule uses about as many hints as Quiet but misses far more stuck sequences.
+                      Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting. A tuned two-wrong-in-a-row rule uses about as many hints as Quiet but misses far more stuck sequences. Much of that gap comes from late hints: once a student can no longer master the skill by try 10, every setting gives a hint. Counting only hints given while mastery was still possible, Quiet&rsquo;s advantage over the two-wrong rule shrinks from about 21 to about 6 percentage points (cross-validated).
                     </>
                   }
                   source="docs/aria_pace/RESULTS.md and aria_pace/results/test_results.json (mirrors aria_pace/figures/frontier_test.png)"
                 >
                   <TradeoffFigure />
                 </Fig>
+
+                {/* Figure 1b: Figure 1's sweep with the threshold as depth and a slider along it (src/system/Threshold3D.tsx).
+                    Same data as Figure 1: frontierData.ts (threshold sweep) and paceData.ts (settings, baselines). */}
+                <Reveal as="figure" className="figure figure--3d">
+                  <Threshold3D label="The trade-off in 3D: hints given per student against missed help, with the threshold as depth, on the locked test. Always helping gives 2.54 hints and 0% missed help. ARIA-Pace Quiet (threshold 0.57) gives 1.22 and 3.7%, Balanced (0.19) 2.15 and 0.2%, Supportive (0.09) 2.46 and 0%. A tuned two-wrong-in-a-row rule gives 1.28 with 25.9% missed, a matched-rate random rule 1.22 with 33.2%, and an untuned three-wrong rule 0.70 with 56.6%. The slider below moves a point along the threshold sweep and reads out its values." />
+                  <figcaption>
+                    <b>Figure 1b.</b> <strong>The trade-off.</strong> Hints given per student against missed help on the locked test. Down and to the left is better. The three yellow points are ARIA-Pace&rsquo;s settings; the other markers are baselines scored at the Quiet setting.
+                    <span className="figure__src">Source: docs/aria_pace/RESULTS.md and aria_pace/results/test_results.json (mirrors aria_pace/figures/frontier_test.png)</span>
+                  </figcaption>
+                </Reveal>
 
                 <div className="split split--figs">
                   <Reveal>
@@ -369,6 +381,7 @@ export default function PacePage() {
                       </tbody>
                     </table>
                     <p className="small">ARIA-Pace is not distinguishable in cost from Performance Factors Analysis (PFA), another knowledge-tracing model. It is cheaper than always-help, the untuned rule and the matched-rate random rule at Quiet.</p>
+                    <p className="small">At the same hint rate (cross-validated), the simpler logistic model missed less help than BKT (4.7% vs 6.2%); PFA was about the same. BKT was kept under the pre-registered rule, which compared it only with DKT and SAKT.</p>
                   </Reveal>
                 </div>
 
@@ -395,7 +408,7 @@ export default function PacePage() {
                     <h2><MoreToggle controls="more-robustness"><LetterIn text={"The saving depends on what “stuck” means."} /></MoreToggle></h2>
                   </div>
                   <p className="prose">
-                    These checks use validation students and BKT only. They are labeled exploratory where the source labels them so, and none of them has a locked-test number.
+                    These checks use only the validation students and the knowledge-tracing model (BKT, Bayesian Knowledge Tracing). Where the source calls a check exploratory, so do we. None of them has a number from the locked test.
                   </p>
                 </Reveal>
 
@@ -427,6 +440,12 @@ export default function PacePage() {
                     </p>
                   </Reveal>
                 </div>
+                <Reveal>
+                  <h3 className="h3">Skill by skill</h3>
+                  <p className="prose">
+                    The saving is uneven across skills: from 0% to 72% fewer hints, with missed help from 0% to 26% (23 skills with 30 or more stuck sequences). The skills that saved the most hints also missed the most help.
+                  </p>
+                </Reveal>
                 </More>
               </section>
 
@@ -434,21 +453,7 @@ export default function PacePage() {
               <section className="docsec docsec--tint" id="limitations">
                 <More head={<><span className="eyebrow">8 · Limitations</span><h2><LetterIn text={"What this does not show."} /></h2></>}>
                 <Reveal as="ol" className="limits">
-                  <li>
-                    <b>Offline replay.</b> The logs contain no tutor interventions, so nothing here shows how students respond to being helped or interrupted.
-                  </li>
-                  <li>
-                    <b>&ldquo;Unnecessary&rdquo; is a stand-in.</b> It means the sequence was later mastered within 10 tries without logged help. A student may have mastered because of unlogged help, and earlier help might have changed the outcome.
-                  </li>
-                  <li>
-                    <b>The data are from 2009–10.</b> One public dataset from one platform and one student-level split, with no external replication.
-                  </li>
-                  <li>
-                    <b>The demo uses pooled parameters</b>, so it approximates the evaluated policy rather than reproducing it.
-                  </li>
-                  <li>
-                    <b>No classroom evidence yet.</b> We make no claim that ARIA improves learning, and the three settings are cost settings, not groups of students. No clinical or demographic claim is made.
-                  </li>
+                  <PaceLimitItems />
                 </Reveal>
                 </More>
               </section>

@@ -117,11 +117,11 @@
 .sys-blur-word {
   display: inline-block;
   opacity: 0;
-  filter: blur(10px);
-  transform: translateY(0.25em);
+  filter: blur(5px);
+  transform: translateY(0.15em);
   animation: sys-blur-in var(--dur-slow) var(--ease-out) forwards;
-  animation-delay: calc(var(--i, 0) * 30ms);
-  animation-duration: 520ms;
+  animation-delay: calc(var(--i, 0) * 14ms); /* 2026-12-18 speed pass: whole headline readable in about 0.5 s */
+  animation-duration: 320ms;
 }
 @keyframes sys-blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
 
@@ -216,17 +216,22 @@ body { letter-spacing: 0.005em; }
 /* Letter-by-letter headings (src/system/LetterIn.tsx). */
 .letterin__word { display: inline-block; white-space: nowrap; }
 .letterin__c { display: inline-block; }
-.letterin--armed .letterin__c { opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
-.letterin--in .letterin__c { animation: sys-blur-in 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step, 16ms)); opacity: 0; filter: blur(8px); transform: translateY(0.2em); }
+.letterin--armed .letterin__c { opacity: 0; filter: blur(4px); transform: translateY(0.15em); }
+.letterin--in .letterin__c { animation: sys-blur-in 320ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * var(--step, 8ms)); opacity: 0; filter: blur(4px); transform: translateY(0.15em); }
 
 /* Page transitions: the old page lifts away and softens, the new one rises into place out of a blur. Browsers with
    cross-document View Transitions (Chrome, Edge, Safari 18.2+) animate; others just navigate. The header holds still. */
 @view-transition { navigation: auto; }
 .site-header { view-transition-name: site-header; }
-::view-transition-old(root) { animation: 120ms var(--ease-in-out) both sys-vt-out; }
-::view-transition-new(root) { animation: 240ms var(--ease-out) both sys-vt-in; }
-@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-16px) scale(0.985); filter: blur(6px); } }
-@keyframes sys-vt-in { from { opacity: 0; transform: translateY(28px); filter: blur(10px); } }
+/* Only the page content moves (2026-12-18: kept short, about 0.3 s, so clicks feel instant; no blur, which is costly to paint). The header, the research tab bar and the
+   page background stay still; the content fades up and away, then the new page rises into place. */
+main#main { view-transition-name: page; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-group(page) { animation: none; }
+::view-transition-old(page) { animation: 110ms cubic-bezier(0.4, 0, 1, 1) both sys-vt-out; }
+::view-transition-new(page) { animation: 260ms cubic-bezier(0.16, 1, 0.3, 1) both sys-vt-in; }
+@keyframes sys-vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes sys-vt-in { from { opacity: 0; transform: translateY(16px); } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 /* ---------- Site footer (Apple-style structure): footnotes, directory, about line, legal bar ---------- */
@@ -407,7 +412,7 @@ footer.methodology-footer a { font-weight: 600; }
 .hdemo__play, .pscene__play { opacity: 0; transition: opacity 200ms var(--ease-out), transform var(--dur-press) ease-out; }
 .hdemo:hover .hdemo__play, .pscene:hover .pscene__play,
 .hdemo__play:focus-visible, .pscene__play:focus-visible,
-.hdemo__play[aria-pressed="true"], .pscene__play[aria-pressed="true"] { opacity: 1; } /* when paused, show it so you can resume */
+.hdemo__play[data-paused="true"], .pscene__play[data-paused="true"] { opacity: 1; } /* when paused, show it so you can resume */
 
 /* ---------- Phone pass (2026-12-17): 12px minimum text and finger-sized targets ---------- */
 /* Text that was set below 12px. */

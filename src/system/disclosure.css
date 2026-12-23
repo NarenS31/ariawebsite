@@ -1,4 +1,4 @@
-/* <More> (src/system/More.tsx): progressive disclosure on the long pages (/pace, /method, /methodology).
+/* <More> (src/system/More.tsx): progressive disclosure on the long pages (/pace, /methodology, including its "How the tutor decides" section).
    Linear register: a hairline row with a 12px radius and a chevron that turns over when open. Motion is critically
    damped (no overshoot) and only where the browser can animate <details> natively; reduced motion is static.
    Colours re-point under the light preference (html[data-pref="light"]). */

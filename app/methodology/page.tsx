@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { shareMeta } from "@/src/shareMeta";
-import { SitePage } from "@/src/AriaExperience";
-import { siteUpdatedMonth } from "@/src/siteDate";
+import { HelpModel, LanguageSignals, SitePage, WatchedStates, Workflow } from "@/src/AriaExperience";
+import { StudentValue } from "@/src/HomeSections";
 import { More } from "@/src/system/More";
 import { MoreToggle } from "@/src/system/MoreToggle";
 import { DisclosureHash } from "@/src/system/DisclosureHash";
 import "@/src/system/content-linear.css";
 import "@/src/system/methodology-linear.css";
 
-export const metadata: Metadata = shareMeta("/methodology", "Research Methodology | ARIA Research Initiative", "A plain-language account of ARIA’s evidence levels, research protocols, current metrics, and unanswered questions.");
+export const metadata: Metadata = shareMeta("/methodology", "Research Methodology | ARIA Research Initiative", "How the tutor decides what to do, and how ARIA plans to earn its claims: evidence levels, research protocols, current metrics, and unanswered questions.");
 
 const glossary = [
   {
@@ -85,7 +85,7 @@ export default function MethodologyPage() {
       <DisclosureHash />
       <article className="methodology-note">
         <header className="methodology-hero">
-          <p className="kicker">Research note 01 · Updated {siteUpdatedMonth()}</p>
+          <p className="kicker">Research note 01</p>
           <h1>How ARIA plans to earn its claims.</h1>
           <p>
             ARIA separates software checks, educator judgment, real-language validation, student
@@ -107,6 +107,29 @@ export default function MethodologyPage() {
             human judgments, and eventually whether students learn and transfer strategies.
           </p>
         </section>
+
+        {/* How the tutor decides: the former /method page (it redirects here, next.config.ts), text unchanged. Its
+            sections keep the /method styles (.clin--method in content-linear.css), tuned to this page's measure in
+            methodology-linear.css. */}
+        <section className="methodology-section methodology-method-intro" id="how-the-tutor-decides">
+          <p className="kicker">Method</p>
+          <h2>How the tutor decides what to do.</h2>
+          <p>
+            A policy that treats staying quiet as a decision, and a four-stage ladder for when it
+            does speak: Productive Struggle — Hints Held, Rule cue, Pinpoint check, and Twin example
+            (the same labels the practice workspace shows during a session). This section describes the
+            current <a href="/practice">/practice</a>{" "}tutor; sections labelled &ldquo;Summit demo
+            (October 2026)&rdquo; keep the description of the earlier summit build. The timing model behind the policy is
+            documented on the <a href="/pace">ARIA-Pace page</a>.
+          </p>
+        </section>
+        <div className="clin--method methodology-method">
+          <StudentValue collapsible />
+          <Workflow collapsible />
+          <HelpModel collapsible />
+          <WatchedStates collapsible />
+          <LanguageSignals collapsible />
+        </div>
 
         <section className="methodology-section">
           <More head={<><span className="kicker">Evidence sequence</span><h2>Five gates, from a working system to a learning claim.</h2></>}>
@@ -325,7 +348,7 @@ export default function MethodologyPage() {
             <li>The paired response conditions have not yet received locked, blinded ratings.</li>
             <li>Timing has been tested on logs, not on students. Replay does not show that helping at that moment works.</li>
             <li>The cost of an interruption is an assumed weight in an offline simulation, not a measured harm or benefit.</li>
-            <li>The 52% is under the ASSISTments 3-correct-in-a-row definition. Cross-validated, the quiet saving is 7.1% to 41.6% under the four other definitions we tested (50.1% under 3-correct-in-a-row, with 6.2% missed help; missed help is about 4 to 6%, 3.7% on the locked test).</li>
+            <li>The 52% is under the ASSISTments 3-correct-in-a-row definition. Cross-validated, the quiet saving is 7.1% to 41.6% under the four other definitions we tested (50.7% under 3-correct-in-a-row, with 6.2% missed help; missed help is about 4 to 6%, 3.7% on the locked test).</li>
             <li>The live demo uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the bar set in the specification before testing.</li>
             <li>The timing model was fitted on ASSISTments math logs (grade level not stated), not calculus, and needs re-calibration before deployment.</li>
             <li>The language analyzer was evaluated only on synthetic messages; the ARIA-Pace gate and its published results do not depend on it. In the demo its flags (they need an explicit feeling word) can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.</li>

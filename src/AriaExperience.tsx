@@ -10,7 +10,7 @@ import { Navigation, Reveal, ScrollProgress, SummitFollowUp, ThoughtPlayground }
 export { Navigation, SummitFollowUp };
 import MathPreview from "./MathPreview";
 import { ConferenceInvitation, ConferenceResearch, EvidenceSummary, MaybeMore, MaybeRow, MaybeToggle, StudentValue } from "./HomeSections";
-import { SITE_UPDATED, siteUpdatedLong } from "./siteDate";
+import { SITE_UPDATED } from "./siteDate";
 
 const summitTicketsUrl =
   "https://www.eventbrite.com/e/ai-in-education-summit-2026-khan-lab-school-tickets-1988581168807?aff=oddtdtcreator";
@@ -21,7 +21,7 @@ const footerGroups = [
     { label: "Practice", href: "/practice" },
     { label: "Tutors", href: "/tutor" },
     { label: "How it works", href: "/#how-it-works" },
-    { label: "How the tutor decides", href: "/method" },
+    { label: "How the tutor decides", href: "/methodology#how-the-tutor-decides" },
     { label: "Privacy and data", href: "/privacy" },
   ] },
   { label: "Research", links: [
@@ -60,7 +60,7 @@ const overviewCards = [
     cta: "Read more",
   },
   {
-    href: "/method",
+    href: "/methodology#how-the-tutor-decides",
     kicker: "How the tutor works",
     title: "Method",
     body: "Each step is checked (an answer key for ARIA’s own problems, the AI tutor or the student for pasted ones) before the policy decides whether to offer help. Hints climb a four-stage ladder and never give the student’s final answer.",
@@ -275,7 +275,7 @@ const openQuestions = [
 const limitations = [
   {
     heading: "The language classifier is built on synthetic think-aloud examples.",
-    body: "That text was generated to imitate student reasoning. It was not collected from students in classrooms, and it has not been validated against human labels; it was evaluated only on synthetic messages, and accuracy fell when a different generator wrote them. The ARIA-Pace gate and its published results do not depend on it. In the demo its flags, which need an explicit feeling word, can add an affect-based reply or prompt a reply to a words-only message, but never override correctness.",
+    body: "That text was written by AI to imitate student reasoning, not collected from students, and no human has checked its labels. It was tested only on AI-written messages, and accuracy dropped when a different AI wrote them. The ARIA-Pace timing rule and its results don\u2019t depend on it. In the demo, it could add a reply when a message named a feeling, but it never overrode correctness.",
   },
   {
     heading: "The timing results come from replaying logs, not from students using ARIA.",
@@ -283,11 +283,11 @@ const limitations = [
   },
   {
     heading: "The cost settings are weights we chose.",
-    body: "Quiet, balanced, and supportive are explicit trade-offs between interruption and delayed help. The cost of an interruption is an assumed weight in an offline simulation, not a measured harm: whether the quiet setting reduces frustration or preserves working memory has not been measured, and that needs a live comparison with students. Nothing shows that any group of learners corresponds to the settings.",
+    body: "Quiet, Balanced and Supportive trade interrupting against helping late. The cost of an interruption is a weight we chose, not a measured harm. We haven\u2019t measured whether Quiet reduces frustration or protects working memory; that needs a live study with students. And the settings don\u2019t correspond to any group of learners.",
   },
   {
     heading: "The timing model was fitted on general math logs, not on calculus.",
-    body: "Its parameters come from ASSISTments skill-builder math logs (grade level not stated). The demo applies them unchanged to algebra, trigonometry and calculus problems; they need re-calibration on the target domain before any deployment. The demo also uses one pooled parameter set rather than the per-skill parameters the evaluated policy used; on validation this changes about 14% of Quiet wrong-step decisions, so the demo approximates the evaluated policy. Response time was tested and did not clear the bar set in the specification before testing.",
+    body: "The model\u2019s settings come from ASSISTments math practice logs, which don\u2019t state grade levels. The demo uses them unchanged on algebra, trigonometry and calculus, so they\u2019d need recalibrating before any real use. The demo also uses one shared set of settings instead of one per skill. On validation data, that changes about 14% of Quiet\u2019s decisions on wrong steps, so the demo approximates the tested policy. Response time was tested and missed the target we set beforehand.",
   },
   {
     heading: "The interaction design is not yet validated.",
@@ -295,7 +295,7 @@ const limitations = [
   },
   {
     heading: "The headline saving depends on how “stuck” is defined, and the checks cover BKT only.",
-    body: "The 52% is under the 3-correct-in-a-row mastery definition, which is the ASSISTments skill-builder\u2019s own completion rule. Cross-validated on training and validation students, the quiet saving is 50.1% (95% CI 48.5 to 51.6) with 6.2% missed help under that rule and 7.1% to 41.6% under the four other definitions (exploratory, validation only). Missed help is about 4 to 6% (3.7% on the locked test). The analysis used BKT as the risk score only; the other risk models were not re-run.",
+    body: "The 52% counts a student as stuck if they don\u2019t get 3 right in a row within 10 tries, the platform\u2019s own completion rule. Under four other definitions, the saving ranged from 7.1% to 41.6% (exploratory, validation only). Re-checked across training and validation students, Quiet saved 50.7% (95% CI 49.0\u201352.2) with 6.2% missed help; missed help is about 4\u20136% overall and 3.7% on the locked test. Only the BKT model was re-run.",
   },
   {
     heading: "We are not claiming classroom-validated learning gains.",
@@ -1073,6 +1073,7 @@ export function Research({ compact = false }: { compact?: boolean }) {
               <span>{metric.eyebrow}</span>
               <strong>{metric.value}</strong>
               <h2 className="metric-tile__h">{metric.label}</h2>
+              {metric.chips && <ul className="metric-chips">{metric.chips.map((c) => <li key={c}>{c}</li>)}</ul>}
               <p>{metric.description}</p>
             </Reveal>
           ))}
@@ -1139,13 +1140,12 @@ export function Research({ compact = false }: { compact?: boolean }) {
           <div className="research-caveat">
             <strong>What these numbers describe.</strong>
             <p>
-              They test the language classifier on text written by language models in the same
-              style as its training data. They cannot show that ARIA understands real students. In
-              the summit demo (October 2026), whether to step in after a wrong step was decided by
-              verified correctness and the timing model, not by this classifier. Its flags, which
-              needed an explicit feeling word, could add an affect-based reply or prompt a reply to
-              a words-only message, but never override correctness. The{" "}
-              <a href="/practice">/practice</a> tutor does not use this classifier at all.
+              These numbers test the language classifier on AI-written text in the style of its
+              training data, so they can&rsquo;t show that ARIA understands real students. The{" "}
+              <a href="/practice">/practice</a> tutor doesn&rsquo;t use this classifier at all. In the
+              October 2026 summit demo, the decision to step in came from checking the answer and
+              from the timing model. The classifier could only add a reply when a message named a
+              feeling, and it never overrode correctness.
             </p>
           </div>
         </Reveal>
@@ -1413,9 +1413,6 @@ export function Footer() {
             <a href="/methodology">Methodology</a>
             <a href="mailto:11narensara11@gmail.com">Contact</a>
           </nav>
-          <p className="sitefoot__updated">
-            Last updated <time dateTime={SITE_UPDATED}>{siteUpdatedLong()}</time>
-          </p>
         </div>
       </div>
     </footer>

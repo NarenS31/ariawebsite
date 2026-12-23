@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { ACTIVITY_UNAVAILABLE } from "./availability";
 import { demoMoments as moments } from "./demoMoments";
@@ -38,10 +38,21 @@ export default function TeacherActivity() {
   const sessionId = useRef("");
   const startedAt = useRef(0);
   const moment = moments[answers.length];
+  const finished = started && !moment;
+
+  // The button that was pressed disappears when the activity starts, ends, or is shared, so keyboard and screen-reader
+  // focus is moved to the new heading (or the confirmation) instead of dropping to the top of the page.
+  const moveFocus = useRef(false);
+  useEffect(() => {
+    if (!moveFocus.current) return;
+    moveFocus.current = false;
+    document.getElementById(status === "done" ? "activity-shared" : finished ? "activity-done" : "moment-title")?.focus();
+  }, [started, finished, status]);
 
   function start() {
     sessionId.current = newSessionId();
     startedAt.current = performance.now();
+    moveFocus.current = true;
     setStarted(true);
   }
 
@@ -66,6 +77,7 @@ export default function TeacherActivity() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        moveFocus.current = true;
         setStatus("done");
         return;
       }
@@ -88,11 +100,11 @@ export default function TeacherActivity() {
   if (moment) return <section className="methodology-section activity-workspace" aria-labelledby="moment-title">
     <div className="activity-progress" aria-live="polite">Moment {answers.length + 1} of {moments.length}</div>
     <progress value={answers.length} max={moments.length} aria-label="Moments answered" />
-    <h2 id="moment-title">{moment.problem}</h2>
+    <h2 id="moment-title" className="focus-target" tabIndex={-1}>{moment.problem}</h2>
     <p className="kicker">Student’s work, in order</p>
     <ol className="activity-turns">{moment.turns.map((turn, index) => <li key={index}>{turn}</li>)}</ol>
     <h3>Would you step in now?</h3>
-    <div className="activity-choices" role="group" aria-label="Your intervention decision">{choices.map(choice => <button className="btn" key={choice.value} type="button" onClick={() => setAnswers(current => [...current, choice.value])}>{choice.label}</button>)}</div>
+    <div className="activity-choices" role="group" aria-label="Your intervention decision">{choices.map(choice => <button className="btn" key={choice.value} type="button" onClick={() => { if (answers.length + 1 >= moments.length) moveFocus.current = true; setAnswers(current => [...current, choice.value]); }}>{choice.label}</button>)}</div>
     <p>Your answers stay in your browser unless you choose to share them. <a href="/">Leave the activity</a></p>
   </section>;
 
@@ -100,7 +112,7 @@ export default function TeacherActivity() {
   const unclear = answers.filter(answer => !shareable.includes(answer)).length;
 
   return <section className="methodology-section">
-    <h2>Eight moments complete.</h2>
+    <h2 id="activity-done" className="focus-target" tabIndex={-1}>Eight moments complete.</h2>
     <p>You answered {answers.filter(answer => answer !== "skip").length} moments. {status === "done" ? "Your answers were shared anonymously." : "Your answers stay in your browser unless you choose to share them."}</p>
     <div className="activity-choices"><button className="btn btn--ink" type="button" onClick={() => setRevealed(true)}>See ARIA’s logged decisions</button></div>
     {revealed && <div className="activity-reveals">{moments.map((item, index) => <article key={item.id}><h3>{item.id}. {item.problem}</h3><p><strong>Your decision:</strong> {choices.find(choice => choice.value === answers[index])?.label}</p><p><strong>ARIA:</strong> {item.decision === "stay_quiet" ? "Stayed quiet" : "Stepped in"}</p><blockquote>{item.reply}</blockquote><small>Logged: {item.verdict} · {item.state} · {item.reason}</small></article>)}</div>}
@@ -109,7 +121,7 @@ export default function TeacherActivity() {
       <div className="activity-share" aria-labelledby="share-title">
         <h3 id="share-title">Share your answers with the ARIA team?</h3>
         <p>We’ll see how people judge hint timing compared with ARIA. Your 8 choices are shared anonymously. No name or email.</p>
-        {status === "done" ? <p role="status"><strong>Thanks, your answers were shared.</strong></p>
+        {status === "done" ? <p role="status" id="activity-shared" className="focus-target" tabIndex={-1}><strong>Thanks, your answers were shared.</strong></p>
           : !complete ? <p role="status">You marked {unclear} {unclear === 1 ? "moment" : "moments"} “Not sure” or “Skip”, so there isn’t a full set of eight Step in / Stay quiet choices to share. Nothing was sent.</p>
           : <form onSubmit={share}>
             {!available && <p role="alert">{ACTIVITY_UNAVAILABLE}</p>}

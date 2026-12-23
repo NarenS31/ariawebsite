@@ -16,7 +16,7 @@ const toc = [
 const mathReasons = [
   {
     title: "A step can be checked.",
-    body: "A math step can be checked, so a wrong step is a fact about the work, not a guess about how the student feels. In the /practice tutor, a step on one of ARIA’s own 30 problems is checked against an answer key. Those reference answers were checked with SymPy when the problem bank was exported, not live. A step on a pasted problem is judged by the AI tutor, which can be wrong, or by the student when the AI cannot tell. ARIA only considers speaking after a step is checked as wrong. Summit demo (October 2026): that build checked each typed step with SymPy directly.",
+    body: "A math step is right or wrong, so the tutor reacts to the work, not to a guess about how the student feels. On ARIA’s 30 problems, each step is checked against an answer key; SymPy verified those answers when the problems were exported. On a pasted problem, the AI tutor checks the step, and it can be wrong; when it can’t tell, the student checks it. ARIA only considers speaking after a step is marked wrong. The October 2026 summit demo checked every step with SymPy instead.",
   },
   {
     title: "Productive struggle is well studied in math.",
@@ -69,7 +69,7 @@ export default function AboutPage() {
                 <ul className="pillars">
                   {[
                     { k: "research", t: "Research", b: "Offline evaluation on public data. A written-down protocol, a locked test set, and the negative results published next to the positive ones." },
-                    { k: "tool", t: "Tool", b: "The free /practice tutor and the room links tutors can share. Each step is checked by an answer key, an AI verdict, or the student’s own check, and the timing rule runs on its Quiet setting, one of three cost settings (Quiet, Balanced and Supportive). The October 2026 summit demo checked steps with SymPy instead." },
+                    { k: "tool", t: "Tool", b: "The free /practice tutor, plus room links tutors can share with students. Each step is checked by an answer key, the AI, or the student. The timing rule runs on its Quiet setting (the other two are Balanced and Supportive). The October 2026 summit demo checked steps with SymPy instead." },
                     { k: "engagement", t: "Engagement", b: "Teachers, the Khan Lab School summit, and a planned reviewed pilot. Criticism of the study design is the most useful thing anyone can give us right now." },
                   ].map((p, i) => (
                     <Reveal as="li" className="pillar" key={p.k} delay={i * 70}>

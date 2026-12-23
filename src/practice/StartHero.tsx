@@ -20,12 +20,13 @@ export default function StartHero({ dark = false }: { dark?: boolean }) {
             <a className={dark ? "sys-btn sys-btn--ghost" : "start__btn"} href="/tutor">For tutors: create a room link</a>
           </div>
           <p className="start__research">
-            Peer-reviewed research, accepted to CALE-AI 2027 at AAAI-27 (non-archival).{" "}
+            Our paper was accepted to CALE-AI 2027, a peer-reviewed workshop at AAAI-27. A replay of past student practice logs, not a classroom study. No study with students has been run yet.{" "}
             <a href="/research/paper">See the research →</a>
           </p>
         </div>
-        <div className="start__stage">
+        {/* The 3D A sits in the empty space beside the headline (not over the demo window). */}
         {dark ? <HeroMark3D /> : null}
+        <div className="start__stage">
         <HeroTilt off={!dark}>
         {dark ? <div className="start__shot start__shot--demo"><HeroDemo /></div> : (
         <figure className="start__shot">

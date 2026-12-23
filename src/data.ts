@@ -3,6 +3,8 @@ export interface Metric {
   value: string;
   label: string;
   description: string;
+  /** Key numbers pulled out of the description as small chips (same figures as the description). */
+  chips?: string[];
 }
 
 export interface TeamMember {
@@ -19,12 +21,14 @@ export const metrics: Metric[] = [
     eyebrow: "Timing model · held-out test",
     value: "52%",
     label: "Fewer interruptions",
+    chips: ["3.7% missed help", "19 of 518 stuck sequences", "597 test students"],
     description:
       "Under the quiet cost setting and the 3-correct-in-a-row mastery definition, ARIA-Pace hinted 52% fewer skill sequences than helping after every wrong step, and missed help in 3.7% of stuck sequences (19 of 518; 95% CI 2.2–5.3%).",
   },
   {
     eyebrow: "Real students in the data",
     value: "4,163",
+    chips: ["4,217 in the dataset", "No new data collected"],
     label: "Students in the training, validation and test splits",
     description:
       "The public dataset has 4,217 students; 4,163 of them are in the splits used to train and test the model. The logs are public and de-identified. We did not collect any student data ourselves. We also ran a cross-dataset test, but its results will remain unpublished until the dataset terms are confirmed.",

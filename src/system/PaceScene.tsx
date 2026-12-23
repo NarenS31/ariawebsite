@@ -66,9 +66,9 @@ export function PaceScene({ label }: { label: string }) {
   const wx1 = x(Math.min(FROZEN.k_max, STALL.length) - 1) + 14;
 
   return (
-    <div className="pscene sys-glass" ref={ref} onPointerUp={(e) => { if (motion && e.pointerType !== "mouse" && !(e.target as Element).closest("button")) setPlaying((v) => !v); }}>
+    <div className="pscene sys-glass" ref={ref}>
       {motion ? (
-        <button type="button" className="pscene__play" onClick={() => setPlaying((v) => !v)} aria-pressed={!playing} aria-label={playing ? "Pause the replay" : "Play the replay"}>
+        <button type="button" className="pscene__play" data-paused={!playing} onClick={() => setPlaying((v) => !v)} aria-label={playing ? "Pause the replay" : "Play the replay"}>
           {playing ? (
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
           ) : (

@@ -9,6 +9,7 @@ import { TRADEOFF } from "../pace/tradeoff";
 import type { Problem, Verdict } from "../study/check";
 import { answerFor, TRANSCRIPTS } from "./transcripts";
 import AuditFigure from "./AuditFigure";
+import Path3D from "./Path3D";
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const secs = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
@@ -41,12 +42,28 @@ export default function Sandbox() {
     return () => window.clearTimeout(id);
   }, [playing, step, speed, rows.length]);
 
+  // The 3D path reads the same rows and the same step as the two panes.
+  const path = useMemo(() => rows.map((r) => ({ right: r.verdict !== "wrong", risk: r.gate.risk ?? 0, speak: r.gate.speak, base: r.base.speak })), [rows]);
+
   const shown = rows.slice(0, step);
   const baseHints = shown.filter((r) => r.base.speak).length;
   const gateHints = shown.filter((r) => r.gate.speak).length;
   const last = shown[shown.length - 1];
 
   function pick(i: number) { setTi(i); setStep(0); setPlaying(false); }
+  // Session tabs: one tab stop, arrows/Home/End move between them and select (APG tabs, automatic activation).
+  function onTabKey(e: React.KeyboardEvent<HTMLButtonElement>, i: number) {
+    const n = TRANSCRIPTS.length;
+    const j = ({ ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 } as Record<string, number>)[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    const k = (j + n) % n;
+    pick(k);
+    document.getElementById(`sbx-tab-${k}`)?.focus();
+  }
+
+  // One short polite announcement per step for screen readers, in place of the two panes' logs announcing in full.
+  const said = last ? `Problem ${step} of ${rows.length}: ${last.verdict === "wrong" ? "wrong" : "right"}. Baseline: ${last.base.speak ? "spoke" : "quiet"}. ARIA-Pace gate: ${last.gate.speak ? "spoke" : last.verdict === "wrong" ? "waited" : "quiet"}.` : "";
 
   return (
     <section className="sbx" id="sandbox" aria-labelledby="sbx-h">
@@ -59,21 +76,27 @@ export default function Sandbox() {
 
         <div className="sbx__tabs" role="tablist" aria-label="Sessions">
           {TRANSCRIPTS.map((t, i) => (
-            <button key={t.id} role="tab" aria-selected={i === ti} className={i === ti ? "on" : ""} onClick={() => pick(i)}>{t.title}</button>
+            <button key={t.id} id={`sbx-tab-${i}`} role="tab" aria-selected={i === ti} aria-controls="sbx-session" tabIndex={i === ti ? 0 : -1}
+              className={i === ti ? "on" : ""} onClick={() => pick(i)} onKeyDown={(e) => onTabKey(e, i)}>{t.title}</button>
           ))}
         </div>
-        <p className="sbx__blurb">{tr.blurb}</p>
+        <p className="sbx__blurb" id="sbx-session" role="tabpanel" aria-labelledby={`sbx-tab-${ti}`}>{tr.blurb}</p>
 
         <div className="sbx__controls">
           <button onClick={() => { if (step >= rows.length) setStep(0); setPlaying((p) => !p); }}>{playing ? "Pause" : step >= rows.length ? "Replay" : "Play"}</button>
-          <button onClick={() => { setPlaying(false); setStep((n) => Math.max(0, n - 1)); }} disabled={step === 0}>Back</button>
-          <button onClick={() => { setPlaying(false); setStep((n) => Math.min(rows.length, n + 1)); }} disabled={step >= rows.length}>Step</button>
+          {/* aria-disabled, not disabled: a focused button that became disabled would drop keyboard focus to the page. */}
+          <button onClick={() => { if (step === 0) return; setPlaying(false); setStep((n) => Math.max(0, n - 1)); }} aria-disabled={step === 0}>Back</button>
+          <button onClick={() => { if (step >= rows.length) return; setPlaying(false); setStep((n) => Math.min(rows.length, n + 1)); }} aria-disabled={step >= rows.length}>Step</button>
           <button onClick={() => { setPlaying(false); setStep(0); }}>Reset</button>
           <label>Speed <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}><option value={0.5}>0.5x</option><option value={1}>1x</option><option value={2}>2x</option><option value={4}>4x</option></select></label>
           <label className="sbx__scrub">Problem {step} of {rows.length}
-            <input type="range" min={0} max={rows.length} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} aria-label="Scrub through the session" />
+            <input type="range" min={0} max={rows.length} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} aria-label="Scrub through the session" aria-valuetext={`Problem ${step} of ${rows.length}`} />
           </label>
         </div>
+
+        <p className="sr-only" role="status">{said}</p>
+
+        <Path3D rows={path} step={step} tau={FROZEN.taus[profile]} profile={profile} />
 
         <div className="sbx__panes">
           <Pane title="Simulated immediate-intervention baseline" tag="Left" note="A scripted rule, not a live language model: it speaks after every verified wrong first try." count={baseHints}>
@@ -106,9 +129,9 @@ export default function Sandbox() {
             </tbody>
           </table>
           <p className="sbx__fine">
-            <b>Why quiet is the default.</b> This site, and the aria-pace package, use one pooled set of knowledge-tracing parameters, with no per-skill fit. With pooled parameters only the quiet profile
-            differs meaningfully from speaking on every wrong step; balanced barely does and supportive does not. Numbers are a replay on held-out validation students from ASSISTments 2009-10 logs. A lower
-            threshold speaks earlier and misses less help, at the cost of more interruptions.
+            <b>Why Quiet is the default.</b> This site and the aria-pace package use one shared set of model settings, not one per skill. With that, only Quiet behaves very differently from a tutor that
+            speaks after every wrong step; Balanced barely does, and Supportive doesn&rsquo;t. A lower threshold speaks earlier and misses less help, but interrupts more. (Replay on held-out validation
+            students, ASSISTments 2009–10 logs.)
           </p>
         </details>
 
@@ -140,7 +163,7 @@ function Pane({ title, tag, note, count, accent, children }: { title: string; ta
     <div className={`sbx__pane${accent ? " sbx__pane--accent" : ""}`}>
       <header><span className="sbx__tag">{tag}</span><h2>{title}</h2><span className="sbx__count" aria-label={`${count} hints so far`}>{count} hints</span></header>
       <p className="sbx__note">{note}</p>
-      <div className="sbx__log" aria-live="polite">{children}</div>
+      <div className="sbx__log">{children}</div>
     </div>
   );
 }

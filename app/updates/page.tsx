@@ -8,6 +8,7 @@ export const metadata: Metadata = shareMeta("/updates", "Updates | ARIA Research
 // Every entry is dated from the project's git history (the commit that shipped it) or, where marked,
 // from wording already on the site. Month-only where no exact date is recorded.
 const UPDATES: { date: string; iso: string; title: string; body: string; href?: string; link?: string }[] = [
+  { date: "Dec 18, 2026", iso: "2026-12-18", title: "Light mode, shorter pages and a faster site", body: "A light/dark switch on every page; long pages folded into sections you can open; link previews for every page; and faster loading on phones. /practice and /tutor got a cleaner look." },
   { date: "Dec 17, 2026", iso: "2026-12-17", title: "A new site design", body: "A darker, calmer layout; Product, Research and About menus in the header; research split into its own pages; a live demo of the tutor on the home page.", href: "/", link: "See the home page" },
   { date: "Dec 9, 2026", iso: "2026-12-09", title: "Screenshots, photos and a four-stage hint ladder", body: "The practice tutor accepts pasted screenshots and photos, escalates help through four stages (Hold, Rule cue, Pinpoint, Twin), and ends with a Thinking Replay.", href: "/practice", link: "Try practice" },
   { date: "December 2026", iso: "2026-12", title: "Paper accepted to CALE-AI 2027", body: "Evaluating Hint Timing from Logs was accepted at CALE-AI 2027, a workshop at AAAI-27 (non-archival).", href: "/research/paper", link: "About the paper" },

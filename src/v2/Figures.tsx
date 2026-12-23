@@ -8,7 +8,7 @@ import { bktSweep } from "./frontierData";
  * Source: docs/aria_pace/RESULTS.md (quiet table) and aria_pace/results/test_results.json
  * (main.variants.frozen.methods.*.quiet; main.sweep.methods.bkt). Mirrors aria_pace/figures/frontier_test.png.
  * ---------------------------------------------------------------------------------------------- */
-export function TradeoffFigure() {
+export function TradeoffFigure({ id = "fig1", mark }: { id?: string; mark?: { hints: number; missed: number } } = {}) {
   const W = 760;
   const H = 480;
   const m = { l: 74, r: 24, t: 22, b: 64 };
@@ -29,9 +29,9 @@ export function TradeoffFigure() {
   const always = base("always");
 
   return (
-    <svg className="fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="fig1-t fig1-d">
-      <title id="fig1-t">Trade-off between hints given and missed help</title>
-      <desc id="fig1-d">
+    <svg className="fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t ${id}-d`}>
+      <title id={`${id}-t`}>Trade-off between hints given and missed help</title>
+      <desc id={`${id}-d`}>
         Interventions per student against the share of stuck sequences that were never helped, on the locked test. Always helping gives 2.54
         interventions and 0% missed help. ARIA-Pace Quiet gives 1.22 and 3.7%, Balanced 2.15 and 0.2%, Supportive 2.46 and 0%. A tuned
         two-wrong-in-a-row rule gives 1.28 with 25.9% missed, a matched-rate random rule 1.22 with 33.2%, and an untuned three-wrong rule
@@ -101,6 +101,8 @@ export function TradeoffFigure() {
       <path className="fig__leader" d={`M${x(quiet.missedPct) - 4} ${y(quiet.interventions) + 8} l-14 22`} />
       <text className="fig__pt-label fig__pt-label--bold" x={x(quiet.missedPct) - 18} y={y(quiet.interventions) + 46} textAnchor="start">Quiet: 1.22, 3.7%</text>
       <text className="fig__pt-sub" x={x(quiet.missedPct) - 18} y={y(quiet.interventions) + 61}>52% fewer hints than always helping</text>
+      {/* Figure 1b without WebGL: the threshold chosen on its slider (off the scale at tau = 1, so held at the edge). */}
+      {mark ? <circle className="fig__pt fig__pt--mark" cx={x(Math.min(mark.missed, xMax))} cy={y(mark.hints)} r="13" /> : null}
     </svg>
   );
 }
@@ -204,7 +206,7 @@ export function SensitivityFigure() {
     <svg className="fig" viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="fig3-t fig3-d">
       <title id="fig3-t">Quiet-setting saving under five mastery definitions</title>
       <desc id="fig3-d">
-        Cross-validated, exploratory. Saving versus always helping: 50.1% for three correct in a row within ten tries, 8.3% for four in a row,
+        Cross-validated, exploratory. Saving versus always helping: 50.7% for three correct in a row within ten tries, 8.3% for four in a row,
         26.4% for five in a row within fifteen, 41.6% for five in a row within twenty, and 7.1% for a running-average rule.
       </desc>
       {ticks.map((t) => (

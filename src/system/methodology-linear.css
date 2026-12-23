@@ -104,6 +104,19 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--methodology .methodo
 .sys-page .clin--methodology .methodology-footer p { margin: 0; font-size: var(--t-small); color: var(--l-fg-2); }
 .sys-page .clin--methodology .methodology-footer a span { margin-inline-start: 0.25em; }
 
+/* ---------- How the tutor decides (the former /method, merged here) ---------- */
+/* Its sections keep the /method styles from content-linear.css (.clin--method); here they take this page's measure:
+   the article already sets the width and gutters, sections sit between the same hairlines with the same spacing, and
+   headings drop to this page's section size. */
+.sys-page .clin--methodology .methodology-method > section { padding-block: var(--s-6); }
+.sys-page .clin--methodology .methodology-method .shell { width: 100%; padding-inline: 0; }
+.sys-page .clin--methodology .methodology-method :is(.section-intro, .value-heading, .help-model .section-intro) h2 {
+  max-width: 30ch; font-size: 1.375rem;
+}
+.sys-page .clin--methodology .methodology-method :is(.section-intro, .value-heading) { margin-bottom: var(--s-4); }
+.sys-page .clin--methodology .methodology-method .shell > :is(.section-intro, .value-heading):first-child > p:not(.kicker) { font-size: 1rem; line-height: 1.65; }
+.sys-page .clin--methodology .methodology-method #states-summit { margin-top: var(--s-6) !important; padding-top: var(--s-6); }
+
 /* ---------- Desktop: heading in the left column, as /privacy and /researchers ---------- */
 @media (min-width: 64rem) {
   .sys-page .clin--methodology :is(.methodology-limitations, .methodology-next) {
@@ -116,6 +129,14 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--methodology .methodo
   .sys-page .clin--methodology .methodology-limitations > ul { grid-row: 1 / span 30; }
   .sys-page .clin--methodology .methodology-next > div > h2 { margin: 0; font-size: 1.25rem; }
   .sys-page .clin--methodology .methodology-next > p { align-self: start; }
+  /* How the tutor decides: the heading row in the left column, the lead and the opened detail in the right. */
+  .sys-page .clin--methodology .methodology-method .shell > :is(.section-intro, .value-heading):first-child {
+    display: grid; grid-template-columns: 16rem minmax(0, 1fr); column-gap: var(--s-6); align-items: start; max-width: none; margin-bottom: 0;
+  }
+  .sys-page .clin--methodology .methodology-method .shell > :first-child > .more-row { grid-column: 1; }
+  .sys-page .clin--methodology .methodology-method .shell > :first-child > .more-row h2 { max-width: none; margin: 0; padding-top: 0.75rem; font-size: 1.25rem; }
+  .sys-page .clin--methodology .methodology-method .shell > :first-child > p:not(.kicker) { grid-column: 2; align-self: start; max-width: 44rem; margin-block-start: 0; padding-top: 0.625rem; font-size: 1rem; line-height: 1.65; }
+  .sys-page .clin--methodology .methodology-method .shell > .more { margin-inline-start: calc(16rem + var(--s-6)); }
 }
 
 /* ---------- Tablets and phones ---------- */
@@ -128,6 +149,8 @@ html[data-pref="light"] .sys-page[data-theme="dark"] .clin--methodology .methodo
 @media (max-width: 40rem) {
   .sys-page .clin--methodology :is(.methodology-limitations, .methodology-next) { padding-block: var(--s-5); }
   .sys-page .clin--methodology :is(.methodology-section, .methodology-limitations, .methodology-next) h2 { font-size: 1.25rem; }
+  .sys-page .clin--methodology .methodology-method > section { padding-block: var(--s-5); }
+  .sys-page .clin--methodology .methodology-method :is(.section-intro, .value-heading, .help-model .section-intro) h2 { font-size: 1.25rem; }
   .sys-page .clin--methodology .methodology-status { grid-template-columns: minmax(0, 1fr); padding: var(--s-2); }
   .sys-page .clin--methodology .methodology-status span { grid-row: auto; margin-bottom: 0.25rem; }
   .sys-page .clin--methodology .methodology-status small { grid-column: 1; }

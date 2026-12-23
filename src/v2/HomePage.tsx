@@ -10,7 +10,7 @@ import { pixelFontScope } from "../fonts/pixel";
 
 export function JoinCards({ compact = false }: { compact?: boolean }) {
   const cards = [
-    { tone: "yellow", who: "Teachers", ask: "Try the 8 moments and help plan a reviewed classroom pilot.", href: "/join" },
+    { tone: "yellow", who: "Teachers", ask: "Try the 8-moment teacher activity, and help plan a reviewed classroom pilot.", href: "/join" },
     { tone: "ink", who: "Researchers", ask: "Review our methods, replicate the replay, or collaborate.", href: "/join" },
     { tone: "warm", who: "Students", ask: "Tell us how a hint should feel when you are stuck.", href: "/join" },
     { tone: "tint", who: "Advisors and mentors", ask: "We are looking for an adult advisor for ethics review and study design.", href: "/join" },
@@ -42,10 +42,29 @@ export default function HomePage() {
         <ul className="trust__row">
           <li>No account needed</li>
           <li>Hints in stages, not answers</li>
-          <li>Step checks: answer key, AI check, or your own check</li>
+          <li>Each step is checked by an answer key, the AI, or you</li>
           <li>Research published with its limitations</li>
         </ul>
       </section>
+      {/* Three paths (approved 2026-12-18): who the site is for, each with its existing call to action. */}
+      <nav className="paths" aria-label="Where to start">
+        <a className="paths__card" href="/practice">
+          <span className="paths__who">Students</span>
+          <strong>Hints in stages, not answers</strong>
+          <span className="paths__go">Paste a problem and practice <span aria-hidden="true">→</span></span>
+        </a>
+        <div className="paths__card">
+          <span className="paths__who">Teachers and tutors</span>
+          <strong>Send your students a practice room.</strong>
+          <a className="paths__go" href="/tutor">Create a room link <span aria-hidden="true">→</span></a>
+          <a className="paths__go" href="/activity">Try the 8-moment teacher activity <span aria-hidden="true">→</span></a>
+        </div>
+        <a className="paths__card" href="/research/api">
+          <span className="paths__who">Developers</span>
+          <strong>Three lines to gate your own tutor.</strong>
+          <span className="paths__go">API <span aria-hidden="true">→</span></span>
+        </a>
+      </nav>
       <div className="v2">
         {/* Live ARIA-Pace scene. Every word is existing copy: the heading is /pace's h1, the caption is the "stall" session's
             title and blurb from src/sandbox/transcripts.ts, with "the gate" changed to "the tutor" (humanizer review, approved 2026-12-16), the link text is the research card's below. */}
@@ -56,12 +75,12 @@ export default function HomePage() {
               <p className="eyebrow">ARIA-Pace</p>
               <h2 id="scene-h"><LetterIn text={"When should a math tutor stay quiet?"} /></h2>
               <p className="home-scene__title">Flailing, then a real stall</p>
-              <p>Repeated wrong first tries. Watch the tutor hold back, then step in once risk crosses the bar.</p>
+              <p>The student keeps missing on the first try. Watch the tutor hold back, then step in once the risk that they’re stuck crosses the line.</p>
               <a className="textlink" href="/pace">
                 See ARIA-Pace <span aria-hidden="true">→</span>
               </a>
             </Reveal>
-            <PaceScene label="Flailing, then a real stall. Repeated wrong first tries. Watch the tutor hold back, then step in once risk crosses the bar." />
+            <PaceScene label="Flailing, then a real stall. The student keeps missing on the first try. Watch the tutor hold back, then step in once the risk that they’re stuck crosses the line." />
           </div>
           </div>
         </section>
@@ -91,9 +110,10 @@ export default function HomePage() {
                   img: { src: "/images/how-stages.webp", width: 912, height: 416, alt: "The hint-stage tracker in /practice: four stages, Hold, Rule cue, Pinpoint and Twin, with Rule cue active after a wrong step." },
                   body: (
                     <>
-                      Each step you submit gets a status. After a wrong try, the tutor may hold its hint so you can keep going. If you stay
-                      stuck, or press &ldquo;I&rsquo;m Actually Stuck,&rdquo; the help steps up: first a rule cue, then a pinpoint check, then a twin
-                      example. You get questions and examples, never the answer.
+                      Each step you submit is checked and marked, for example &ldquo;Equivalent / Valid Progress&rdquo; or &ldquo;Check Sign or Algebra.&rdquo;
+                      After a wrong try, the tutor may wait so you can fix it yourself. If you stay stuck, or press &ldquo;I&rsquo;m Actually Stuck,&rdquo; the
+                      help builds in stages: a reminder of the rule, then a pointer to the exact spot, then a similar worked example. You get
+                      questions and examples, never the answer.
                     </>
                   ),
                 },
@@ -112,7 +132,7 @@ export default function HomePage() {
             <p className="home-how__note">
               Steps on ARIA&rsquo;s problems are checked against an answer key. On a pasted problem, the AI tutor checks them, and when it
               cannot tell, you do. AI checks and questions can be wrong, and a question can give away more than it should. Nothing here has
-              been shown to improve learning. <a href="/method">How the tutor decides when to help</a>
+              been shown to improve learning. <a href="/methodology#how-the-tutor-decides">How the tutor decides when to help</a>
             </p>
             <a className="textlink" href="/practice">
               Paste a problem and practice <span aria-hidden="true">→</span>
@@ -169,8 +189,8 @@ export default function HomePage() {
               <p className="eyebrow">Research and benchmarks</p>
               <h2 id="research-h"><LetterIn text={"Research behind ARIA."} /></h2>
               <p>
-                The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students
-                has been run.
+                We built the rule that decides when to hold back a hint from public records of real students&rsquo; practice, then tested it by
+                replaying those records. We haven&rsquo;t run a study with students yet.
               </p>
             </Reveal>
             <ul className="home-cards">

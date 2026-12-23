@@ -98,7 +98,7 @@ footer .footer-group a:hover { color: var(--ink); text-decoration: underline; te
 footer .footer-group a:focus-visible { outline: 3px solid #1b5fd6; outline-offset: 2px; }
 
 /* ---------------------------------------------------------------- 8. site-wide cleanup */
-/* One heading style on /about, /method, /research, /pace, /methodology (and the homepage): display size for page titles,
+/* One heading style on /about, /research, /pace, /methodology (and the homepage): display size for page titles,
    heading size for section titles, weight 700 everywhere. */
 .v2 h1, .page-intro h1, .methodology-hero h1, .start h1 {
   max-width: 22ch;

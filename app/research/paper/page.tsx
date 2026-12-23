@@ -33,7 +33,7 @@ export default function Page() {
           </div>
         </dl>
         <p>
-          Our paper on ARIA-Pace was accepted at the AAAI CALE-AI Workshop. Acceptance means reviewers judged the work
+          Our paper on ARIA-Pace was accepted at CALE-AI 2027, a workshop at AAAI-27. Acceptance means reviewers judged the work
           suitable for that workshop. It is not a classroom result: the paper rests on the same offline replay and
           synthetic checks described below, and nothing on this site has been shown to improve learning.
         </p>

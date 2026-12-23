@@ -1,5 +1,5 @@
 const KEY = "aria-preloaded";
-const COUNT_MS = 550; // short: a brand beat, not a wait
+const COUNT_MS = 380; // short: a brand beat, not a wait (380 ms since 2026-12-18 speed pass)
 const OUT_MS = 420; // matches the .sys-pre clip-path / opacity transition in dark.css
 
 // The whole intro runs from this inline script, so it starts at first paint instead of waiting for React to download and
