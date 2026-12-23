@@ -8,7 +8,7 @@ import { DisclosureHash } from "@/src/system/DisclosureHash";
 import "@/src/system/content-linear.css";
 import "@/src/system/methodology-linear.css";
 
-export const metadata: Metadata = shareMeta("/methodology", "Research Methodology | ARIA Research Initiative", "A plain-language account of ARIA’s evidence levels, research protocols, current metrics, and unanswered questions.");
+export const metadata: Metadata = shareMeta("/methodology", "Research Methodology | ARIA Research Initiative", "How the tutor decides what to do, and how ARIA plans to earn its claims: evidence levels, research protocols, current metrics, and unanswered questions.");
 
 const glossary = [
   {
