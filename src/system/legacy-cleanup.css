@@ -48,7 +48,7 @@
 /* /roadmap: the current phase's gold hairline never showed: the glass-edge rule in dark.css (.tl__card in an :is() whose
    weight is that of .v2 .miniphases li) outranked .tl__card--now. Same hairline as the /about mini roadmap's current phase, in both themes. */
 [data-theme="dark"] .tl__item .tl__card.tl__card--now { border: 1px solid color-mix(in oklab, var(--brand-gold) 45%, transparent); }
-/* /method "ARIA asks": the symbol's A is drawn in near-black ink, so on the dark card it all but vanished. In dark only,
+/* /methodology#how-the-tutor-decides (formerly /method) "ARIA asks": the symbol's A is drawn in near-black ink, so on the dark card it all but vanished. In dark only,
    it sits on a small paper disc (light mode already shows it on a white card). */
 html:not([data-pref="light"]) .sys-page .clin--method .aria-bubble img { padding: 4px; border-radius: 50%; background: var(--brand-paper); }
 

@@ -68,7 +68,9 @@
 .howsc.is-live .howsc__step { cursor: pointer; }
 .howsc.is-live .howsc__step:not(.is-active):hover { background: var(--l-card); }
 .howsc.is-live .howsc__step:active { transform: scale(0.96); }
-.howsc__step:focus-visible { outline: 2px solid var(--l-fg); outline-offset: 2px; }
+/* The tab is the title row; the ring goes round the whole step so it reads as one item. */
+.howsc__head:focus-visible { outline: none; }
+.howsc__step:has(.howsc__head:focus-visible) { outline: 2px solid var(--l-fg); outline-offset: 2px; }
 .howsc__head { display: flex; align-items: center; gap: 12px; }
 .howsc__n { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--l-line);
   font: 500 12px/1 var(--font-mono); color: var(--l-fg-2); transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out); }

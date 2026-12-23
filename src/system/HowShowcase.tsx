@@ -24,7 +24,7 @@ export function HowShowcase({ steps, labelledBy }: { steps: HowStep[]; labelledB
   const [auto, setAuto] = useState(true);
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
-  const tabs = useRef<(HTMLLIElement | null)[]>([]);
+  const tabs = useRef<(HTMLDivElement | null)[]>([]);
   const hover = useRef(0);
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function HowShowcase({ steps, labelledBy }: { steps: HowStep[]; labelledB
     setActive(i);
   }, []);
 
-  const onKey = (e: KeyboardEvent<HTMLLIElement>, i: number) => {
+  const onKey = (e: KeyboardEvent<HTMLDivElement>, i: number) => {
     const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
     if (next === undefined) return;
     e.preventDefault();
@@ -81,19 +81,12 @@ export function HowShowcase({ steps, labelledBy }: { steps: HowStep[]; labelledB
           return (
             <li
               key={s.img.src}
-              ref={(el) => { tabs.current[i] = el; }}
               className={`howsc__step${on ? " is-active" : ""}`}
               style={{ order: i * 2 + 1 }}
               {...(live
                 ? {
-                    role: "tab",
-                    id: `${id}-tab-${i}`,
-                    tabIndex: on ? 0 : -1,
-                    "aria-selected": on,
-                    "aria-controls": `${id}-panel-${i}`,
+                    role: "presentation",
                     onClick: () => choose(i),
-                    onFocus: () => choose(i),
-                    onKeyDown: (e: KeyboardEvent<HTMLLIElement>) => onKey(e, i),
                     onPointerEnter: (e: PointerEvent) => {
                       if (e.pointerType !== "mouse" || on) return; // over the active step, CSS only holds the progress line
                       window.clearTimeout(hover.current);
@@ -103,12 +96,28 @@ export function HowShowcase({ steps, labelledBy }: { steps: HowStep[]; labelledB
                   }
                 : {})}
             >
-              <div className="howsc__head">
+              {/* Only the title row is the tab, so screen readers say the short title; the paragraph is its description. */}
+              <div
+                className="howsc__head"
+                ref={(el) => { tabs.current[i] = el; }}
+                {...(live
+                  ? {
+                      role: "tab",
+                      id: `${id}-tab-${i}`,
+                      tabIndex: on ? 0 : -1,
+                      "aria-selected": on,
+                      "aria-controls": `${id}-panel-${i}`,
+                      "aria-describedby": `${id}-d-${i}`,
+                      onFocus: () => choose(i),
+                      onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => onKey(e, i),
+                    }
+                  : {})}
+              >
                 <span className="howsc__n" aria-hidden="true">{i + 1}</span>
                 <h3 id={`${id}-h-${i}`}>{s.title}</h3>
               </div>
               <div className="howsc__more">
-                <p>{s.body}</p>
+                <p id={`${id}-d-${i}`}>{s.body}</p>
               </div>
               {on && running ? (
                 <span className="howsc__bar" aria-hidden="true">

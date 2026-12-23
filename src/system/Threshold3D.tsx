@@ -69,8 +69,12 @@ export function Threshold3D({ label }: { label: string }) {
         if (ric) idle = ric(start, { timeout: 600 });
         else idle = window.setTimeout(start, 60);
       };
-      if (document.readyState === "complete") go();
-      else window.addEventListener("load", go, { once: true });
+      // Where the figure sits near the first screen (desktop /research), loading three.js right after the page loads
+      // blocked clicks for about half a second on a slow laptop. So it starts no sooner than 2 s after the page opened.
+      const wait = Math.max(0, 2000 - performance.now());
+      const later = () => { if (wait > 0) idle = window.setTimeout(go, wait); else go(); };
+      if (document.readyState === "complete") later();
+      else window.addEventListener("load", later, { once: true });
     }, { rootMargin: "300px 0px" });
     io.observe(el);
     return () => {

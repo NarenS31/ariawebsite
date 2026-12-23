@@ -31,3 +31,4 @@ Research-and-product sites usually layer their research. Each audience stops whe
 - **Approve the lighter rewrites** in `docs/lighter-paragraphs.md`. The structure now keeps most visitors on layers 1 and 2, so the rewrites matter most for the project page itself: L1 is its "short version".
 - **Paper button:** once the camera-ready PDF is approved for posting, point Paper straight at the PDF.
 - **Consider merging /method into /methodology.** They overlap, and /method could become part of the technical layer.
+  - Done: /method is now the "How the tutor decides" section of /methodology (`/methodology#how-the-tutor-decides`). The old address redirects there.

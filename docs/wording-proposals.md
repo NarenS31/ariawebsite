@@ -31,7 +31,7 @@ Every proposal keeps the same facts, numbers, limits and caveats. The goal is wo
 **4. How it works, step 2**
 - Now: "Each step you submit gets a status. After a wrong try, the tutor may hold its hint so you can keep going. If you stay stuck, or press "I'm Actually Stuck," the help steps up: first a rule cue, then a pinpoint check, then a twin example. You get questions and examples, never the answer."
 - Proposed: "Each step you submit is checked and marked, for example "Equivalent / Valid Progress" or "Check Sign or Algebra." After a wrong try, the tutor may wait so you can fix it yourself. If you stay stuck, or press "I'm Actually Stuck," the help builds in stages: a reminder of the rule, then a pointer to the exact spot, then a similar worked example. You get questions and examples, never the answer."
-- Why: "gets a status", "rule cue", "pinpoint check" and "twin example" are internal names. The plain versions say the same thing. The stage names can stay on /method, where they're defined.
+- Why: "gets a status", "rule cue", "pinpoint check" and "twin example" are internal names. The plain versions say the same thing. The stage names can stay on /methodology#how-the-tutor-decides (formerly /method), where they're defined.
 
 **5. Research section intro**
 - Now: "The rule that decides when to hold a hint was fit on public student logs and tested by offline replay. No study with students has been run."

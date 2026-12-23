@@ -80,3 +80,5 @@ Merge of `origin/codex/website-copy-updates` into `origin/main` (content from ma
 - The live tutor's help is described as the code does it (one hint per verified wrong step, pointing at the next authored step; a counter; rotating templates; no level escalation, no parallel-problem generator). The three-level scaffold appears only as future work (`docs/aria_pace/SCAFFOLD_LEVELS.md` in aria.kls). Evidence with file:line is in the PR description.
 - The 52% is stated with its mastery definition everywhere it appears; `/pace` has a "How sensitive is this?" section; the neural-model, affect and limitation text follows `aria_pace/RESULTS_v3.md`. The 2012 test number in the affect paragraph is inside the `showCrossDataset` gate, which stays false.
 - `npm run build` passes; 26 route/width captures (1280 and 390) have no horizontal scroll, no console errors, and content below the fixed header.
+
+> Note (later): /method has since been merged into /methodology as its "How the tutor decides" section (`/methodology#how-the-tutor-decides`); /method redirects there. The playground lives in that section now.
