@@ -216,7 +216,7 @@
 
 /* ---------- Round 2: 3D mark behind the hero screenshot ---------- */
 .start__stage { position: relative; min-width: 0; isolation: isolate; }
-.hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; touch-action: none; opacity: 0; transition: opacity 1200ms var(--ease-out); }
+.hero3d { position: absolute; z-index: 2; right: -9%; top: -42%; width: 36%; aspect-ratio: 1; pointer-events: none; touch-action: none; opacity: 0; transition: opacity 300ms var(--ease-out); }
 .hero3d.is-live { opacity: 1; }
 .hero3d canvas { display: block; width: 100%; height: 100%; }
 
@@ -307,12 +307,17 @@
       transform-box: fill-box; transform-origin: center;
       animation: sys-fig-pop linear both; animation-timeline: --fig; animation-range: entry 160px entry 560px;
     }
-    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve:not(.fig__curve--risk), .fig__thr, .fig__pt-label, .fig__pt-sub, .fig__note, .fig__chip-text, .fig__better, .fig__later, .fig__wait) {
+    /* Figure 1's dashed sweep: its mask line draws in, so the dashes trace along the curve. */
+    [data-theme="dark"] .v2 .figure__plot .fig__sweep-mask {
+      stroke-dasharray: 1; animation: sys-fig-draw-1 linear both; animation-timeline: --fig; animation-range: entry 10% entry 520px;
+    }
+    [data-theme="dark"] .v2 .figure__plot :is(.fig__curve:not(.fig__curve--risk, .fig__curve--sweep), .fig__thr, .fig__pt-label, .fig__pt-sub, .fig__note, .fig__chip-text, .fig__better, .fig__later, .fig__wait) {
       animation: sys-fig-fade linear both; animation-timeline: --fig; animation-range: entry 320px entry 640px;
     }
   }
 }
 @keyframes sys-fig-draw { from { stroke-dashoffset: 2400; } to { stroke-dashoffset: 0; } }
+@keyframes sys-fig-draw-1 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes sys-fig-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: none; } }
 @keyframes sys-fig-fade { from { opacity: 0; } to { opacity: 1; } }
 

@@ -68,6 +68,21 @@ export const metadata: Metadata = {
 // preference, then html's computed background once the page is parsed and whenever the theme toggle flips
 // (src/system/dark.css sets that background). Light-only pages (/practice, /tutor, /study) stay white. The meta is made
 // here rather than rendered by React, so hydration never sees its changed content (React would add a second one).
+// Card into page: going from a /research "Technical details" card to its page, the card's title morphs into that
+// page's heading (and back again). Both get one view-transition name just for that navigation (pageswap on the old page,
+// pagereveal on the new one; both must be registered before first render, hence inline here). Browsers without
+// cross-document view transitions keep the normal fade.
+const CARD_VT_SCRIPT = `(function(){if(!("onpagereveal" in window))return;var N="rtitle",T=["/pace","/research/results","/research/limitations","/methodology","/research/background","/research/api"],last=null;
+function p(u){try{return new URL(u,location.href).pathname.replace(/\\/$/,"")||"/"}catch(e){return""}}
+function card(path){if(last&&p(last.href)===path)return last.querySelector("strong");var a=document.querySelectorAll(".rcards a");for(var i=0;i<a.length;i++)if(p(a[i].href)===path)return a[i].querySelector("strong");return null}
+function pick(here,other){if(here==="/research"&&T.indexOf(other)>-1)return card(other);if(other==="/research"&&T.indexOf(here)>-1)return document.querySelector("main h1");return null}
+function clear(){var e=document.querySelectorAll("[data-vt-card]");for(var i=0;i<e.length;i++){e[i].style.viewTransitionName="";e[i].removeAttribute("data-vt-card")}}
+function tag(el,vt){if(!el||!vt)return;el.style.viewTransitionName=N;el.setAttribute("data-vt-card","");vt.finished.finally(clear)}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest(".rcards a");last=a||null},true);
+addEventListener("pageswap",function(e){clear();if(!e.viewTransition||!e.activation||!e.activation.entry)return;tag(pick(p(location.href),p(e.activation.entry.url)),e.viewTransition)});
+addEventListener("pagereveal",function(e){clear();var f=window.navigation&&navigation.activation&&navigation.activation.from;if(!e.viewTransition||!f||!f.url)return;
+var here=p(location.href),other=p(f.url);if(here==="/research"&&T.indexOf(other)>-1){var go=function(){tag(card(other),e.viewTransition)};if(document.querySelector(".rcards"))go();else document.addEventListener("DOMContentLoaded",go,{once:true})}else if(other==="/research"&&T.indexOf(here)>-1){if(document.querySelector("main h1"))tag(document.querySelector("main h1"),e.viewTransition);else document.addEventListener("DOMContentLoaded",function(){tag(document.querySelector("main h1"),e.viewTransition)},{once:true})}})})()`;
+
 const THEME_SCRIPT = `(function(){var d=document.documentElement;d.dataset.js="";try{if(localStorage.getItem("aria-theme")==="light")d.dataset.pref="light"}catch(e){}
 var m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m);
 m.content=/^\\/(practice|tutor|study)(\\/|$)/.test(location.pathname)?"#ffffff":d.dataset.pref==="light"?"#fbfbfa":"#08090a";
@@ -83,6 +98,7 @@ export default function RootLayout({
     <html lang="en" className={`${jakarta.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: CARD_VT_SCRIPT }} />
       </head>
       <body>{children}</body>
     </html>

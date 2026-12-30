@@ -62,7 +62,12 @@ export function TradeoffFigure({ id = "fig1", mark }: { id?: string; mark?: { hi
       </g>
 
       {/* BKT frontier from the threshold sweep */}
-      <polyline className="fig__curve" points={curve} />
+      {/* The dashed sweep traces in as the chart scrolls into view: a solid copy in a mask is drawn with a dash offset
+          (dark.css), since the dashed line can't use the dash trick itself. Without scroll timelines, the mask is full. */}
+      <mask id={`${id}-sweep`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+        <polyline className="fig__sweep-mask" points={curve} pathLength={1} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
+      </mask>
+      <polyline className="fig__curve fig__curve--sweep" points={curve} mask={`url(#${id}-sweep)`} />
       <text className="fig__note" x={x(24)} y={y(0.42) - 12} textAnchor="start">ARIA-Pace threshold sweep</text>
       <text className="fig__note" x={x(24)} y={y(0.42) + 4} textAnchor="start">(test, descriptive)</text>
 

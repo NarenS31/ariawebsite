@@ -232,6 +232,14 @@ main#main { view-transition-name: page; }
 ::view-transition-new(page) { animation: 260ms cubic-bezier(0.16, 1, 0.3, 1) both sys-vt-in; }
 @keyframes sys-vt-out { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes sys-vt-in { from { opacity: 0; transform: translateY(16px); } }
+/* Card into page (/research cards, see CARD_VT_SCRIPT in app/layout.tsx): the card title morphs into the page heading.
+   Both snapshots keep their aspect ratio (no stretched text) and cross-fade while the box moves and grows. */
+::view-transition-group(rtitle) { animation-duration: 380ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(rtitle), ::view-transition-new(rtitle) { height: 100%; width: auto; }
+::view-transition-old(rtitle) { animation: 160ms ease-out both sys-rt-out; }
+::view-transition-new(rtitle) { animation: 300ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both sys-rt-in; }
+@keyframes sys-rt-out { to { opacity: 0; } }
+@keyframes sys-rt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 
 /* ---------- Site footer (Apple-style structure): footnotes, directory, about line, legal bar ---------- */
