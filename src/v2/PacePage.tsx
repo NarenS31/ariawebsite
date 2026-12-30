@@ -4,7 +4,7 @@ import { Pace3D } from "../system/Pace3D";
 import { Threshold3D } from "../system/Threshold3D";
 import { SitePage } from "../AriaExperience";
 import { SensitivityFigure, TimelineFigure, TradeoffFigure } from "./Figures";
-import { Reveal, SideNav } from "./motion";
+import { CountUp, Reveal, SideNav } from "./motion";
 import { More } from "../system/More";
 import { MoreToggle } from "../system/MoreToggle";
 import { DisclosureHash } from "../system/DisclosureHash";
@@ -341,10 +341,12 @@ export default function PacePage() {
                         {settings.map((s) => (
                           <tr key={s.id}>
                             <th scope="row">{s.name}</th>
-                            <td className="num">{s.interventions.toFixed(2)}</td>
-                            <td className="num">{s.fewer}%</td>
+                            {/* Table 3 and 4 numbers count up once as they scroll in (CountUp: final value for screen readers,
+                                server render and reduced motion). */}
+                            <td className="num"><CountUp value={s.interventions} decimals={2} /></td>
+                            <td className="num"><CountUp value={s.fewer} suffix="%" /></td>
                             <td className="num">
-                              {s.missedLabel} <small>({s.missedCount})</small>
+                              {s.missedPct ? <CountUp value={s.missedPct} decimals={1} suffix="%" /> : s.missedLabel} <small>({s.missedCount})</small>
                             </td>
                           </tr>
                         ))}
@@ -372,9 +374,9 @@ export default function PacePage() {
                         {baselinesQuiet.map((b) => (
                           <tr key={b.key} className={b.key === "bkt" ? "table__hl" : undefined}>
                             <th scope="row">{b.label}</th>
-                            <td className="num">{b.interventions.toFixed(2)}</td>
+                            <td className="num"><CountUp value={b.interventions} decimals={2} /></td>
                             <td className="num">
-                              {b.missedPct.toFixed(1)}% <small>({b.missedCount})</small>
+                              <CountUp value={b.missedPct} decimals={1} suffix="%" /> <small>({b.missedCount})</small>
                             </td>
                           </tr>
                         ))}

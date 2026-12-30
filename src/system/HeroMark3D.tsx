@@ -66,19 +66,23 @@ export function HeroMark3D() {
       const paper = new THREE.MeshPhysicalMaterial({ color: 0xf3f1ea, roughness: 0.32, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.18 });
       const gold = new THREE.MeshStandardMaterial({ color: 0xefb928, emissive: 0xefb928, emissiveIntensity: 0.22, roughness: 0.3, metalness: 0.35 });
 
-      // A stroke between two points, as a capsule (round caps, like the logo's strokes).
-      const stroke = (a: T.Vector3, b: T.Vector3, r: number, mat: T.Material) => {
+      // A stroke between two points, as a capsule (round caps, like the logo's strokes). With fromStart, the mesh's
+      // origin is at a, so scaling its local Y draws the stroke out from a towards b.
+      const stroke = (a: T.Vector3, b: T.Vector3, r: number, mat: T.Material, fromStart = false) => {
         const len = a.distanceTo(b);
         const geo = new THREE.CapsuleGeometry(r, len, 8, 24);
+        if (fromStart) geo.translate(0, len / 2, 0);
         const m = new THREE.Mesh(geo, mat);
-        m.position.copy(a).add(b).multiplyScalar(0.5);
+        if (fromStart) m.position.copy(a);
+        else m.position.copy(a).add(b).multiplyScalar(0.5);
         m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
         return m;
       };
       // Proportions from public/brand/aria-symbol-dark.svg (64-unit box), centred and scaled.
       const P = (x: number, y: number) => new THREE.Vector3((x - 32) / 22, (31.5 - y) / 22, 0);
       const apex = P(32, 9), left = P(9, 54), right = P(55, 54);
-      mark.add(stroke(apex, left, 0.2, paper), stroke(apex, right, 0.2, paper));
+      const legL = stroke(apex, left, 0.2, paper, true), legR = stroke(apex, right, 0.2, paper, true);
+      mark.add(legL, legR);
       const bar = stroke(P(19.5, 38), P(44.5, 38), 0.16, gold);
       bar.position.z = 0.04;
       mark.add(bar);
@@ -143,15 +147,37 @@ export function HeroMark3D() {
       el.addEventListener("pointerup", onUp);
       el.addEventListener("pointercancel", onUp);
 
-      // The crossbar grows in once the preloader has handed over.
-      let barIn = 0;
+      // Opening, once per visit: the A draws itself like a pen stroke (left leg, right leg, both from the apex), then the
+      // crossbar grows in, after the preloader has handed over. About 1.1 s; skipped with reduced motion or after the first time.
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let seen = false;
+      try { seen = sessionStorage.getItem("aria-a-drawn") === "1"; } catch { /* private mode */ }
+      // Marked as seen only once the drawing has finished, so a remount before then still shows it.
+      const markSeen = () => { try { sessionStorage.setItem("aria-a-drawn", "1"); } catch { /* private mode */ } };
+      const draw = !calm && !seen;
+      // Opening clock: advances by real frame time but at most 1/30 s per frame, so a slow first frame (shader compile)
+      // can't skip the drawing; the first frame only starts the clock.
+      let drawS = 0, drawStarted = false, marked = false;
+      const easeOut = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+      if (!draw) { legL.scale.y = 1; legR.scale.y = 1; }
+      let barIn = draw ? 0 : 0.999;
       let running = true, raf = 0;
       const frame = (t: number) => {
         if (!running) return;
         const ready = !document.documentElement.classList.contains("pre-run");
-        if (ready) barIn = Math.min(1, barIn + 0.035);
+        if (draw && ready) {
+          if (drawStarted) drawS += Math.min(1 / 30, Math.max(0, (t - prevT) / 1000));
+          drawStarted = true;
+          const s = drawS;
+          legL.scale.y = Math.max(0.001, easeOut(s / 0.45));
+          legR.scale.y = Math.max(0.001, easeOut((s - 0.28) / 0.45));
+          if (s > 0.68) barIn = Math.min(1, barIn + 0.045);
+          if (!marked && s > 1.2 && barIn >= 1) { marked = true; markSeen(); }
+        } else if (draw) { legL.scale.y = legR.scale.y = 0.001; }
+        else if (ready) barIn = Math.min(1, barIn + 0.035);
         const e = 1 - Math.pow(1 - barIn, 3);
         bar.scale.set(1, Math.max(0.001, e), 1); // capsule's long axis is local Y
+        bar.visible = e > 0.02; // flattened to nothing it still showed as a gold dot
         glow.material.opacity = e;
         const dt = Math.min(0.05, (t - prevT) / 1000);
         prevT = t;
